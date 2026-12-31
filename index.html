@@ -342,10 +342,10 @@ button.pill{color:inherit;font:inherit;font-size:13px;cursor:pointer;min-height:
 <script>
 "use strict";
 /* 1F 場景底圖（base64，很長，請略過這一行） */
-const BG_DATA="img/bg.webp?v=1231n";
-const SB_LIB="lib/supabase.js?v=1231n";
+const BG_DATA="img/bg.webp?v=1231p";
+const SB_LIB="lib/supabase.js?v=1231p";
 /* 替換用圖檔（assets/ 內嵌） */
-const ART={"talk_barista": "img/talk_barista.webp?v=1231n", "talk_claire": "img/talk_claire.webp?v=1231n", "talk_clerk": "img/talk_clerk.webp?v=1231n", "talk_coco": "img/talk_coco.webp?v=1231n", "talk_dj": "img/talk_dj.webp?v=1231n", "talk_drunk": "img/talk_drunk.webp?v=1231n", "talk_momo": "img/talk_momo.webp?v=1231n", "talk_nina": "img/talk_nina.webp?v=1231n", "talk_reader": "img/talk_reader.webp?v=1231n", "talk_sera": "img/talk_sera.webp?v=1231n", "talk_sleeper": "img/talk_sleeper.webp?v=1231n", "talk_tetsu": "img/talk_tetsu.webp?v=1231n", "talk_vanessa": "img/talk_vanessa.webp?v=1231n", "talk_xixi": "img/talk_xixi.webp?v=1231n"};
+const ART={"talk_barista": "img/talk_barista.webp?v=1231p", "talk_claire": "img/talk_claire.webp?v=1231p", "talk_clerk": "img/talk_clerk.webp?v=1231p", "talk_coco": "img/talk_coco.webp?v=1231p", "talk_dj": "img/talk_dj.webp?v=1231p", "talk_drunk": "img/talk_drunk.webp?v=1231p", "talk_momo": "img/talk_momo.webp?v=1231p", "talk_nina": "img/talk_nina.webp?v=1231p", "talk_reader": "img/talk_reader.webp?v=1231p", "talk_sera": "img/talk_sera.webp?v=1231p", "talk_sleeper": "img/talk_sleeper.webp?v=1231p", "talk_tetsu": "img/talk_tetsu.webp?v=1231p", "talk_vanessa": "img/talk_vanessa.webp?v=1231p", "talk_xixi": "img/talk_xixi.webp?v=1231p"};
 /* ============================================================
    1. 設定區：最常需要改的東西都在這裡
    ============================================================ */
@@ -459,8 +459,8 @@ const Net={ h:{},
   on(t,f){(this.h[t]=this.h[t]||[]).push(f)},
   emit(t,p){(this.h[t]||[]).forEach(f=>f(p))},
   send(t,p){ /* TODO Supabase Realtime：channel(`floor:${p.floor}`) */ this.emit('local:'+t,p) } };
-/* TODO Supabase Auth：supabase.auth.signInWithOAuth({provider:'google'})。只開 Google 登入 */
-const Auth={google(){toast('Google 登入將在串接 Supabase 後開放')}};
+/* 登入與雲端存檔的實作在 16cloud.js */
+const Auth={google(){},box:()=>'',html:()=>'<button class="b o w" data-g>使用 Google 登入</button>'};
 
 /* ---------- 時間 ---------- */
 /* 月光幣圖示：金幣 */
@@ -1725,7 +1725,7 @@ function gate(){clearInterval(gateT);running=false;$('#hud').hidden=true;closeSh
   const d=full(`${LOGO()}<h1>${S.profile?esc(S.profile.name)+'，歡迎回來':'今晚，慢慢喝'}</h1><p class="mut">給女生的線上微醺酒吧。可以聊天，也可以只是坐著。</p><p class="mut">年滿 18 歲入場。月光幣僅供店內娛樂，不能換回現金，也不能轉讓或買賣。</p>
     ${S.adult?'':'<button class="sw box" style="flex-direction:row" data-adult><span class="left">我已滿 18 歲，並願意尊重每位客人</span><em></em></button>'}
     <button class="b w" data-in ${S.adult?'':'disabled'}>${S.profile?'推門進去':'第一次來，建立名片'}</button>
-    <button class="b o w" data-g>使用 Google 登入</button><p class="mut">台灣時間 <span id="ck">${clock()}</span>${isOpen()?' 營業中':S.boss?' 老闆模式':' 測試營業'}</p>${moonBtn}`);
+    ${Auth.html()}<p class="mut">台灣時間 <span id="ck">${clock()}</span>${isOpen()?' 營業中':S.boss?' 老闆模式':' 測試營業'}</p>${moonBtn}`);
   on(d,'[data-adult]',b=>{b.classList.toggle('on');S.adult=b.classList.contains('on');$('[data-in]',d).disabled=!S.adult;save()});
   on(d,'[data-g]',()=>Auth.google());
   on(d,'[data-in]',()=>{Snd.init();Snd.play('tap');S.profile?enter():signup()});gateT=setInterval(()=>{const c=$('#ck');if(c)c.textContent=clock()},5000)}
@@ -1916,13 +1916,13 @@ function inbox(){const b=sheet('玩家回報',`<p class="mut">接上 Supabase �
 let pwaEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pwaEv=e});
 function settings(){const b=sheet('系統設定',`<button class="sw ${S.set.music?'on':''}" data-m><span>背景音樂</span><em></em></button><div><label class="lab" for="vol">音樂音量</label><input id="vol" type="range" min="0" max="1" step=".05" value="${S.set.vol}"></div><button class="sw ${S.set.sfx?'on':''}" data-s><span>音效與環境音</span><em></em></button><div><label class="lab" for="sv">音效音量</label><input id="sv" type="range" min="0" max="1" step=".05" value="${S.set.sv??.8}"></div>
   <button class="sw" data-ct><span>💬 聯絡官方<br><small class="mut">回報問題、許願、查看回覆</small></span><b>${tixNew()?`${tixNew()} 則新回覆　`:''}›</b></button>
-  <div class="box"><b>帳號綁定</b><small class="mut">綁定後換手機也能保留月光幣與小名片（準備中）</small><button class="b o w" data-g>使用 Google 登入</button></div>
+  ${Auth.box()}
   <div class="box"><b>加入主畫面</b><small class="mut">iPhone：用 Safari 開啟，點分享，再點「加入主畫面」。<br>Android：用 Chrome 開啟，點右上選單，再點「安裝應用程式」。</small>${pwaEv?'<button class="b g s" data-pwa>現在安裝</button>':''}</div>
   ${(S.mutes||[]).length?`<div class="box"><b>靜音名單</b>${S.mutes.map(x=>`<div style="display:flex;align-items:center"><span style="flex:1">${esc(x.name)}</span><button class="b o s" data-umu="${esc(x.id)}">解除</button></div>`).join('')}</div>`:''}
   ${S.blocked.length?`<div class="box"><b>封鎖名單</b>${S.blocked.map(x=>`<div style="display:flex;align-items:center"><span style="flex:1">${esc(x.name)}</span><button class="b o s" data-un="${esc(x.id)}">解除</button></div>`).join('')}</div>`:''}
   ${S.boss?`<div class="box"><b style="color:var(--gold)">👑 老闆測試工具</b><div class="chips"><button class="chip" data-d="poor">設成沒錢沒體力</button><button class="chip" data-d="rich">＋10,000 月光幣</button><button class="chip" data-d="half">體力設為 30</button><button class="chip" data-d="lv">等級 +5</button><button class="chip" data-d="last">試播 Last Order</button><button class="chip" data-d="words">敏感詞設定</button><button class="chip" data-d="aff">所有角色好感 +30</button><button class="chip" data-d="day">重置每晚限制</button><button class="chip" data-d="qok">進行中的委託直接達成</button><button class="chip" data-d="qroll">重抽今晚委託</button><button class="chip" data-d="qnew">委託全部重來</button><button class="chip ${S.raceOff?'':'on'}" data-d="race">貓咪障礙賽：${S.raceOff?'關閉':'開放'}</button><button class="chip" data-d="tp">儲值設定：${topupReady()?'開放中':'未開放'}</button><button class="chip" data-d="inbox">玩家回報：${S.tix.filter(t=>!t.done).length} 件待處理</button><button class="chip" data-d="out">登出老闆</button><button class="chip" data-d="wipe">清空所有資料</button></div></div>`:''}
   <button class="sw ${S.forceOpen?'on':''}" data-f><span>開發測試：強制開啟營業<br><small class="mut">目前台灣時間 ${clock()}，${isOpen()?'營業中':'打烊中'}</small></span><em></em></button>${S.boss?'':moonBtn}`);
-  on(b,'[data-umu]',x=>{const p=dmWho(x.dataset.umu)||{id:x.dataset.umu,name:'她'};muteT(p);settings()});on(b,'[data-m]',x=>{S.set.music=!S.set.music;x.classList.toggle('on');Music.apply();save()});on(b,'[data-s]',x=>{S.set.sfx=!S.set.sfx;x.classList.toggle('on');Snd.level();save();Snd.play('tap')});$('#sv').oninput=e=>{S.set.sv=+e.target.value;Snd.level();save()};$('#sv').onchange=()=>Snd.play('coin');$('#vol').oninput=e=>{S.set.vol=+e.target.value;Music.apply();save()};on(b,'[data-g]',Auth.google);on(b,'[data-ct]',()=>{Snd.play('tap');contact()});on(b,'[data-dev]',devLogin);on(b,'[data-pwa]',()=>pwaEv.prompt());
+  on(b,'[data-umu]',x=>{const p=dmWho(x.dataset.umu)||{id:x.dataset.umu,name:'她'};muteT(p);settings()});on(b,'[data-m]',x=>{S.set.music=!S.set.music;x.classList.toggle('on');Music.apply();save()});on(b,'[data-s]',x=>{S.set.sfx=!S.set.sfx;x.classList.toggle('on');Snd.level();save();Snd.play('tap')});$('#sv').oninput=e=>{S.set.sv=+e.target.value;Snd.level();save()};$('#sv').onchange=()=>Snd.play('coin');$('#vol').oninput=e=>{S.set.vol=+e.target.value;Music.apply();save()};on(b,'[data-g]',()=>Auth.google());on(b,'[data-ct]',()=>{Snd.play('tap');contact()});on(b,'[data-dev]',devLogin);on(b,'[data-pwa]',()=>pwaEv.prompt());
   on(b,'[data-un]',x=>{S.blocked=S.blocked.filter(y=>y.id!==x.dataset.un);save();hud();settings()});on(b,'[data-f]',x=>{S.forceOpen=!S.forceOpen;x.classList.toggle('on');Store.save(S);if(!canEnter())gate()});
   on(b,'[data-d]',x=>({...qBoss,poor(){S.coins=100;S.sta=15},rich(){earn(10000)},half(){S.sta=30},lv(){let n=Math.min(LV_MAX,myLv()+5),x=0;for(let i=1;i<n;i++)x+=lvNeed(i);S.xp=x},last(){lastOrder(1)},words(){setTimeout(editWords,0)},aff(){Object.keys(AFF).forEach(k=>S.love[k]=Math.min(100,loveV(k)+30))},day(){S.loveGift={};S.loveChat={};S.lastOrd='';S.checkin=S.relief=S.freeDraw='';S.xpD=null},race(){raceSwitch();settings()},inbox(){inbox()},tp(){topupEdit()},out(){S.boss=false;Store.save(S);closeSheet();if(!canEnter())gate()},wipe(){confirmBox('清空所有資料？','名片、月光幣、扭蛋與價目表都會回到初始狀態，無法復原。','清空',()=>{Store.save=()=>{};localStorage.removeItem(Store.key);location.reload()},{back:settings})}}[x.dataset.d](),hud(),save(),!['wipe','inbox','tp'].includes(x.dataset.d)&&toast('已套用')))}
 
@@ -2641,7 +2641,7 @@ const qBoss={qok(){const L=qAct();if(!L.length)return toast('目前沒有進行�
    這裡只放可以公開的 publishable key；secret key 絕對不能出現在前端
    頻道目前是公開的：知道網址的人理論上能偽造訊息，所以收到的每一個欄位都要先過 okLook / 長度 / 數字檢查
    ============================================================ */
-const SB={url:'https://bwfmwjnujfuxaftcyohj.supabase.co',key:'sb_publishable_zmbCxEMCiuamF71nhT2GhQ_lTzEGffH',lib:typeof SB_LIB==='string'?SB_LIB:'',room:'bar-1'};
+const SB={url:'https://bwfmwjnujfuxaftcyohj.supabase.co',key:'sb_publishable_zmbCxEMCiuamF71nhT2GhQ_lTzEGffH',lib:typeof SB_LIB==='string'?SB_LIB:'',room:'bar-1',auth:'lazymoon.auth'};
 const NET={st:'off',ch:null,cl:null,want:false,try:0,peers:new Map(),last:'',lastAt:0,meta:''};
 if(!/^[a-z0-9]{12}$/.test(S.nid||'')){S.nid=Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>(v%36).toString(36)).join('');save()}
 /* 同一支手機開兩個分頁也算兩個人（方便自己測），所以後面再加分頁代號 */
@@ -2706,10 +2706,12 @@ Net.send=function(t,p){this.emit('local:'+t,p);if(!realOn())return;const to=p&&p
 /* ---------- 連線、斷線、重連 ---------- */
 let libP=null;
 const loadLib=()=>window.supabase?Promise.resolve():libP||(libP=new Promise((r,j)=>{const s=document.createElement('script');s.src=SB.lib;s.onload=()=>r();s.onerror=()=>{libP=null;s.remove();j(new Error('lib'))};document.head.append(s)}));
+/* 登入、存檔、多人連線共用同一個連線物件 */
+const sbClient=async()=>{await loadLib();return NET.cl=NET.cl||supabase.createClient(SB.url,SB.key,{auth:{flowType:'pkce',storageKey:SB.auth},realtime:{params:{eventsPerSecond:12}}})};
 let retryT=0;
 function netSt(s){if(NET.st===s)return;const was=NET.st;NET.st=s;hud();if(s==='on'){NET.try=0;if(was==='re')toast('重新連上了')}else if(s==='re'&&was==='on')toast('網路不穩，正在重新連線')}
 async function netJoin(){NET.want=true;if(NET.st==='on'||NET.st==='wait'||!SB.lib)return;clearTimeout(retryT);if(NET.st!=='re')netSt('wait');
-  try{await loadLib();if(!NET.want)return;NET.cl=NET.cl||supabase.createClient(SB.url,SB.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},realtime:{params:{eventsPerSecond:12}}});
+  try{await loadLib();if(!NET.want)return;NET.cl=await sbClient();
     if(NET.ch){const c=NET.ch;NET.ch=null;await NET.cl.removeChannel(c)}if(!NET.want)return;
     const ch=NET.ch=NET.cl.channel(SB.room,{config:{presence:{key:NID},broadcast:{self:false,ack:false}}});ch.on('presence',{event:'sync'},()=>NET.ch===ch&&onSync());for(const ev in RX)ch.on('broadcast',{event:ev},m=>NET.ch===ch&&rx(ev,m.payload));
     ch.subscribe(s=>{if(NET.ch!==ch)return;if(s==='SUBSCRIBED'){netSt('on');NET.meta=JSON.stringify(myMeta());NET.metaAt=Date.now();ch.track(myMeta());NET.last=''}else if(NET.want)netRetry()})}
@@ -2731,6 +2733,68 @@ function realCard(e){const b=sheet('小名片',`<div class="avp">${av(e.look,{he
    ${e.floor!==floor?'<button class="b o w" data-find>去找她</button>':''}<button class="b g w" data-treat>🥂 請她喝一杯<small class="sub">Shot ${fmt(M('gift').price)} 幣起，也可以選調酒</small></button><button class="b o s" data-mute>${muted.has(e.id)?'解除靜音':'靜音她（她不會知道）'}</button><p class="mut">照片、社群帳號和私訊，等帳號功能開放後才會出現。</p>`,{cls:'sweet',head:`<button class="b o s" data-rp>${ic('flag')}檢舉 / 封鎖</button>`});
   on(b.parentElement,'[data-rp]',()=>report(e));on(b,'[data-treat]',()=>BOTS.includes(e)?treat(e):toast('她剛剛離開了'));on(b,'[data-mute]',()=>{muteT(e);closeSheet()});on(b,'[data-find]',()=>{closeSheet();if(me.bed!=null||me.ghost)return toast('先起床再去找她');goFloor(e.floor,e.bed!=null?bedside(W[3].beds[e.bed]):[e.x+50,e.y+30])})}
 $('#hOn').onclick=()=>{Snd.play('tap');whoSheet()};
+
+/* ============================================================
+   16. 帳號與雲端存檔（第二階段之一：Google 登入）
+   ・只存自己的遊戲進度，資料表 saves 每人一列，資料庫權限（RLS）只准本人讀寫，SQL 在 supabase/01_saves.sql
+   ・不上傳：照片、頭像照片、老闆身分、店家設定、音量（見 LOCAL）
+   ・月光幣仍由前端計算，開放儲值前一定要改成伺服器端計算
+   S.uid＝這份進度屬於哪個帳號、S.crev＝最後一次同步的版本
+   ============================================================ */
+const LOCAL=['uid','crev','csum','nid','set','boss','forceOpen','menu','lines','trackUrls','sceneUrls','tix','reports','dms','adult','cd','cnew'];
+const PRIV='https://yociknows.github.io/Lazymoonbar/privacy.html';
+const CL={user:null,st:'',busy:false,at:0,ask:false};
+const packSave=()=>{const o={};for(const k in S)if(!LOCAL.includes(k))o[k]=S[k];const s=JSON.parse(JSON.stringify(o));if(s.profile){s.profile.pics=[];delete s.profile.avatar}return s};
+/* 簡短指紋：內容沒變就不用上傳 */
+const csum=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return t.length+'.'+h.toString(36)};
+const cDirty=()=>csum(JSON.stringify(packSave()))!==S.csum;
+const cMail=()=>{const[m,d]=(CL.user?.email||'').split('@');return d?m.slice(0,2)+'***@'+d:'Google 帳號'};
+/* ---------- 登入 ---------- */
+const inApp=()=>{const u=navigator.userAgent;return/Barcelona/i.test(u)?'Threads':/Instagram/i.test(u)?'IG':/\bLine\//i.test(u)?'LINE':/FBAN|FBAV|FB_IAB/i.test(u)?'Facebook':/; wv\)/.test(u)?'這個 App':''};
+function openOut(n){const u=location.origin+location.pathname,b=sheet('換個瀏覽器登入',`<p>Google 不允許在${n}裡面直接登入。用 ${/iPhone|iPad/.test(navigator.userAgent)?'Safari':'Chrome'} 打開就可以。</p><p class="mut">點畫面右上角或右下角的選單，選「在瀏覽器中開啟」。找不到的話，複製網址貼到瀏覽器。</p>${n==='LINE'?`<a class="b g w" style="text-decoration:none" href="${esc(u)}?openExternalBrowser=1">用瀏覽器打開</a>`:''}<button class="b w" data-cu>複製網址</button>`);
+  on(b,'[data-cu]',async x=>{try{await navigator.clipboard.writeText(u);x.textContent='複製好了'}catch{x.textContent=u}})}
+Auth.google=async()=>{Snd.play('tap');if(CL.user)return cloudSheet();if(!/^https?:$/.test(location.protocol))return toast('要從正式網址打開才能登入');const n=inApp();if(n)return openOut(n);if(CL.busy)return;CL.busy=true;toast('正在前往 Google');
+  try{Store.save(S);const{error}=await(await sbClient()).auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error)throw error}catch(e){console.warn('login',e);toast('現在連不上，等一下再試')}setTimeout(()=>CL.busy=false,4000)};
+Auth.html=()=>(CL.user?`<p class="mut"><i class="nd on"></i>已登入 ${esc(cMail())}</p>`:'<button class="b o w" data-g>使用 Google 登入</button>')+`<a class="mut" href="${PRIV}" target="_blank" rel="noopener">隱私權政策與使用條款</a>`;
+Auth.box=()=>`<div class="box"><b>帳號與存檔</b>${CL.user?`<small class="mut">${esc(cMail())}<br>${{ok:'進度已存到雲端',save:'正在存檔',err:'還沒存上去，連上網路會自動再試'}[CL.st]||'準備同步'}</small><button class="b o w" data-g>管理帳號</button>`:'<small class="mut">登入後，換手機也能保留月光幣、好感和委託進度。別人看不到妳的 Google 名字和信箱。</small><button class="b w" data-g>使用 Google 登入</button>'}</div>`;
+function cloudSheet(){const b=sheet('帳號與存檔',`<p>已登入 ${esc(cMail())}</p><p class="mut">進度會自動存檔。照片只留在這支手機，換手機要重新放。別人看不到妳的 Google 名字和信箱。</p><button class="b w" data-sy>現在存檔</button><button class="b o w" data-so>登出</button><button class="b o w" data-del>刪除帳號</button><a class="mut" style="text-align:center" href="${PRIV}" target="_blank" rel="noopener">隱私權政策</a>`);
+  on(b,'[data-sy]',async x=>{x.disabled=true;x.textContent='存檔中';const ok=await cloudSync(1);if(x.isConnected){x.disabled=false;x.textContent=ok?'存好了':'沒存上去，再試一次'}});
+  on(b,'[data-so]',async x=>{if(x.dataset.y==null){x.dataset.y=1;x.textContent='確定登出？這支手機上的進度和照片會清掉';return}x.disabled=true;x.textContent='登出中';if(!await cloudSync(1)){x.disabled=false;x.textContent='進度還沒存上去，先不登出';return}
+    try{await(await sbClient()).auth.signOut({scope:'local'})}catch(e){}cWipe()});
+  on(b,'[data-del]',async x=>{if(x.dataset.y==null){x.dataset.y=1;x.textContent='確定刪除？月光幣、好感和進度都救不回來';return}x.disabled=true;x.textContent='刪除中';try{const c=await sbClient(),{error}=await c.rpc('delete_my_account');if(error)throw error;try{await c.auth.signOut({scope:'local'})}catch(e){}cWipe()}catch(e){console.warn('cloud',e.message||e);x.disabled=false;delete x.dataset.y;x.textContent='沒有刪成功，再試一次'}})}
+function cWipe(){CL.user=null;const set=S.set;for(const k in S)delete S[k];S.set=set;cReload()}
+/* ---------- 同步 ---------- */
+const cReload=()=>{clearTimeout(saveT);running=false;Store.save(S);location.replace(location.origin+location.pathname)};
+const cMark=(rev,t)=>{S.uid=CL.user.id;S.crev=rev;S.csum=csum(t);S.cd=0;save()};
+/* S.cd＝上次存檔後，這台裝置有真的進店玩過（只是開頁、換日的變動不算），兩邊不同時才需要問玩家 */
+const cPlay=()=>{if(running&&CL.user&&!S.cd&&cDirty()){S.cd=1;save()}};setInterval(cPlay,3000);
+/* 換成雲端那份：清掉舊進度再放進去，照片和頭像留著 */
+function cUse(row){const d=row.data||{},keep=S.uid===CL.user.id||!S.uid,pics=keep?S.profile?.pics:null,ava=keep?S.profile?.avatar:null;for(const k in S)if(!LOCAL.includes(k))delete S[k];for(const k in d)if(!LOCAL.includes(k))S[k]=d[k];if(S.profile){S.profile.pics=pics||[null,null,null];if(ava)S.profile.avatar=ava}S.uid=CL.user.id;S.crev=row.rev;S.csum=csum(JSON.stringify(packSave()));S.cd=0;cReload()}
+const cInfo=(d,t)=>{let x=d.xp||0,n=1;while(n<LV_MAX&&x>=lvNeed(n)){x-=lvNeed(n);n++}return`<b>${esc(d.profile?.name||'還沒取名')}</b><br><small class="mut">Lv.${n}・${fmt(d.coins||0)} 月光幣・完成委託 ${Object.keys(d.q?.done||{}).length} 個${t?`<br>${esc(t)}`:''}</small>`};
+/* 兩份進度不一樣：讓玩家自己選，不自動蓋掉 */
+function cChoose(row,guest){if(CL.ask)return;CL.ask=true;const t=new Date(Date.parse(row.updated_at)+288e5),when=`${t.getUTCMonth()+1}/${t.getUTCDate()} ${p2(t.getUTCHours())}:${p2(t.getUTCMinutes())} 存檔`;
+  const b=sheet('要用哪一份進度？',`<p>${guest?'這個帳號已經有存檔，這支手機上也有一份進度。':'這個帳號在另一台裝置玩過，兩邊進度不一樣。'}沒選的那份會被蓋掉。</p><button class="item" style="text-align:left;width:100%" data-c><span style="font-size:27px">☁️</span><div>${cInfo(row.data||{},'雲端，'+when)}</div></button><button class="item" style="text-align:left;width:100%" data-l><span style="font-size:27px">📱</span><div>${cInfo(S,'這支手機，現在')}</div></button>`,{lock:1,close(){CL.ask=false}});   // 沒選就關掉：不同步，20 秒後再問
+  on(b,'[data-c]',()=>cUse(row));on(b,'[data-l]',async()=>{closeSheet();S.uid=CL.user.id;S.crev=row.rev;S.csum='';CL.ask=false;await cloudSync(1);toast('用這支手機的進度，已存到雲端')})}
+let cRun=null;
+function cloudSync(force){if(!CL.user||CL.ask)return Promise.resolve(false);if(cRun)return force?cRun.then(()=>cloudSync()):cRun;return cRun=cSync().catch(e=>{console.warn('cloud',e.message||e);CL.st='err';return false}).finally(()=>{cRun=null})}
+async function cSync(){const c=await sbClient(),me_=CL.user.id,T=()=>c.from('saves'),bad=r=>{if(r.error)throw r.error;return r.data};
+  if(S.uid&&S.uid!==me_){   // 這支手機原本是別的帳號：不把她的進度帶過來
+    const row=bad(await T().select('data,rev,updated_at').eq('user_id',me_).maybeSingle());if(row)return cUse(row),true;const set=S.set;for(const k in S)delete S[k];S.set=set;S.uid=me_;cReload();return true}
+  if(S.uid===me_&&S.crev){if(!cDirty()&&CL.at){CL.st='ok';return true}
+    const row=bad(await T().select('rev').eq('user_id',me_).maybeSingle());
+    if(row&&row.rev!==S.crev){const full=bad(await T().select('data,rev,updated_at').eq('user_id',me_).single());if(!S.cd)cUse(full);else cChoose(full);return false}
+    if(row){if(cDirty()){CL.st='save';const d=packSave(),t=JSON.stringify(d),u=bad(await T().update({data:d}).eq('user_id',me_).eq('rev',S.crev).select('rev').maybeSingle());if(!u)return false;cMark(u.rev,t)}CL.at=Date.now();CL.st='ok';return true}}
+  else{const row=bad(await T().select('data,rev,updated_at').eq('user_id',me_).maybeSingle());if(row){if(!S.profile)cUse(row);else cChoose(row,1);return false}}
+  CL.st='save';const d=packSave(),t=JSON.stringify(d),u=bad(await T().insert({user_id:me_,data:d}).select('rev').single());cMark(u.rev,t);CL.at=Date.now();CL.st='ok';return true}
+function onUser(u){const was=CL.user?.id;CL.user=u;if(u?.id===was)return;if(!running&&$('.full')&&!$('.full form'))gate();if(u)cloudSync().then(ok=>{if(ok&&S.cnew){delete S.cnew;save();toast('登入成功，進度會自動存到雲端')}})}
+setInterval(()=>{if(CL.user&&!document.hidden&&!sheetEl)cloudSync()},20000);
+document.addEventListener('visibilitychange',()=>{cPlay();if(CL.user)document.hidden?cDirty()&&cloudSync():cloudSync()});
+addEventListener('online',()=>cloudSync());
+/* 開頁：登入過，或剛從 Google 回來，才載入連線程式 */
+(()=>{const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1)),err=q.get('error_description')||h.get('error_description')||q.get('error'),clean=()=>history.replaceState(null,'',location.pathname);let has=false;try{has=!!localStorage.getItem(SB.auth)}catch(e){}
+  if(err){console.warn('login',err);clean();setTimeout(()=>toast(/denied/i.test(err)?'取消登入了，先逛逛也可以':'登入沒有成功，再試一次'),600)}
+  const code=q.has('code');if(code)S.cnew=1;if(has&&!err||code)sbClient().then(c=>{c.auth.onAuthStateChange((ev,s)=>setTimeout(()=>onUser(s?.user||null),0));if(code)setTimeout(()=>{if(location.search.includes('code='))clean();if(!CL.user)toast('登入沒有成功，再試一次')},8000)}).catch(e=>console.warn('cloud',e))})();
+if(!running&&$('.full [data-g]'))gate();
 
 </script>
 </body>
