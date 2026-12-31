@@ -325,6 +325,9 @@ button.pill{color:inherit;font:inherit;font-size:13px;cursor:pointer;min-height:
 .qh{margin:20px 0 8px;font-size:17px;color:#F4C97A}
 #talk .pt.tri{width:min(168px,40vw,26dvh)}#talk .pt.t0{left:-2%}#talk .pt.t1{left:50%;transform:translateX(-50%);z-index:-2}#talk .pt.t2{left:auto;right:-2%}
 #talk .ops.side .b{white-space:nowrap}
+
+/* 對話框裡的委託獎勵：小標題＋小字 */
+.trw{border-top:1px solid rgba(244,201,122,.28);margin:12px 0 14px;padding-top:10px}.trw>b{display:block;color:#F4C97A;font-size:13px;margin-bottom:6px}.trw .qrw{margin:0}.trw .qrw span{font-size:12.5px}
 </style>
 </head>
 <body>
@@ -342,14 +345,15 @@ button.pill{color:inherit;font:inherit;font-size:13px;cursor:pointer;min-height:
 <script>
 "use strict";
 /* 1F 場景底圖（base64，很長，請略過這一行） */
-const BG_DATA="img/bg.webp?v=1231p";
-const SB_LIB="lib/supabase.js?v=1231p";
+const BG_DATA="img/bg.webp?v=1231s";
+const SB_LIB="lib/supabase.js?v=1231s";
 /* 替換用圖檔（assets/ 內嵌） */
-const ART={"talk_barista": "img/talk_barista.webp?v=1231p", "talk_claire": "img/talk_claire.webp?v=1231p", "talk_clerk": "img/talk_clerk.webp?v=1231p", "talk_coco": "img/talk_coco.webp?v=1231p", "talk_dj": "img/talk_dj.webp?v=1231p", "talk_drunk": "img/talk_drunk.webp?v=1231p", "talk_momo": "img/talk_momo.webp?v=1231p", "talk_nina": "img/talk_nina.webp?v=1231p", "talk_reader": "img/talk_reader.webp?v=1231p", "talk_sera": "img/talk_sera.webp?v=1231p", "talk_sleeper": "img/talk_sleeper.webp?v=1231p", "talk_tetsu": "img/talk_tetsu.webp?v=1231p", "talk_vanessa": "img/talk_vanessa.webp?v=1231p", "talk_xixi": "img/talk_xixi.webp?v=1231p"};
+const ART={"talk_barista": "img/talk_barista.webp?v=1231s", "talk_claire": "img/talk_claire.webp?v=1231s", "talk_clerk": "img/talk_clerk.webp?v=1231s", "talk_coco": "img/talk_coco.webp?v=1231s", "talk_dj": "img/talk_dj.webp?v=1231s", "talk_drunk": "img/talk_drunk.webp?v=1231s", "talk_momo": "img/talk_momo.webp?v=1231s", "talk_nina": "img/talk_nina.webp?v=1231s", "talk_reader": "img/talk_reader.webp?v=1231s", "talk_sera": "img/talk_sera.webp?v=1231s", "talk_sleeper": "img/talk_sleeper.webp?v=1231s", "talk_tetsu": "img/talk_tetsu.webp?v=1231s", "talk_vanessa": "img/talk_vanessa.webp?v=1231s", "talk_xixi": "img/talk_xixi.webp?v=1231s"};
 /* ============================================================
    1. 設定區：最常需要改的東西都在這裡
    ============================================================ */
-const DEV_PASSWORD='lazymoon';           // ⚠️ 原型用。前端密碼看原始碼就能找到，上線前請改用 Supabase Auth + 角色權限
+const DEV_PASSWORD='lazymoon';           // 只在本機檔案／localhost 有效；正式網址的老闆身分看資料表 admins（見 16cloud.js）
+const LOCALDEV=location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 /* 聯絡官方：填了就會在「聯絡官方」頁出現按鈕（只填帳號，LINE 填加好友網址） */
 const OFFICIAL={ig:'',threads:'',line:''}, APP_VER='1230';
 /* 儲值公告預設值（老闆在遊戲內也能改）。on：是否開放；coin 是實得總數，贈送數＝coin − nt×rate */
@@ -975,7 +979,8 @@ svgAcc=(L,b)=>NL[L.outfit]?(b?'':NL[L.outfit].acc()):ac(L,b)}
 const npcLook=(k,x={})=>({hair:k,outfit:k,hc:NL[k].hc,oc:'#888888',acc:k,skin:NL[k].skin,badge:'',...x});
 /* 老闆本人與 NPC 希希姊共用這套；舊存檔的老闆西裝自動換新 */
 Object.assign(BOSS_LOOK,npcLook('n_boss',{boss:1,prop:'flute'}));
-if(S.look&&S.look.outfit==='boss')S.look={...S.look,...BOSS_LOOK,badge:S.look.badge||''};
+const isBossL=L=>!!L&&(L.outfit==='boss'||L.outfit===BOSS_LOOK.outfit);
+if(isBossL(S.look))S.look={...S.look,...BOSS_LOOK,badge:S.look.badge||''};
 
 /* ============================================================
    5. 假資料：玩家、常客、扭蛋（ig 皆為示範，不會連到真人帳號）
@@ -1471,7 +1476,7 @@ const SZ=192;
 function drawEnt(g,e){
   if(e.sit&&e.gl&&e.gl.t>0){const k=1-e.gl.t/.38,o={x:e.x,y:e.y};e.x=e.gl.x+(o.x-e.gl.x)*k;e.y=e.gl.y+(o.y-e.gl.y)*k-Math.sin(k*Math.PI)*34;const g0=e.gl;e.gl=null;drawEnt(g,e);e.gl=g0;e.x=o.x;e.y=o.y;return}
   if(e.pair){const k=(tick*.5+(e.dir<0?.5:0))%2;return drawPair(g,e.x+Math.sin(tick*.9)*16,e.y,e.pair[0],e.pair[1],{flip:e.id==='pairA'?e.x>W[5].ride[1][0]:e.x>W[5].ride[0][0],c:e.pair[2],act:k<.6?'grab':k>1.5?'guard':'',mov:true})}
-  let L=e.look,[pose,mood]=poseOf(e),x=e.x,y=e.y-(e.up||0),rot=0,flip=e.dir<0,back=e.back&&e.mov,big=e.big||1,sy=1;
+  let L=e.look,[pose,mood]=poseOf(e),x=e.x,y=e.y-(e.up||0),rot=0,flip=e.dir<0,back=e.back&&e.mov,big=e.big||(isBossL(L)?1.06:1),sy=1;
   let sx=1;if(e.stg!=null&&e.dn){const d=e.dn;if(stageBow>0){pose='bow';mood='closed'}else{pose=d.p;mood=pose==='heart'?'blush':'open';flip=d.f;y-=Math.abs(Math.sin(d.b*Math.PI))*7;rot=Math.sin(d.b*Math.PI)*.055;sy=1-.06*Math.exp(-d.fr*7);if(d.turn){sx=Math.cos(d.fr*6.283);back=sx<0;sx=Math.max(.12,Math.abs(sx))}}}
   if(e.dj){y-=Math.abs(Math.sin(tick*5))*5;rot=Math.sin(tick*2.5)*.05;pose=(tick*2.5|0)%4===3?'wave':'idle'}
   if(e.bed!=null)return drawSleeper(g,e);
@@ -1558,7 +1563,7 @@ function render(){
   for(const e of list.slice().sort((a,b)=>(a.id==='xixi')-(b.id==='xixi'))){const bed=e.bed!=null,sx=X(bed?W[3].beds[e.bed].head[0]:e.x),top=bed?W[3].beds[e.bed].head[1]-(awake(e)?122:76):e.y-(e.up||0)-(e.sit?172:182*(e.big||1))*K;let y=Y(top);if(sx<-120||sx>VW+120||y<-60||y>VH+200)continue;
     if((bed||e.zzz)&&!awake(e))zzz(g,sx+26*zz*1.4,y+20*zz,Math.max(.7,zz));
     if(e.pair)continue;if(e.man){const m=M(e.man);if(m)pillT(`${m.name}・${(S.own||[]).includes(m.id)?'已擁有':fmt(m.price)+' 幣'}`,sx,y,'rgba(24,18,32,.82)','#ffe7b8',11,'#F4C97A');continue}
-    if(!e.bar||e.bub){const boss=roleOf(e)==='founder';if(boss){y-=plate(e.name,sx,y)}else if(e.id==='xixi')y-=hostPlate(g,e.name,e.title,sx,y,FT);else y-=pillT(e.name,sx,y,e===me?'rgba(255,77,166,.9)':e.kind==='npc'?'rgba(60,36,20,.86)':e.real?'rgba(18,84,58,.92)':'rgba(24,18,32,.76)',e===me?'#2a0b1e':e.kind==='npc'?'#F4C97A':'#F5F0E6',12,e===me?lvFrame(myLv()):e.kind==='bot'?lvFrame(botLv(e)):null);if(!boss&&e.title&&e.id!=='xixi')y-=pillT(e.title,sx,y,'#F4C97A','#33200a',11);const bd=e.stg!=null?'':e.look?.badge||(e.title?'':e.sub);if(bd&&!e.bub){g.font=`600 10.5px ${FT}`;g.lineWidth=3;g.lineJoin='round';g.strokeStyle='rgba(16,8,22,.75)';g.strokeText(bd,sx,y+3);g.fillStyle='#fff';g.fillText(bd,sx,y+3);y-=15}}
+    if(!e.bar||e.bub){const boss=roleOf(e)==='founder';if(boss&&isBossL(e.look))y-=hostPlate(g,e.name,'老闆娘',sx,y,FT);else if(boss){y-=plate(e.name,sx,y)}else if(e.id==='xixi')y-=hostPlate(g,e.name,e.title,sx,y,FT);else y-=pillT(e.name,sx,y,e===me?'rgba(255,77,166,.9)':e.kind==='npc'?'rgba(60,36,20,.86)':e.real?'rgba(18,84,58,.92)':'rgba(24,18,32,.76)',e===me?'#2a0b1e':e.kind==='npc'?'#F4C97A':'#F5F0E6',12,e===me?lvFrame(myLv()):e.kind==='bot'?lvFrame(botLv(e)):null);if(!boss&&e.title&&e.id!=='xixi')y-=pillT(e.title,sx,y,'#F4C97A','#33200a',11);const bd=e.stg!=null?'':e.look?.badge||(e.title?'':e.sub);if(bd&&!e.bub){g.font=`600 10.5px ${FT}`;g.lineWidth=3;g.lineJoin='round';g.strokeStyle='rgba(16,8,22,.75)';g.strokeText(bd,sx,y+3);g.fillStyle='#fff';g.fillText(bd,sx,y+3);y-=15}}
     if(e.kind==='npc'&&!e.bub&&qMark[e.id])qDraw(g,e.id,sx,e.bar?Y(e.y-172)-24:y+6,FT);
     const rm=e.bub&&e!==me&&roomOf(e),bub=rm&&rm!==roomOf(me)?'🔒 …':e.bub;
     if(e.bub){g.font=`500 13px ${FT}`;const ls=[];let l='';for(const c of bub){if(g.measureText(l+c).width>164){ls.push(l);l=''}l+=c}ls.push(l);const w=Math.max(...ls.map(t=>g.measureText(t).width))+22,h=ls.length*18+13,bx=clamp(sx-w/2,6,VW-w-6),by=y-h-3;g.fillStyle='#fff8ee';g.beginPath();g.roundRect(bx,by,w,h,12);g.fill();g.beginPath();g.moveTo(sx-6,by+h-1);g.lineTo(sx+6,by+h-1);g.lineTo(sx,by+h+7);g.fill();g.fillStyle='#3d2433';ls.forEach((t,i)=>g.fillText(t,bx+w/2,by+19+i*18))} }
@@ -1571,7 +1576,7 @@ async function loadWorld(){loadUI(.03);await loadArt();loadUI(.08);BGI=art('scen
   for(const[f,u,v]of[[2,1200,1440],[3,1110,1500],[4,5,985],[5,815,3],[6,420,950]]){const F=W[f];putLift(F,F.bg.getContext('2d'),...F.P(u,v),FLOORS[f].ch)}putLift(W[1],W[1].bg.getContext('2d'),1518,1118,'1F');
   for(const f of[1,2,3,4,5,6]){const F=W[f];mkGrid(F);for(const o of F.occ){let p=o.poly||o.p;if(o.rect){const[x,y,w,h]=o.rect;o.bb=[x,y,x+w,y+h]}else o.bb=[Math.min(...p.map(a=>a[0])),Math.min(...p.map(a=>a[1])),Math.max(...p.map(a=>a[0])),Math.max(...p.map(a=>a[1]))];const[x0,y0,x1,y1]=o.bb;
     if(o.img2)o.draw=g=>g.drawImage(o.img2,x0,y0);else{const[c,q]=mkCanvas(Math.ceil(x1-x0),Math.ceil(y1-y0));if(o.cutK){q.translate(-x0,-y0);cut(q,o.cutK,(x0+x1)/2,y1,o.s);if(f>1&&art('scene_'+FLOORS[f].ch)){q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-in';q.drawImage(F.bg,-x0,-y0)}}else{q.translate(-x0,-y0);path(q,p);q.clip();q.drawImage(F.bg,0,0)}o.draw=g=>g.drawImage(c,x0,y0)}}}
-  [...BOTS,...NPCS,me].forEach(e=>e.t0=rnd(0,4));initEnts();ready=true;loadUI(1);loadTalk();if(LOAD.want){LOAD.want=false;enter()}}
+  [...BOTS,...NPCS,me].forEach(e=>e.t0=rnd(0,4));initEnts();ready=true;simShow();loadUI(1);loadTalk();if(LOAD.want){LOAD.want=false;enter()}}
 
 /* ============================================================
    13. 防洗版、靜音、心情、請喝一杯、Last Order、打烊頁留言
@@ -1649,7 +1654,7 @@ function talk(e,pages,ops,o={}){ // pages: 字串陣列；ops: 最後一頁的�
   /* 點對話框以外的空白處就離開；第一次進場的導覽不能這樣跳過。沒領到的回禮下次會再給 */
   d.onclick=x=>{if(x.target===d&&!o.lock&&performance.now()-t0>350){Snd.play(e.id==='sleeper'?'sleep':'tap');end()}};
   const draw=()=>{const last=i===pages.length-1,pg=pages[i],t=typeof pg==='string'?pg:pg.t;if(pg.f){pg.f();pg.f=null}const E=pg.w&&pg.w!=='all'?npcOf(pg.w):e,all=pg.w==='all'
-    d.innerHTML=`<div class="in${o.aff?' lv':''}" role="dialog" aria-label="${esc(all?GROUP.name:E.name)}"><i class="av" data-av="${esc(JSON.stringify([E.look,{pose:i%2&&!o.aff?'toast':'idle',mood:pg.m||o.mood||''}]))}"></i><span class="nm">${all?`${GROUP.name}<small>三人一起</small>`:esc(E.full||E.name)+(E.sub?`<small>${esc(E.sub)}</small>`:'')}</span>${o.aff&&!all?affHeart(E)+affBar(E):''}<p>${esc(t)}</p><div class="ops${last?(ops||[]).some(o=>o.t[0]==='「')?' col':(ops||[]).length>2?' side':'':''}">${last?(ops||[{t:'下次聊'}]).map((o,k)=>`<button class="b s ${(ops||[]).length>2&&!o.q?'o':o.c||'o'}" data-k="${k}">${esc(/^[❗❓]/u.test(o.t)?o.t:o.t.replace(/^[^\p{L}\p{N}「（]+/u,''))}</button>`).join(''):`<button class="b s g" data-nx>繼續（${i+1}/${pages.length}）</button>`}</div></div>`;{const m=pg.m||o.mood,u=ART['talk_'+E.id+'_'+m]?ART['talk_'+E.id+'_'+m]:ART['talk_'+E.id];if(all){const I=$('.in',d);$('i.av',I).remove();GROUP.ids.slice().reverse().forEach((k,n)=>{const im=new Image();im.className='pt tri t'+(2-n);im.alt='';im.src=ART['talk_'+k];I.prepend(im)});I.classList.add('has')}else if(u){const im=new Image();im.className='pt'+(shown?'':' in0');im.alt='';im.src=u;const I=$('.in',d);$('i.av',I).remove();I.prepend(im);I.classList.add('has');shown=1}}hydrate(d);if((pg.m||o.mood)==='sleepy'&&tick-wakeAt<2&&!art('npc_sleeper')&&!ART.talk_sleeper){const v=$('.av',d);mountAv(v,e.look,{mood:'closed'});const h=document.createElement('u');h.className='rub';h.style.setProperty('--c',e.look.oc);d.querySelector('.in').append(h);setTimeout(()=>{h.remove();if(v.isConnected)mountAv(v,e.look,{mood:'sleepy'})},2000)}
+    d.innerHTML=`<div class="in${o.aff?' lv':''}" role="dialog" aria-label="${esc(all?GROUP.name:E.name)}"><i class="av" data-av="${esc(JSON.stringify([E.look,{pose:i%2&&!o.aff?'toast':'idle',mood:pg.m||o.mood||''}]))}"></i><span class="nm">${all?`${GROUP.name}<small>三人一起</small>`:esc(E.full||E.name)+(E.sub?`<small>${esc(E.sub)}</small>`:'')}</span>${o.aff&&!all?affHeart(E)+affBar(E):''}<p>${esc(t)}</p>${last&&o.rw?`<div class="trw"><b>完成獎勵</b>${o.rw}</div>`:''}<div class="ops${last?(ops||[]).some(o=>o.t[0]==='「')?' col':(ops||[]).length>2?' side':'':''}">${last?(ops||[{t:'下次聊'}]).map((o,k)=>`<button class="b s ${(ops||[]).length>2&&!o.q?'o':o.c||'o'}" data-k="${k}">${esc(/^[❗❓]/u.test(o.t)?o.t:o.t.replace(/^[^\p{L}\p{N}「（]+/u,''))}</button>`).join(''):`<button class="b s g" data-nx>繼續（${i+1}/${pages.length}）</button>`}</div></div>`;{const m=pg.m||o.mood,u=ART['talk_'+E.id+'_'+m]?ART['talk_'+E.id+'_'+m]:ART['talk_'+E.id];if(all){const I=$('.in',d);$('i.av',I).remove();GROUP.ids.slice().reverse().forEach((k,n)=>{const im=new Image();im.className='pt tri t'+(2-n);im.alt='';im.src=ART['talk_'+k];I.prepend(im)});I.classList.add('has')}else if(u){const im=new Image();im.className='pt'+(shown?'':' in0');im.alt='';im.src=u;const I=$('.in',d);$('i.av',I).remove();I.prepend(im);I.classList.add('has');shown=1}}hydrate(d);if((pg.m||o.mood)==='sleepy'&&tick-wakeAt<2&&!art('npc_sleeper')&&!ART.talk_sleeper){const v=$('.av',d);mountAv(v,e.look,{mood:'closed'});const h=document.createElement('u');h.className='rub';h.style.setProperty('--c',e.look.oc);d.querySelector('.in').append(h);setTimeout(()=>{h.remove();if(v.isConnected)mountAv(v,e.look,{mood:'sleepy'})},2000)}
     $$('.ops.side .b',d).forEach(b=>{for(let z=15;b.scrollWidth>b.clientWidth&&z>11;z-=.5)b.style.fontSize=z+'px'});   // 選項一律一行，太長就縮小字
     on(d,'[data-nx]',()=>{Snd.play('tap');i++;draw()});if(o.aff&&!last)$('p',d).onclick=()=>$('[data-nx]',d)?.click();on(d,'[data-k]',b=>{Snd.play('tap');end();const o=(ops||[{}])[+b.dataset.k];o.f&&o.f()})};draw()}
 const mq=[];let mqBusy=false;
@@ -1729,7 +1734,7 @@ function gate(){clearInterval(gateT);running=false;$('#hud').hidden=true;closeSh
   on(d,'[data-adult]',b=>{b.classList.toggle('on');S.adult=b.classList.contains('on');$('[data-in]',d).disabled=!S.adult;save()});
   on(d,'[data-g]',()=>Auth.google());
   on(d,'[data-in]',()=>{Snd.init();Snd.play('tap');S.profile?enter():signup()});gateT=setInterval(()=>{const c=$('#ck');if(c)c.textContent=clock()},5000)}
-function devLogin(){const b=sheet('老闆入口',`<form><label class="lab" for="pw">通關密語</label><input id="pw" type="password" autocomplete="off"><p class="mut" data-m hidden>密語不對，再想想</p><button class="b w" style="margin-top:12px">進入</button></form>`);$('#pw').focus();
+function devLogin(){if(!LOCALDEV)return toast(S.boss?'妳已經是老闆了':'老闆請用 Google 帳號登入');const b=sheet('老闆入口',`<form><label class="lab" for="pw">通關密語</label><input id="pw" type="password" autocomplete="off"><p class="mut" data-m hidden>密語不對，再想想</p><button class="b w" style="margin-top:12px">進入</button></form>`);$('#pw').focus();
   $('form',b).onsubmit=e=>{e.preventDefault();if($('#pw').value!==DEV_PASSWORD){$('[data-m]',b).hidden=false;return}S.boss=true;S.adult=true;Snd.init();closeSheet();if(!S.profile){S.profile={name:'希希姊',ig:'',threads:'',pics:[0,0,0],hide:true};S.look={...BOSS_LOOK};S.tutorial=true;S.coins=Math.max(S.coins,5000)}Store.save(S);if(running){hud();hudAv();bossIn()}else enter()}}
 /* 照片：壓縮到長邊 640px 再存，避免塞爆 localStorage（之後改傳 Supabase Storage） */
 const shrink=f=>new Promise((r,j)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,640/Math.max(i.width,i.height)),[c,g]=mkCanvas(i.width*k|0,i.height*k|0);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.72))};i.onerror=j;i.src=u});
@@ -2433,7 +2438,7 @@ const loveDue=(id,at)=>loveV(id)>=at&&!S.loveReward[id+'_'+at];
 const affBar=e=>{const v=loveV(e.id),A=AFF[e.id];return`<div class="af"><b>❤️ ${AFFN[loveLv(v)]}</b><span class="afb" role="img" aria-label="好感度 ${v}，滿分 100"><i style="width:${v}%"></i>${[30,60,100].map(r=>`<u class="${S.loveReward[e.id+'_'+r]?'ok':''}" style="left:${r}%">🎁</u>`).join('')}</span><small>${v} / ${LOVE.max}</small></div><div class="aft"><span class="tag p">${A.type==='H'?'不分':A.type}</span><span class="tag">${A.tag}</span></div>`};
 /* 胸口的愛心：顏色隨關係階段加深，越熟跳得越快。HP＝愛心中心在立繪上的位置（寬、高的百分比） */
 const HP={barista:[58,57],reader:[61,57],clerk:[53,58],sleeper:[43,53],coco:[61,57],nina:[59,58],dj:[57,53],sera:[58,55],vanessa:[60,57],claire:[60,57]};
-const affHeart=e=>{const l=loveLv(loveV(e.id));return`<svg class="lh l${l}" style="--hx:${(HP[e.id]||[58,57])[0]/100};--hy:${(HP[e.id]||[58,57])[1]/100}" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 41C8 29 3 22 3 14A10.500 10.500 0 0 1 24 10.500 10.500 10.500 0 0 1 45 14C45 22 40 29 24 41Z" stroke="#3d2433" stroke-width="3.500" stroke-linejoin="round"/><path d="M11 15a5 5 0 0 1 5-5" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".75"/></svg>`};
+const affHeart=e=>{const l=loveLv(loveV(e.id));return`<svg class="lh l${l}" style="--hx:${(HP[e.id]||[58,57])[0]/100};--hy:${(HP[e.id]||[58,57])[1]/100}" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 41C8 29 3 22 3 14A10.500 10.500 0 0 1 24 10.500 10.500 10.500 0 0 1 45 14C45 22 40 29 24 41Z"/><path d="M11 15a5 5 0 0 1 5-5" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".75"/></svg>`};
 let affLast='';
 const affLine=e=>loveT(affLast=pick(AFF[e.id].say[loveLv(loveV(e.id))].filter(t=>t!==affLast)));
 const affXY=e=>{const h=e.bed!=null&&W[3].beds[e.bed].head;return h?[h[0],h[1]-78]:[e.x,e.y-(e.up||0)-120*K]};
@@ -2567,7 +2572,7 @@ const QOK={go:(q,st,d)=>d===q.id,pick:(q,st,d)=>d===q.id,give:(q,st,d)=>d===q.id
 function QE(ev,d,quiet){if(!running||!S.profile)return;for(const q of qAct()){const s=qSt(q),i=q.steps.findIndex((st,i)=>!s[i]&&st.t===ev&&qOpenStep(q,st,s)&&QOK[ev](q,st,d));if(i<0)continue;s[i]=true;save();qTick();
     if(!quiet){Snd.play('claim');toast(s.every(Boolean)?`📜 「${q.title}」都做好了，回 ${FLOORS[npcOf(q.npc).floor].ch} 找 ${qNm(q.npc)}`:`📜 ${qName(q,q.steps[i])}　✓`)}}}
 /* ---------- 對話 ---------- */
-function qIntro(q){const e=npcOf(q.npc),L=q.intro.map(qT);const Z=L.at(-1),R='\n\n🎁 '+qRw(q,1).map(([i,t])=>i===COIN?t:i+t).join('、');talk(e,[...L.slice(0,-1),Z.t?{...Z,t:Z.t+R}:Z+R],[{t:'接下委託',c:'g',f:()=>qTake(q)},{t:'我再想想'}],qO(q))}
+function qIntro(q){const e=npcOf(q.npc),L=q.intro.map(qT);talk(e,L,[{t:'接下委託',c:'g',f:()=>qTake(q)},{t:'我再想想'}],{...qO(q),rw:qRwH(q)})}
 function qTake(q){if(noGhost()||qStat(q)!=='open')return;const D=qStore(q);D.on[q.id]=q.steps.map(()=>false);qSitT[q.id]=0;save();Snd.play('claim');burst('📜',me.x,me.y-120,3);q.steps.forEach(st=>{if(st.t==='mood'&&st.v&&st.v.includes(S.look.badge))QE('mood',S.look.badge,1)});qTick();
   const st=q.steps[0];if(st.t==='pick')return qAsk(q,0);toast(`📜 接下「${q.title}」：${qName(q,q.steps[q.steps.findIndex((s,i)=>!qSt(q)[i])]||st)}`)}
 function qAsk(q,i){const st=q.steps[i],e=npcOf(q.npc),L=[st.ok,...st.no].map((t,k)=>({t,k})).sort(()=>Math.random()-.5);
@@ -2581,7 +2586,7 @@ function qToast(q){const e=npcOf(q.npc),st=q.steps.find((s,i)=>s.t==='toast'&&!q
 /* 坐下之後她會先開口；下一步是回答問題就直接接著問 */
 function qSat(q,st){const s=qSt(q);if(!s||$('#talk')||sheetEl)return;const i=q.steps.findIndex((p,i)=>!s[i]&&qOpenStep(q,p,s)),n=q.steps[i],e=npcOf(q.npc);if(st.after)return qStat(q)==='ready'?qDone(q,st.after):talk(e,st.after.map(qT),[...(n&&n.t==='toast'?[{t:'🥂 和她們碰杯',c:'g',f:()=>qToast(q)}]:[]),{t:'再坐一下'}],qO(q));if(n&&n.t==='pick'&&q.bonus)qAsk(q,i)}
 function qRun(q,i){const st=q.steps[i],e=npcOf(st.npc);talk(e,st.lines.map(qT),[{t:'📌 好，我這就回去',c:'g',f(){QE('go',q.id)}}],{noq:1,lock:1,aff:AFF[st.npc]?1:0})}
-function qDone(q,pre){const e=npcOf(q.npc);if(qStat(q)!=='ready')return;talk(e,[...(pre||[]),...q.done].map(qT),[{t:'🎁 收下獎勵',c:'g',f:()=>qClaim(q)}],{...qO(q,'blush'),lock:1})}
+function qDone(q,pre){const e=npcOf(q.npc);if(qStat(q)!=='ready')return;talk(e,[...(pre||[]),...q.done].map(qT),[{t:'🎁 收下獎勵',c:'g',f:()=>qClaim(q)}],{...qO(q,'blush'),lock:1,rw:qRwH(q)})}
 function qClaim(q){if(qStat(q)!=='ready')return;const D=qStore(q),r=q.rw,e=npcOf(q.npc);delete D.on[q.id];D.done[q.id]=Date.now();
   S.coins+=r.coins;for(const[k,n]of r.items)k==='ticket'?S.tickets+=n:S.food={...(S.food||{}),[k]:((S.food||{})[k]||0)+n};   // 獎勵可以超過背包 10 份上限，不會被吃掉
   if(r.aff&&AFF[q.npc])loveAdd(e,r.aff);if(r.badge&&!S.qBadge.includes(r.badge))S.qBadge.push(r.badge);if(r.title&&!S.qTitle.includes(r.title))S.qTitle.push(r.title);
@@ -2650,10 +2655,10 @@ const realOn=()=>NET.st==='on', reals=()=>BOTS.filter(e=>e.real), realPeople=()=
 /* ---------- 檢查別人傳來的資料 ---------- */
 const nz=(v,a,b,d=a)=>Number.isFinite(+v)?clamp(+v,a,b):d, tx=(v,n)=>String(v??'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').slice(0,n);
 const HEX=/^#[0-9a-f]{6}$/i, inL=(L,v,d)=>L.some(([k])=>k===v)?v:d;
-function okLook(L){L=L&&typeof L==='object'?L:{};const boss=L.outfit==='boss';return{hair:inL(HAIRS,L.hair,'bob'),hc:HEX.test(L.hc)?L.hc:HAIRC[0],outfit:boss?'boss':inL(OUTFITS,L.outfit,'suit'),oc:HEX.test(L.oc)?L.oc:CLOC[0],acc:inL(ACCS,L.acc,'none'),bot:inL(BOTS2,L.bot,'def'),skin:nz(L.skin,0,SKINS.length-1)|0,badge:censor(tx(L.badge,12)),...(boss?{boss:1,prop:'flute'}:{})}}
+function okLook(L,founder){L=L&&typeof L==='object'?L:{};if(isBossL(L))return founder?{...BOSS_LOOK,badge:censor(tx(L.badge,12))}:okLook({...L,outfit:'suit',hair:'bob'});return{hair:inL(HAIRS,L.hair,'bob'),hc:HEX.test(L.hc)?L.hc:HAIRC[0],outfit:inL(OUTFITS,L.outfit,'suit'),oc:HEX.test(L.oc)?L.oc:CLOC[0],acc:inL(ACCS,L.acc,'none'),bot:inL(BOTS2,L.bot,'def'),skin:nz(L.skin,0,SKINS.length-1)|0,badge:censor(tx(L.badge,12))}}
 const myMeta=()=>{const{hair,hc,outfit,oc,acc,bot,skin,badge}=S.look;return{n:S.profile.name,l:{hair,hc,outfit,oc,acc,bot,skin,badge},v:myLv(),t:S.title||'',b:S.boss?1:0}};
 /* ---------- 真人進場、更新、離場 ---------- */
-function setPeer(k,m){const id0='u'+k.split('.')[0],L=okLook(m.l);let e=NET.peers.get(k);const isNew=!e;
+function setPeer(k,m){const id0='u'+k.split('.')[0],L=okLook(m.l,m.b===1);let e=NET.peers.get(k);const isNew=!e;
   if(isNew){const id=k.split('.')[0]===S.nid||BOTS.some(b=>b.id===id0)?'u'+k.replace('.','_'):id0,p=near(W[1],...W[1].spawn);e={id,key:k,kind:'bot',real:true,floor:1,x:p[0]+rnd(-40,40),y:p[1],dir:1,path:[],pics:[],type:'',bio:'',t:1e9,t0:rnd(0,4),sitT:1e9,cr:{}};NET.peers.set(k,e);BOTS.push(e);ents.push(e)}
   e.name=censor(tx(m.n,10).trim())||'客人';e.look=L;e.lv=nz(m.v,1,LV_MAX,1)|0;e.title=censor(tx(m.t,12));e.role=m.b===1?'founder':'';return isNew?e:null}
 function dropPeer(k){const e=NET.peers.get(k);if(!e)return;NET.peers.delete(k);if(e.sit)e.sit.who=null;if(e.bed!=null&&W[3].beds[e.bed].who===e.id)W[3].beds[e.bed].who=null;BOTS.splice(BOTS.indexOf(e),1);const i=ents.indexOf(e);if(i>=0)ents.splice(i,1);if(running)log(1,null,`${e.name} 先離開了，下次再聊`);hud()}
@@ -2724,11 +2729,20 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NET.want&
 addEventListener('pagehide',()=>{if(NET.ch)NET.ch.untrack()});
 /* ---------- 在線名單、真人小名片 ---------- */
 const NETT={off:'單人模式',wait:'連線中',on:'已連線',re:'重新連線中',fail:'連不上，先單人玩'};
-function whoSheet(){const L=realPeople().sort((a,b)=>(b.floor===floor)-(a.floor===floor)),b=sheet('在店裡的人',`<p class="mut">${NETT[NET.st]}。${realOn()?`連妳一共 ${L.length+1} 位真人，名字是綠底。`:'連上之後，朋友會出現在這裡。'}</p>${L.map(e=>`<button class="item" style="text-align:left;width:100%" data-c="${esc(e.id)}"><span class="avp s">${av(e.look,{head:1})}</span><div><b>${esc(e.name)}</b><small>Lv.${e.lv}・${e.bed!=null?'睡覺中':'在 '+FLOORS[e.floor].ch}${e.floor===floor?'（同一層）':''}</small></div></button>`).join('')||(realOn()?'<p>現在只有妳一位真人。把網址傳給朋友，請她們一起進來。</p>':'')}
-   <button class="sw box ${S.set.nosim?'':'on'}" style="flex-direction:row" data-sim><span class="left">顯示虛擬玩家<br><small class="mut">關掉就只看得到真人和店員</small></span><em></em></button>${NET.st==='fail'||NET.st==='re'?'<button class="b w" data-re>重新連線</button>':''}`);
-  on(b,'[data-c]',x=>{const e=BOTS.find(q=>q.id===x.dataset.c);closeSheet();e?card(e):toast('她剛剛離開了')});on(b,'[data-sim]',x=>{S.set.nosim=!S.set.nosim;save();x.classList.toggle('on');simShow()});on(b,'[data-re]',()=>{closeSheet();NET.try=0;NET.st='re';netJoin()})}
+const INVITE='https://yociknows.github.io/Lazymoonbar/';
+/* 複製文字：IG、LINE 內建瀏覽器常擋新寫法，再用舊方法試一次 */
+async function copyT(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+function whoSheet(){const L=realPeople().sort((a,b)=>(b.floor===floor)-(a.floor===floor)),b=sheet('在店裡的人',`<p class="mut">${NETT[NET.st]}。${realOn()?`連妳一共 ${L.length+1} 位真人，名字是綠底。`:'連上之後，朋友會出現在這裡。'}</p>${L.map(e=>`<button class="item" style="text-align:left;width:100%" data-c="${esc(e.id)}"><span class="avp s">${av(e.look,{head:1})}</span><div><b>${esc(e.name)}</b><small>Lv.${e.lv}・${e.bed!=null?'睡覺中':'在 '+FLOORS[e.floor].ch}${e.floor===floor?'（同一層）':''}</small></div></button>`).join('')||(realOn()?'<p>現在只有妳一位真人。</p>':'')}
+   <div class="box"><b>邀請朋友</b><div style="display:flex;gap:8px;align-items:center"><span class="mut" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:all">${INVITE.replace('https://','')}</span><button class="b g s" style="flex:none" data-inv>複製網址</button></div></div>
+   <button class="sw box ${S.set.sim?'on':''}" style="flex-direction:row" data-sim><span class="left">顯示虛擬玩家<br><small class="mut">預設關閉，只看得到真人和店員</small></span><em></em></button>${NET.st==='fail'||NET.st==='re'?'<button class="b w" data-re>重新連線</button>':''}`);
+  on(b,'[data-inv]',async x=>{const ok=await copyT(INVITE);Snd.play(ok?'claim':'tap');x.textContent=ok?'已複製':'長按網址複製';toast(ok?'網址複製好了，貼給朋友吧':'這個瀏覽器不能自動複製，長按網址就可以');setTimeout(()=>{if(x.isConnected)x.textContent='複製網址'},2500)});
+  on(b,'[data-c]',x=>{const e=BOTS.find(q=>q.id===x.dataset.c);closeSheet();e?card(e):toast('她剛剛離開了')});on(b,'[data-sim]',x=>{S.set.sim=!S.set.sim;save();x.classList.toggle('on');simShow()});on(b,'[data-re]',()=>{closeSheet();NET.try=0;NET.st='re';netJoin()})}
 const simOff=new Set();
-function simShow(){for(const e of BOTS){if(e.real)continue;if(S.set.nosim&&!removed.has(e.id)){simOff.add(e.id);removed.add(e.id);if(e.sit)standEnt(e);if(e.bed!=null)W[3].beds[e.bed].who=null}else if(!S.set.nosim&&simOff.has(e.id)){simOff.delete(e.id);removed.delete(e.id);if(e.bed!=null){const b=W[3].beds[e.bed],n=b.who?W[3].beds.find(x=>!x.who):b;if(n)putBed(e,n.i)}}}hud()}
+/* 虛擬玩家預設不出現（S.set.sim），關著的時候仍可當小遊戲的對手 */
+function simShow(){for(const e of BOTS){if(e.real)continue;if(!S.set.sim&&!removed.has(e.id)){simOff.add(e.id);if(e.sit){e.sim0=e.sit;standEnt(e)}removed.add(e.id);if(e.bed!=null)W[3].beds[e.bed].who=null}
+    else if(S.set.sim&&simOff.has(e.id)){simOff.delete(e.id);removed.delete(e.id);if(e.bed!=null){const b=W[3].beds[e.bed],n=b.who?W[3].beds.find(x=>!x.who):b;if(n)putBed(e,n.i)}else if(e.sim0&&!e.sit&&seatFree(e.floor,e.sim0))sitEnt(e,e.sim0);e.sim0=null}}
+  /* 虛擬玩家開的包廂也跟著收起來，變成空包廂 */
+  for(const r of W[4].rooms){if(r.st&&simOff.has(r.st.host)){r.sim0=r.st;r.st=null}else if(r.sim0&&S.set.sim){if(!r.st)r.st=r.sim0;r.sim0=null}}roomGrid();hud()}
 function realCard(e){const b=sheet('小名片',`<div class="avp">${av(e.look,{head:1})}<div><b class="nm2">${esc(e.name)}</b><span class="tag ok">真人</span><span class="tag">Lv.${e.lv} ${lvTitle(e.lv)}</span>${e.title?`<span class="tag">👑 ${esc(e.title)}</span>`:''}${e.look.badge?`<span class="tag">💭 ${esc(e.look.badge)}</span>`:''}<p class="mut">${e.bed!=null?'在 3F 睡覺中':'在 '+FLOORS[e.floor].tag}</p></div></div>
    ${e.floor!==floor?'<button class="b o w" data-find>去找她</button>':''}<button class="b g w" data-treat>🥂 請她喝一杯<small class="sub">Shot ${fmt(M('gift').price)} 幣起，也可以選調酒</small></button><button class="b o s" data-mute>${muted.has(e.id)?'解除靜音':'靜音她（她不會知道）'}</button><p class="mut">照片、社群帳號和私訊，等帳號功能開放後才會出現。</p>`,{cls:'sweet',head:`<button class="b o s" data-rp>${ic('flag')}檢舉 / 封鎖</button>`});
   on(b.parentElement,'[data-rp]',()=>report(e));on(b,'[data-treat]',()=>BOTS.includes(e)?treat(e):toast('她剛剛離開了'));on(b,'[data-mute]',()=>{muteT(e);closeSheet()});on(b,'[data-find]',()=>{closeSheet();if(me.bed!=null||me.ghost)return toast('先起床再去找她');goFloor(e.floor,e.bed!=null?bedside(W[3].beds[e.bed]):[e.x+50,e.y+30])})}
@@ -2752,7 +2766,7 @@ const cMail=()=>{const[m,d]=(CL.user?.email||'').split('@');return d?m.slice(0,2
 /* ---------- 登入 ---------- */
 const inApp=()=>{const u=navigator.userAgent;return/Barcelona/i.test(u)?'Threads':/Instagram/i.test(u)?'IG':/\bLine\//i.test(u)?'LINE':/FBAN|FBAV|FB_IAB/i.test(u)?'Facebook':/; wv\)/.test(u)?'這個 App':''};
 function openOut(n){const u=location.origin+location.pathname,b=sheet('換個瀏覽器登入',`<p>Google 不允許在${n}裡面直接登入。用 ${/iPhone|iPad/.test(navigator.userAgent)?'Safari':'Chrome'} 打開就可以。</p><p class="mut">點畫面右上角或右下角的選單，選「在瀏覽器中開啟」。找不到的話，複製網址貼到瀏覽器。</p>${n==='LINE'?`<a class="b g w" style="text-decoration:none" href="${esc(u)}?openExternalBrowser=1">用瀏覽器打開</a>`:''}<button class="b w" data-cu>複製網址</button>`);
-  on(b,'[data-cu]',async x=>{try{await navigator.clipboard.writeText(u);x.textContent='複製好了'}catch{x.textContent=u}})}
+  on(b,'[data-cu]',async x=>{x.textContent=await copyT(u)?'複製好了':u})}
 Auth.google=async()=>{Snd.play('tap');if(CL.user)return cloudSheet();if(!/^https?:$/.test(location.protocol))return toast('要從正式網址打開才能登入');const n=inApp();if(n)return openOut(n);if(CL.busy)return;CL.busy=true;toast('正在前往 Google');
   try{Store.save(S);const{error}=await(await sbClient()).auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error)throw error}catch(e){console.warn('login',e);toast('現在連不上，等一下再試')}setTimeout(()=>CL.busy=false,4000)};
 Auth.html=()=>(CL.user?`<p class="mut"><i class="nd on"></i>已登入 ${esc(cMail())}</p>`:'<button class="b o w" data-g>使用 Google 登入</button>')+`<a class="mut" href="${PRIV}" target="_blank" rel="noopener">隱私權政策與使用條款</a>`;
@@ -2786,7 +2800,12 @@ async function cSync(){const c=await sbClient(),me_=CL.user.id,T=()=>c.from('sav
     if(row){if(cDirty()){CL.st='save';const d=packSave(),t=JSON.stringify(d),u=bad(await T().update({data:d}).eq('user_id',me_).eq('rev',S.crev).select('rev').maybeSingle());if(!u)return false;cMark(u.rev,t)}CL.at=Date.now();CL.st='ok';return true}}
   else{const row=bad(await T().select('data,rev,updated_at').eq('user_id',me_).maybeSingle());if(row){if(!S.profile)cUse(row);else cChoose(row,1);return false}}
   CL.st='save';const d=packSave(),t=JSON.stringify(d),u=bad(await T().insert({user_id:me_,data:d}).select('rev').single());cMark(u.rev,t);CL.at=Date.now();CL.st='ok';return true}
-function onUser(u){const was=CL.user?.id;CL.user=u;if(u?.id===was)return;if(!running&&$('.full')&&!$('.full form'))gate();if(u)cloudSync().then(ok=>{if(ok&&S.cnew){delete S.cnew;save();toast('登入成功，進度會自動存到雲端')}})}
+/* 老闆身分：只看資料表 admins，前端不能自己指定。查不到表（還沒建）就維持原樣 */
+if(!LOCALDEV&&!S.uid&&S.boss){S.boss=false;save()}
+async function cBoss(){const r=await(await sbClient()).from('admins').select('user_id').maybeSingle();if(r.error)throw r.error;const ok=!!r.data;if(ok){S.adult=true;
+    if(!S.bossLook){S.bossLook=1;S.look={...BOSS_LOOK,badge:S.look?.badge||''};S.tutorial=true;if(!S.profile)S.profile={name:'希希姊',ig:'',threads:'',pics:[null,null,null],hide:true};me.look=S.look}}
+  if(ok!==!!S.boss){S.boss=ok;if(running){hud();hudAv();if(ok)bossIn()}else if($('.full')&&!$('.full form')&&!sheetEl)gate()}else if(running)hudAv();save()}
+function onUser(u){const was=CL.user?.id;CL.user=u;if(u?.id===was)return;if(!running&&$('.full')&&!$('.full form'))gate();if(u)cloudSync().then(ok=>{cBoss().catch(e=>console.warn('boss',e.message||e));if(ok&&S.cnew){delete S.cnew;save();toast('登入成功，進度會自動存到雲端')}})}
 setInterval(()=>{if(CL.user&&!document.hidden&&!sheetEl)cloudSync()},20000);
 document.addEventListener('visibilitychange',()=>{cPlay();if(CL.user)document.hidden?cDirty()&&cloudSync():cloudSync()});
 addEventListener('online',()=>cloudSync());
