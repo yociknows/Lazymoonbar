@@ -328,6 +328,11 @@ button.pill{color:inherit;font:inherit;font-size:13px;cursor:pointer;min-height:
 
 /* 對話框裡的委託獎勵：小標題＋小字 */
 .trw{border-top:1px solid rgba(244,201,122,.28);margin:12px 0 14px;padding-top:10px}.trw>b{display:block;color:#F4C97A;font-size:13px;margin-bottom:6px}.trw .qrw{margin:0}.trw .qrw span{font-size:12.5px}
+
+/* 珠寶店 */
+.rgb{display:flex;gap:12px;align-items:center;border-radius:18px;padding:10px 14px;background:radial-gradient(circle at 22% 50%,rgba(255,230,170,.32),transparent 62%),rgba(20,82,74,.45)}.rgb i{flex:none;width:112px;height:112px}.rgb svg{width:100%;height:100%;display:block}.rgb>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.rgb b{font-size:18px;line-height:1.3}.rgb small{font-size:13.5px;line-height:1.45}
+.lf{grid-template-columns:1fr 1fr!important;grid-template-rows:repeat(4,auto)!important;grid-auto-flow:column!important}
+.bagc{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}.bagc span{flex:1}.bagc b{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -345,10 +350,10 @@ button.pill{color:inherit;font:inherit;font-size:13px;cursor:pointer;min-height:
 <script>
 "use strict";
 /* 1F 場景底圖（base64，很長，請略過這一行） */
-const BG_DATA="img/bg.webp?v=1231t";
-const SB_LIB="lib/supabase.js?v=1231t",BUILD_VER="1231t";
+const BG_DATA="img/bg.webp?v=0101a";
+const SB_LIB="lib/supabase.js?v=0101a",BUILD_VER="0101a";
 /* 替換用圖檔（assets/ 內嵌） */
-const ART={"talk_barista": "img/talk_barista.webp?v=1231t", "talk_claire": "img/talk_claire.webp?v=1231t", "talk_clerk": "img/talk_clerk.webp?v=1231t", "talk_coco": "img/talk_coco.webp?v=1231t", "talk_dj": "img/talk_dj.webp?v=1231t", "talk_drunk": "img/talk_drunk.webp?v=1231t", "talk_momo": "img/talk_momo.webp?v=1231t", "talk_nina": "img/talk_nina.webp?v=1231t", "talk_reader": "img/talk_reader.webp?v=1231t", "talk_sera": "img/talk_sera.webp?v=1231t", "talk_sleeper": "img/talk_sleeper.webp?v=1231t", "talk_tetsu": "img/talk_tetsu.webp?v=1231t", "talk_vanessa": "img/talk_vanessa.webp?v=1231t", "talk_xixi": "img/talk_xixi.webp?v=1231t"};
+const ART={"talk_barista": "img/talk_barista.webp?v=0101a", "talk_claire": "img/talk_claire.webp?v=0101a", "talk_clerk": "img/talk_clerk.webp?v=0101a", "talk_coco": "img/talk_coco.webp?v=0101a", "talk_dj": "img/talk_dj.webp?v=0101a", "talk_drunk": "img/talk_drunk.webp?v=0101a", "talk_momo": "img/talk_momo.webp?v=0101a", "talk_nina": "img/talk_nina.webp?v=0101a", "talk_reader": "img/talk_reader.webp?v=0101a", "talk_sera": "img/talk_sera.webp?v=0101a", "talk_sleeper": "img/talk_sleeper.webp?v=0101a", "talk_tetsu": "img/talk_tetsu.webp?v=0101a", "talk_vanessa": "img/talk_vanessa.webp?v=0101a", "talk_xixi": "img/talk_xixi.webp?v=0101a"};
 /* ============================================================
    1. 設定區：最常需要改的東西都在這裡
    ============================================================ */
@@ -367,7 +372,7 @@ const MUSIC_TRACKS=[
   {name:'性感慢拍 R&B',url:'',song:'rnb'},
 ];
 /* 其他場景的配樂 */
-const SCENE_MUSIC={f2:{name:'2F 扭蛋音樂盒',url:'',song:'box'},f3:{name:'3F 晚安搖籃曲',url:'',song:'lull'},f4:{name:'B1 絲絨包廂',url:'',song:'velvet'},f5:{name:'B2 霓虹遊樂場',url:'',song:'arcade'},f6:{name:'B3 伸展台 Disco',url:'',song:'disco'},party:{name:'開香檳派對',url:'',song:'disco'},battle:{name:'陀螺／騎馬對戰',url:'',song:'battle'},race:{name:'貓咪賽跑',url:'',song:'race'}};
+const SCENE_MUSIC={f7:{name:'4F 珠寶店音樂盒',url:'',song:'box'},f2:{name:'2F 扭蛋音樂盒',url:'',song:'box'},f3:{name:'3F 晚安搖籃曲',url:'',song:'lull'},f4:{name:'B1 絲絨包廂',url:'',song:'velvet'},f5:{name:'B2 霓虹遊樂場',url:'',song:'arcade'},f6:{name:'B3 伸展台 Disco',url:'',song:'disco'},party:{name:'開香檳派對',url:'',song:'disco'},battle:{name:'陀螺／騎馬對戰',url:'',song:'battle'},race:{name:'貓咪賽跑',url:'',song:'race'}};
 /* 圖檔替換：build 時把 assets/ 裡的 PNG 依檔名放進 ART（例：assets/acc_bow.png → ART.acc_bow），有檔案就用檔案，沒有就用內建繪圖。
    人偶圖層一律正方形透明底，以 1000x1000 計：頭部圓心 (500,390)、腳底 y=984。
    SLEEVE：換掉的衣服，手臂要用什麼顏色（例：{velvet:'#7A2352'}；不填就用玩家選的衣服顏色或膚色） */
@@ -424,6 +429,12 @@ const DEFAULT_MENU=[
  {id:'top_dragon',cat:'陀螺',name:'赤焰龍牙',price:2600,sta:0,e:'🌀',d:'撞擊後還能把人震開'},
  {id:'top_moon',cat:'陀螺',name:'滿月女王',price:4000,sta:0,e:'🌀',d:'店裡最強，也最貴'},
  {id:'paint',cat:'陀螺',name:'陀螺換色',price:150,sta:0,e:'🎨',d:'已擁有的陀螺都能換'},
+ {id:'ring_silver',cat:'戒指',name:'銀月素圈',price:520,sta:0,e:'💍',d:'簡單乾淨，每天戴著也不會卡到'},
+ {id:'ring_rose',cat:'戒指',name:'玫瑰金雙月',price:1314,sta:0,e:'💍',d:'兩彎月亮，靠在一起剛好是圓的'},
+ {id:'ring_gold',cat:'戒指',name:'古法金同心結',price:3344,sta:0,e:'💍',d:'師傅一鎚一鎚敲出來，生生世世'},
+ {id:'ring_night',cat:'戒指',name:'藍寶石夜空',price:5200,sta:0,e:'💍',d:'深藍色，要靠近才看得到光'},
+ {id:'ring_ruby',cat:'戒指',name:'紅寶石一見鍾情',price:6666,sta:0,e:'💍',d:'紅得很大方，就是要被看見'},
+ {id:'ring_star',cat:'戒指',name:'滿月鑽戒',price:9999,sta:0,e:'💍',d:'整間店最亮的一顆'},
  {id:'room',cat:'其他',name:'開包廂',price:100,sta:0,e:'🚪',d:'B1 包廂一間，今晚有效，最多 10 人'},
  {id:'bed',cat:'其他',name:'大通鋪床位',price:200,sta:0,e:'🛏️',d:'睡到體力補滿'},
 ];
@@ -435,7 +446,7 @@ const DEFAULT_LINES={
 /* 身分：目前用老闆密碼判定。串 Supabase 後改讀 profiles.role（只有後台能改），前端不可自行指定 */
 const ROLES={founder:{tag:'👑 老闆・創始人'}};
 const roleOf=e=>e.kind==='me'?(S.boss?'founder':''):(e.role||'');
-const FLOORS={1:{tag:'1F · 旗艦大廳',ch:'1F'},2:{tag:'2F · 心動盲盒交友',ch:'2F'},3:{tag:'3F · 星空大通鋪',ch:'3F'},4:{tag:'B1 · 包廂區',ch:'B1'},5:{tag:'B2 · 遊樂場',ch:'B2'},6:{tag:'B3 · 造型館',ch:'B3'}};
+const FLOORS={1:{tag:'1F · 旗艦大廳',ch:'1F'},2:{tag:'2F · 心動盲盒交友',ch:'2F'},3:{tag:'3F · 星空大通鋪',ch:'3F'},4:{tag:'B1 · 包廂區',ch:'B1'},5:{tag:'B2 · 遊樂場',ch:'B2'},6:{tag:'B3 · 造型館',ch:'B3'},7:{tag:'4F · 珠寶金飾店',ch:'4F'}};
 
 /* B2 遊樂場：每場體力、獎金、每晚領獎次數上限。免報名費、不下注，獎金固定由店家出 */
 const GAME={sta:10,cap:5,prize:{top:100,ride:80,dart:60},name:{top:'戰鬥陀螺',ride:'騎馬打仗',dart:'電子飛鏢'}};
@@ -455,7 +466,7 @@ if(S.capsule&&!S.capsule.sign)S.capsule=null;          // 舊版扭蛋沒有星�
 S.menu=S.menu||structuredClone(DEFAULT_MENU); for(const m of DEFAULT_MENU)if(!S.menu.some(x=>x.id===m.id))S.menu.push({...m});   // 補上新版才有的品項
 S.menu=S.menu.filter(m=>m.id!=='dart');          // 1F 單機飛鏢已改成電梯，飛鏢移到 B2
 S.lines=S.lines||{...DEFAULT_LINES};
-let saveT; const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>Store.save(S),150)};
+let saveT; const save=()=>{if(saveT)return;saveT=setTimeout(()=>{saveT=0;Store.save(S)},150)};   // 連續呼叫也保證 150ms 內存一次
 addEventListener('pagehide',()=>Store.save(S));
 const M=id=>S.menu.find(m=>m.id===id);
 /* 多人事件匯流排。send() 之後改成 channel.send({type:'broadcast',event:type,payload}) */
@@ -781,7 +792,7 @@ function svgHairFront(L){const h=L.hc,hi=ln('M190 104Q222 80 262 82',shade(h,.35
   half:pa('M147 262Q128 60 251 56Q374 60 357 262Q338 250 334 206Q330 158 292 118Q250 160 184 158Q172 176 170 210Q168 250 147 262Z',h)+pa('M322 82L292 60Q286 88 300 104ZM322 82L356 64Q360 92 342 106Z','#FF4DA6')+`<circle cx="322" cy="84" r="9" fill="#ffd0e6"/>`,
   buns:pa('M149 200Q134 62 252 57Q370 62 353 200Q340 190 336 160Q294 160 270 126Q236 160 184 152Q168 172 166 194Z',h)}[L.hair]||'')+hi}
 function svgHairCap(L){const h=L.hc;if(L.hair==='curl')return svgHairBack(L)+curls(h,[[190,140,34],[250,130,36],[310,140,34],[210,196,32],[290,196,32],[250,220,30]]);return svgHairBack(L)+(L.hair==='braid'?braids(h):'')+pa('M150 172Q142 62 252 58Q362 62 352 172Q352 236 306 250H196Q150 236 150 172Z',h)+ln('M252 74Q262 130 250 200M206 92Q196 140 204 196M300 92Q310 140 300 196',shade(h,-.25),4,'opacity=".6"')}
-function svgAcc(L,back){const a=L.acc;let s='';
+function svgAcc(L,back){let a=L.acc,s='';if(a==='yue'){a='glass';s+=`<g transform="translate(338,104) rotate(18)">${ln('M-34 26L30-22','#a9721c',7,'stroke-linecap="round"')}<path d="M10-34a24 24 0 1 0 20 34 25 25 0 0 1-20-34Z" fill="#f5c451"/><circle cx="33" cy="14" r="5" fill="#fff3cf" stroke-width="3"/>${ln('M33 -2v11','#a9721c',3)}</g>`}
   if(a==='cat')s+=pa('M168 104L160 34L222 68ZM334 104L344 34L280 68Z','#2e2540')+pa('M178 88L173 54L204 70ZM326 88L331 54L298 70Z','#ff8cb8','stroke="none"')+ln('M158 118Q250 34 346 118','#2e2540',7);
   if(a==='beret')s+=pa('M146 116Q140 40 250 36Q366 34 370 96Q372 122 338 118Q250 90 146 116Z','#7A2352')+ln('M252 38l4-14',LN,8);
   if(a==='rose')s+=`<g transform="translate(330,106)"><circle r="25" fill="#d42a5d"/><path d="M-10-4Q0-16 10-4Q12 10 0 10Q-14 8-6-4M-18 16l-16 12 4-20z" fill="#e8557f" stroke-width="4"/></g>`;
@@ -809,15 +820,16 @@ const HEADX={slump:[24,14,24]};   // 姿勢 → 頭部旋轉、位移
 function avatarSegments(L,pose,back,mood){
   const sitL=pose.startsWith('S-');if(sitL)pose=pose.slice(2);const up=pose==='bow'?[38,250,352]:null, hx=HEADX[pose], p=pose==='slump'?'sit':pose, seg=[], st=`stroke="${LN}" stroke-width="${LW}" stroke-linejoin="round"`;
   const add=(k,svg,t,tint)=>{if(k&&art(k))seg.push({im:art(k),t,tint});else if(svg)seg.push({svg,t})}; if(L.npc&&art('npc_'+L.npc)&&!back)return[{im:art('npc_'+L.npc)}];
-  const T=h=>({rot:up,head:h?hx:null}); const headOnly=pose==='head';
+  const F=L.fat||0,T=h=>({rot:up,head:h?hx:null,w:F?h?1+F*.32:1+F:0});   // fat：身形，0＝標準，0.36＝圓潤；身體加寬多、頭加寬少
+   const headOnly=pose==='head';
   const kg=KIGU[L.outfit];if(kg&&HATS.includes(L.acc))L={...L,acc:'none'};
-  if(!headOnly){ if(!back)kg?add('outfit_'+L.outfit+'_tail',kiguTail(L.outfit),T(0)):add('hair_'+L.hair+'_behind',svgHairBack(L),T(1),L.hc); add('',svgLegs(L,sitL?'sit':p),{}); const st2=sitL||p==='sit'||p==='book',ok_='outfit_'+L.outfit+(back?'_back':st2?'_sit':''); if(art(ok_)){const fr=FRONTP.includes(p)&&!back,A=svgBody(SLEEVE[L.outfit]?{...L,oc:SLEEVE[L.outfit],slv:SLEEVE[L.outfit]}:L,p,back,st2,'arms');if(!fr)add('',A,T(0));add(ok_,'',T(0));if(fr)add('',A,T(0))}else add('',svgBody(L,p,back,st2),T(0)); }
+  if(!headOnly){ if(!back)kg?add('outfit_'+L.outfit+'_tail',kiguTail(L.outfit),T(0)):add('hair_'+L.hair+'_behind',svgHairBack(L),T(1),L.hc); add('',svgLegs(L,sitL?'sit':p),{w:F?1+F*.72:0}); const st2=sitL||p==='sit'||p==='book',ok_='outfit_'+L.outfit+(back?'_back':st2?'_sit':''); if(art(ok_)){const fr=FRONTP.includes(p)&&!back,A=svgBody(SLEEVE[L.outfit]?{...L,oc:SLEEVE[L.outfit],slv:SLEEVE[L.outfit]}:L,p,back,st2,'arms');if(!fr)add('',A,T(0));add(ok_,'',T(0));if(fr)add('',A,T(0))}else add('',svgBody(L,p,back,st2),T(0)); }
   else if(!kg)add('hair_'+L.hair+'_behind',svgHairBack({...L,hair:['long','hime','wavy','half','n_sleeper'].includes(L.hair)?'bob':L.hair}),{},L.hc);
   add('',svgHead(L),T(1));
-  if(back)kg?add('outfit_'+L.outfit+'_hood_back',kiguHood(L.outfit,1),T(1)):add('hair_'+L.hair+'_back',svgHairCap(L),T(1),L.hc); else {add('face_'+(mood==='blush'&&p==='toast'?'happy':mood||'normal'),svgFace(L,p,mood),T(1)); add('hair_'+L.hair+'_front',svgHairFront(L),T(1),L.hc);if(kg)add('outfit_'+L.outfit+'_hood',kiguHood(L.outfit),T(1));}
+  if(back)kg?add('outfit_'+L.outfit+'_hood_back',kiguHood(L.outfit,1),T(1)):add('hair_'+L.hair+'_back',svgHairCap(L),T(1),L.hc); else {add('face_'+(mood==='blush'&&p==='toast'?'happy':mood||'normal'),svgFace(L,p,mood)+(F?ln('M232 243q18 9 36 0',shade(SKINS[L.skin],-.3),3.5,'stroke-linecap="round"'):''),T(1)); add('hair_'+L.hair+'_front',svgHairFront(L),T(1),L.hc);if(kg)add('outfit_'+L.outfit+'_hood',kiguHood(L.outfit),T(1));}
   {const A=svgAcc(L,back);if(A)add('acc_'+L.acc+(back&&art('acc_'+L.acc+'_back')?'_back':''),A,T(1))}
   if(!headOnly&&!back){const pr=pose==='toast'?(L.prop||'glass'):pose==='idle'||pose==='bow'||pose[0]==='w'&&pose!=='wave'?(L.prop==='flute'?'flute':''):L.prop==='book'?'book':''; if(pr)add('',svgProp(pr,pose),T(0));}
-  const tf=t=>t?((t.rot?`rotate(${t.rot}) `:'')+(t.head?`translate(${t.head[1]},${t.head[2]}) rotate(${t.head[0]},250,250)`:'')):'';
+  const tf=t=>t?((t.w?`translate(${(250*(1-t.w)).toFixed(1)},0) scale(${t.w.toFixed(3)},1) `:'')+(t.rot?`rotate(${t.rot}) `:'')+(t.head?`translate(${t.head[1]},${t.head[2]}) rotate(${t.head[0]},250,250)`:'')):'';
   const out=[];for(const s of seg){ if(s.im)out.push(s); else{const g=`<g transform="${tf(s.t)}">${s.svg}</g>`,l=out[out.length-1];if(l&&l.svg)l.svg+=g;else out.push({svg:g})} }
   return out.map(s=>s.im?s:{src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 -30 500 500"><g ${st}>${s.svg}</g></svg>`)});
 }
@@ -826,7 +838,7 @@ const AVS=300;
 /* 畫替換用的 PNG 圖層；頭髮會依玩家選的髮色染色（圖檔請用灰白色） */
 function drawLayer(g,{im,t,tint}){let s=im;if(tint){const[c,q]=mkCanvas(AVS*2,AVS*2);q.drawImage(im,0,0,AVS*2,AVS*2);q.globalCompositeOperation='multiply';q.fillStyle=tint;q.fillRect(0,0,AVS*2,AVS*2);q.globalCompositeOperation='destination-in';q.drawImage(im,0,0,AVS*2,AVS*2);s=c}const k=AVS/500;g.save();g.scale(k,k);g.translate(0,30);const R=(d,x,y)=>{g.translate(x,y);g.rotate(d*Math.PI/180);g.translate(-x,-y)};if(t?.rot)R(...t.rot);if(t?.head){g.translate(t.head[1],t.head[2]);R(t.head[0],250,250)}g.drawImage(s,0,-30,500,500);g.restore()}
 function avatar(L,pose='idle',back=false,mood=''){
-  const k=[L.hair,L.hc,L.skin,L.outfit,L.oc,L.acc,L.bot||'',L.prop||'',L.boss?1:0,L.npc||'',pose,back?1:0,mood].join('|'); let a=AV[k]; if(a){a.u=performance.now();return a}
+  const k=[L.hair,L.hc,L.skin,L.outfit,L.oc,L.acc,L.bot||'',L.prop||'',L.boss?1:0,L.fat||0,L.npc||'',pose,back?1:0,mood].join('|'); let a=AV[k]; if(a){a.u=performance.now();return a}
   const ks=Object.keys(AV);if(ks.length>170)ks.sort((x,y)=>AV[x].u-AV[y].u).slice(0,50).forEach(x=>delete AV[x]);   // 控制手機記憶體
   const c=document.createElement('canvas');c.width=c.height=AVS;a=AV[k]={c,ok:false,cb:[],u:performance.now()};
   Promise.all(avatarSegments(L,pose,back,mood).map(s=>{if(s.im)return s;const p=loadImg(s.src);delete imgCache[s.src];return p})).then(is=>{const g=c.getContext('2d');is.forEach(i=>i&&(i.im?drawLayer(g,i):g.drawImage(i,0,0,AVS,AVS)));a.ok=true;a.cb.forEach(f=>f());a.cb=[]});
@@ -1018,7 +1030,7 @@ if(WALKERS){let n=0;const C=[0,3,1,4,2,0,5,1,6,2,7,3],T={T:[['short','wolf','fad
   for(const[f,...L]of SIMS)for(const s of L){const[nm,t,...r]=s.split(' '),em=[...new Intl.Segmenter('en',{granularity:'grapheme'}).segment(r.pop())].map(x=>x.segment),[h,o,a]=T[t],i=n++;BOTS.push(mk('b'+(26+i),nm,f,lk(h[(i*3+f)%h.length],C[(i*5+f)%12],o[(i*2+f)%o.length],(i*3+1)%8,a[(i+f)%a.length],i%5===3?1:i%11===7?2:0,{badge:BADGES[i%7===2?8:i%7===4?9:i%9===1?10:i%6===5?4:0]}),t,r.join(' '),{pics:em,sim:1}))}}
 Object.entries({b20:16,b11:22,b6:19,b1:27}).forEach(([i,n])=>BOTS.find(b=>b.id===i).lv=n);
 /* NPC 頭銜：頭上小字、對話框名牌旁邊、好感度介面都會用到。full＝對話框裡的完整寫法 */
-const NPCT={drunk:'貓奴酒鬼',reader:'酷妹常客',clerk:'盲盒整理員',sleeper:'大通鋪睡神',dj:'駐店 DJ',coco:'髮型師',nina:'造型館店長',tetsu:'陀螺王',momo:'遊樂場關主',barista:'首席調酒師',xixi:'老闆娘',sera:'Mirror 主舞',vanessa:'Mirror 副唱',claire:'Mirror 門面'},NPCF={tetsu:'阿澈（A-Che）'};
+const NPCT={drunk:'貓奴酒鬼',reader:'酷妹常客',clerk:'盲盒整理員',sleeper:'大通鋪睡神',dj:'駐店 DJ',coco:'髮型師',nina:'造型館店長',tetsu:'陀螺王',yue:'珠寶設計師',liuli:'試戴模特兒',momo:'遊樂場關主',barista:'首席調酒師',xixi:'老闆娘',sera:'Mirror 主舞',vanessa:'Mirror 副唱',claire:'Mirror 門面'},NPCF={tetsu:'阿澈（A-Che）'};
 const npc=(id,name,floor,look,x)=>({id,name,floor,look:look&&{...look,npc:id},kind:'npc',sub:NPCT[id]||'',full:NPCF[id]||'',...x});
 const NPCS=[
  npc('xixi','希希姊',1,BOSS_LOOK,{x:818,y:914,dir:1,title:'老闆娘',big:1.06,up:46}),
@@ -1030,6 +1042,8 @@ const NPCS=[
  npc('dj','Luna',1,npcLook('n_luna'),{x:1205,y:592,fix:1,dj:1}),
  npc('coco','Coco',6,npcLook('n_coco'),{fix:1}),npc('nina','Nina',6,npcLook('n_nina'),{fix:1}),
  npc('m1','',6,lk('bob',4,'gown','#2c2b6a','tiara'),{fix:1,man:'outfit_gown'}),npc('m2','',6,lk('short',1,'cheong','#a8324a'),{fix:1,man:'outfit_cheong'}),npc('m3','',6,lk('pony',0,'bomber','#7A2352','cap',0,{bot:'pleat'}),{fix:1,man:'outfit_bomber'}),npc('m4','',6,lk('wolf',5,'hoodie',0,'bunny',0,{bot:'leo'}),{fix:1,man:'bot_leo'}),
+ npc('liuli','琉璃',7,lk('wavy','#dcd3ea','gown','#8fa9d8','tiara'),{fix:1}),
+ npc('yue','阿玥',7,lk('long','#2f2438','cheong','#14524a','yue',0,{fat:.44}),{fix:1}),
  npc('tetsu','阿澈',5,npcLook('n_tetsu'),{fix:1}),
  npc('momo','Momo',5,npcLook('n_momo'),{fix:1}),
  npc('pairA','騎馬打仗',5,lk('short',0,'hoodie',1),{fix:1,pair:[lk('buns',3,'hoodie',2),lk('short',0,'hoodie',1),'#FF4DA6']}),
@@ -1350,6 +1364,47 @@ function build6(){
   F.hot=[{id:'shop',p:[P(0,1010),P(0,130),P(0,130,260),P(0,1010,260)],at:P(230,520)},{id:'shop2',p:[P(180,0),P(990,0),P(990,0,190),P(180,0,190)],at:P(660,330)}];
   F.seats=[P(400,900),P(850,560),P(330,760),P(600,480),P(960,900)];return F }
 
+/* ---------- 4F 珠寶金飾店（樓層代號 7） ---------- */
+/* 戒指圖：c＝戒圈，d＝暗面，gem＝寶石；商品和店裡的展示共用 */
+const RING={silver:{c:'#e3e8f2',d:'#98a1b8'},rose:{c:'#f2b8a6',d:'#b56f62',gem:'moon'},gold:{c:'#f5c451',d:'#a9721c',gem:'knot'},night:{c:'#dfe5f2',d:'#8b95b0',gem:'#2f55c9'},ruby:{c:'#f5c451',d:'#a9721c',gem:'#d61f4d'},star:{c:'#eef2fa',d:'#98a1b8',gem:'#eaf6ff',big:1}};
+function ringSVG(k,s=''){const r=RING[k],cut=(x,y,w,c)=>`<path d="M${x-w} ${y}l${w*.42} ${-w*.55}h${w*1.16}l${w*.42} ${w*.55}L${x} ${y+w*1.15}Z" fill="${c}"/><path d="M${x-w} ${y}h${w*2}M${x-w*.4} ${y}l${w*.4} ${w*1.15} ${w*.4}-${w*1.15}M${x-w*.58} ${y-w*.55}l${w*.18} ${w*.55} ${w*.4}-${w*.55} ${w*.4} ${w*.55} ${w*.18}-${w*.55}" fill="none" stroke-width="2"/>`;
+  return`<svg viewBox="0 0 120 120" style="${s}" aria-hidden="true"><g stroke="#3d2433" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="60" cy="112" rx="30" ry="4" fill="rgba(0,0,0,.25)" stroke="none"/><path fill-rule="evenodd" d="M60 36a36 36 0 1 0 .01 0ZM60 47a25 25 0 1 1-.01 0Z" fill="${r.c}"/><path d="M33 88a36 36 0 0 0 54 0l-8-8a25 25 0 0 1-38 0Z" fill="${r.d}" stroke="none" opacity=".55"/><path d="M33 62a28 28 0 0 1 9-15" fill="none" stroke="#fff" stroke-width="4" opacity=".85"/>${!r.gem?'<path d="M50 42q10-4 20 0" fill="none" stroke="#fff" stroke-width="3"/>':r.gem==='moon'?'<path d="M66 12a17 17 0 1 0 9 27 19 19 0 0 1-9-27Z" fill="#fff0dc"/><path d="M82 20a10 10 0 1 0 5 16 11 11 0 0 1-5-16Z" fill="#ffd9ea"/>':r.gem==='knot'?'<path d="M36 36h48M60 24v24" stroke-width="12"/><path d="M36 36h48M60 24v24" stroke="#ffe08a" stroke-width="6"/><circle cx="60" cy="36" r="10" fill="#d61f4d"/>':cut(60,r.big?26:28,r.big?25:17,r.gem)+(r.big?'<circle cx="31" cy="42" r="5" fill="#eaf6ff"/><circle cx="89" cy="42" r="5" fill="#eaf6ff"/>':'')+'<path d="M52 20l6-4" stroke="#fff" stroke-width="3" fill="none"/>'}</g></svg>`}
+function build7(){
+  const U=1060,V=1060,H=360,P=iso(1010,440),w=2030,h=1390,[c,g]=mkCanvas(w,h),F={w,h,bg:c,occ:[],P,block:[],sits:[],hot:[]};
+  const wg=(a,b)=>{const k=g.createLinearGradient(0,60,0,900);k.addColorStop(0,a);k.addColorStop(1,b);return k};let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const cyl=(u,v,r,z,dz,top,side)=>{const[x,y]=P(u,v,z),rx=r*1.273,ry=r*.594;g.fillStyle=side;g.strokeStyle=OL;g.lineWidth=2.5;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI);g.lineTo(x-rx,y-dz);g.ellipse(x,y-dz,rx,ry,0,Math.PI,0,true);g.closePath();g.fill();g.stroke();g.beginPath();g.ellipse(x,y-dz,rx,ry,0,0,7);g.fillStyle=top;g.fill();g.stroke()};
+  const spark=(x,y,s,a=.95)=>{glow(g,x,y,s*3.2,'rgba(255,240,200,.75)');g.save();g.globalAlpha=a;g.fillStyle='#fff';g.beginPath();g.moveTo(x,y-s);g.quadraticCurveTo(x,y,x+s,y);g.quadraticCurveTo(x,y,x,y+s);g.quadraticCurveTo(x,y,x-s,y);g.quadraticCurveTo(x,y,x,y-s);g.fill();g.restore()};
+  room(g,P,U,V,H,{floor:'#e9dfd6',wallL:wg('#0f3a3c','#1c5a55'),wallR:wg('#0c3034','#174c4a'),tiles:(g,P)=>{for(let u=0;u<U;u+=106)for(let v=0;v<V;v+=106)poly(g,[P(u,v),P(u+106,v),P(u+106,v+106),P(u,v+106)],((u+v)/106|0)%2?'#efe6dc':'#d9cbc4','rgba(190,140,70,.45)',1.6);
+    poly(g,[P(300,400),P(U-40,400),P(U-40,640),P(300,640)],'#7a1f3d','#d9a860',4);poly(g,[P(318,418),P(U-58,418),P(U-58,622),P(318,622)],null,'#d9a860',2);glow(g,...P(560,520),640,'rgba(255,225,160,.32)',1,.5)}});
+  for(const z of[14,330,346]){g.strokeStyle='#e0b05c';g.lineWidth=z===330?2.5:5;g.beginPath();g.moveTo(...P(0,V,z));g.lineTo(...P(0,0,z));g.lineTo(...P(U,0,z));g.stroke()}
+  // 牆面：金框拱形壁龕，裡面是項鍊與鑽石
+  const niche=(g,x,k)=>{g.fillStyle='#e0b05c';g.strokeStyle=OL;g.lineWidth=3;g.beginPath();g.moveTo(x,190);g.lineTo(x,70);g.arc(x+62,70,62,Math.PI,0);g.lineTo(x+124,190);g.closePath();g.fill();g.stroke();const q=g.createLinearGradient(0,10,0,190);q.addColorStop(0,'#fff2cf');q.addColorStop(1,'#8c5a3c');g.fillStyle=q;g.beginPath();g.moveTo(x+11,180);g.lineTo(x+11,70);g.arc(x+62,70,51,Math.PI,0);g.lineTo(x+113,180);g.closePath();g.fill();g.stroke();
+    g.fillStyle='#2b1c34';g.beginPath();g.moveTo(x+48,52);g.lineTo(x+76,52);g.quadraticCurveTo(x+76,86,x+100,98);g.quadraticCurveTo(x+104,150,x+62,168);g.quadraticCurveTo(x+20,150,x+24,98);g.quadraticCurveTo(x+48,86,x+48,52);g.fill();g.stroke();
+    const col=['#f5c451','#eef2fa','#f2b8a6'][k%3],gm=['#d61f4d','#2f55c9','#2fa36b'][k%3];g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.moveTo(x+42,88);g.quadraticCurveTo(x+62,148,x+82,88);g.stroke();g.fillStyle=gm;g.strokeStyle=OL;g.lineWidth=2;g.beginPath();g.moveTo(x+62,112);g.lineTo(x+72,124);g.lineTo(x+62,142);g.lineTo(x+52,124);g.closePath();g.fill();g.stroke()};
+  for(let i=0;i<4;i++)onFace(g,P(0,V-110-i*215,272),'R',g=>niche(g,0,i));for(let i=0;i<4;i++)onFace(g,P(270+i*195,0,272),'L',g=>niche(g,0,i+1));
+  onFace(g,P(0,680,352),'R',g=>neon(g,'珠寶',150,50,44,'#F4C97A'));onFace(g,P(560,0,352),'L',g=>neon(g,'金飾',120,50,44,'#F4C97A'));
+  for(const v of[V-60,V-280,V-495,V-705])sconce(g,...P(0,v,236));for(const u of[240,435,630,825,1020])sconce(g,...P(u,0,236));
+  // 玻璃展示櫃：底座、絨布、珠寶、玻璃罩
+  const TH=52,GH=34,glass=(u,v,du,dv,cloth)=>{box(g,P,u,v,0,du,dv,TH,cloth,'#5a2c3c','#6e3848');
+    for(const[a,b]of[[[u,v+dv],[u+du,v+dv]],[[u+du,v],[u+du,v+dv]]])for(const z of[7,TH-6]){g.strokeStyle='#e0b05c';g.lineWidth=3;g.beginPath();g.moveTo(...P(...a,z));g.lineTo(...P(...b,z));g.stroke()}
+    const L=du>dv,n=Math.floor((L?du:dv)/40);for(let i=0;i<n;i++){const[x,y]=L?P(u+22+i*40,v+dv/2,TH):P(u+du/2,v+22+i*40,TH),t=(i*7+(u|0))%5,m=['#f5c451','#eef2fa','#f2b8a6'][i%3],gm=['#d61f4d','#2f55c9','#2fa36b','#eaf6ff','#b06be0'][t];
+      if(i%2){g.fillStyle='#fff6ea';g.strokeStyle=OL;g.lineWidth=1.8;g.beginPath();g.ellipse(x,y,13,6.5,0,0,7);g.fill();g.stroke();g.strokeStyle=OL;g.lineWidth=5.5;g.beginPath();g.ellipse(x,y-8,7,8,0,0,7);g.stroke();g.strokeStyle=m;g.lineWidth=3;g.stroke();g.fillStyle=gm;g.strokeStyle=OL;g.lineWidth=1.5;g.beginPath();g.arc(x,y-18,4.6,0,7);g.fill();g.stroke()}
+      else{g.strokeStyle=m;g.lineWidth=3;g.beginPath();g.ellipse(x,y-3,15,8,0,.2,Math.PI-.2);g.stroke();g.fillStyle=gm;g.strokeStyle=OL;g.lineWidth=1.5;g.beginPath();g.moveTo(x,y);g.lineTo(x+5,y+5);g.lineTo(x,y+12);g.lineTo(x-5,y+5);g.closePath();g.fill();g.stroke()}
+      if(rn()<.6)spark(x+6,y-16,5+rn()*4)}
+    const z=TH+GH;g.save();g.globalAlpha=.2;poly(g,[P(u,v+dv,TH),P(u+du,v+dv,TH),P(u+du,v+dv,z),P(u,v+dv,z)],'#bfe9ff',null);poly(g,[P(u+du,v,TH),P(u+du,v+dv,TH),P(u+du,v+dv,z),P(u+du,v,z)],'#9fd4f5',null);poly(g,[P(u,v,z),P(u+du,v,z),P(u+du,v+dv,z),P(u,v+dv,z)],'#e6f8ff',null);g.restore();
+    g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=2;for(const l of[[P(u,v,z),P(u+du,v,z),P(u+du,v+dv,z),P(u,v+dv,z),P(u,v,z)],[P(u,v+dv,TH),P(u,v+dv,z)],[P(u+du,v+dv,TH),P(u+du,v+dv,z)],[P(u+du,v,TH),P(u+du,v,z)]]){g.beginPath();l.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke()}
+    const pol=[P(u,v+dv),P(u+du,v+dv),P(u+du,v),P(u+du,v,z),P(u,v,z),P(u,v+dv,z)];F.occ.push({p:pol,b:P(u+du/2,v+dv/2)[1],img:c});F.block.push([P(u-8,v-8),P(u+du+8,v-8),P(u+du+8,v+dv+8),P(u-8,v+dv+8)]);F.hot.push({id:'ring',p:pol,at:P(u+du/2,v+dv+70)})};
+  glass(150,170,330,74,'#23406e');glass(580,170,330,74,'#6b1f45');glass(150,330,74,300,'#23406e');glass(150,720,74,220,'#2f5a49');
+  // 中央圓台：旋轉的滿月鑽
+  {const u=600,v=520,[x,y]=P(u,v);cyl(u,v,86,0,14,'#f6eee4','#b98a4c');cyl(u,v,58,14,30,'#7a1f3d','#5a162d');for(const k of[1,.67]){g.strokeStyle='#e0b05c';g.lineWidth=3;g.beginPath();g.ellipse(x,y-(k===1?14:44),(k===1?86:58)*1.273*.93,(k===1?86:58)*.594*.93,0,0,7);g.stroke()}
+    glow(g,x,y-120,210,'rgba(220,240,255,.6)');const D=(a,b)=>[x+a,y-106+b];poly(g,[D(-62,-14),D(-34,-50),D(34,-50),D(62,-14),D(0,60)],'#d8f0ff',OL,4);
+    for(const[q,f]of[[[D(-62,-14),D(-34,-50),D(-20,-14)],'#ffffff'],[[D(-34,-50),D(0,-50),D(-20,-14)],'#bfe3fb'],[[D(0,-50),D(20,-14),D(-20,-14)],'#ffffff'],[[D(0,-50),D(34,-50),D(20,-14)],'#cfeaff'],[[D(34,-50),D(62,-14),D(20,-14)],'#a9d3f3'],[[D(-62,-14),D(-20,-14),D(0,60)],'#cdeafe'],[[D(-20,-14),D(20,-14),D(0,60)],'#f3fbff'],[[D(20,-14),D(62,-14),D(0,60)],'#9cc9ee']])poly(g,q,f,'rgba(61,36,51,.55)',1.6);
+    spark(x-40,y-152,18);spark(x+52,y-128,12);spark(x+14,y-78,10);
+    const o=[];for(let i=0;i<=16;i++){const a=i/16*Math.PI;o.push([x+Math.cos(a)*112,y+Math.sin(a)*52])}o.push([x-112,y-16],[x-76,y-46],[x-66,y-122],[x-36,y-160],[x+36,y-160],[x+66,y-122],[x+76,y-46],[x+112,y-16]);F.occ.push({p:o,b:y+4,img:c});F.block.push(ell(x,y,118,56));F.hot.push({id:'ring',p:[[x-76,y+10],[x+76,y+10],[x+70,y-165],[x-70,y-165]],at:P(600,680)})}
+  const put=(k,u,v,s,bw,bh)=>{const[x,y]=P(u,v),q=cut(g,k,x,y,s);F.occ.push({rect:[q.x,q.y,q.w,q.h],b:y-bh*.6,img:c,clip:1,cutK:k,s});F.block.push(ell(x,y-bh*.5,bw,bh));if(k==='sofaA')F.sits.push({x:q.x+q.w*.33,y:q.y+q.h*.72,dir:-1},{x:q.x+q.w*.66,y:q.y+q.h*.86,dir:-1})};
+  put('sofaA',950,760,1.1,86,34);put('plant',64,1010,1,34,20);put('plant',1010,64,1,34,20);put('plant',64,64,1,34,20);put('plant',1015,1010,1,34,20);
+  rail(g,P,U,V);F.walk=[P(24,24),P(U-28,24),P(U-28,V-28),P(24,V-28)];F.portals=[];F.arriveFrom={};F.tap=P(560,860);F.np=[P(530,300),P(760,330)];F.seats=[P(420,780),P(800,900),P(860,460)];return F }
+
 /* ---------- 包廂：開房、進出權限 ----------
    st = {host, hostName, mode:'free'|'pw'|'coin', pw, fee}；串 Supabase 後改存 rooms / room_members 表，
    密碼比對與扣款必須在伺服器端函式做，不能把密碼傳到其他玩家的瀏覽器 */
@@ -1402,7 +1457,7 @@ function initEnts(){
   ents=[me,...NPCS,...BOTS];let i={};
   for(const e of ents){e.dir=e.dir||1;e.path=[];e.t=rnd(1,7);
     if(e.bed!=null){putBed(e,e.bed)}else if(e.kind==='bot'){const s=W[e.floor].seats,k=i[e.floor]=(i[e.floor]||0)+1,p=e.sim?pick(W[e.floor].cells):near(W[e.floor],...s[k%s.length]);[e.x,e.y]=p}}
-  const c=NPCS.find(n=>n.id==='clerk');[c.x,c.y]=W[2].clerk;{const n=id=>NPCS.find(n=>n.id===id);['m1','m2','m3','m4'].forEach((k,i)=>[n(k).x,n(k).y]=W[6].man[i]);['coco','nina'].forEach((k,i)=>[n(k).x,n(k).y]=W[6].np[i])}{const q=id=>NPCS.find(n=>n.id===id),m=q('momo'),A=q('pairA'),B=q('pairB');[m.x,m.y]=W[5].momo;{const k=q('tetsu');[k.x,k.y]=W[5].tet}[A.x,A.y]=W[5].ride[0];[B.x,B.y]=W[5].ride[1];sitEnt(BOTS.find(b=>b.id==='b22'),W[5].sits[0]);sitEnt(BOTS.find(b=>b.id==='b23'),W[5].sits[2])}for(const n of NPCS)if(n.sitAt)sitEnt(n,W[1].sits.find(s=>s.id===n.sitAt));sitEnt(BOTS[0],W[1].sits[1]);sitEnt(BOTS[3],W[1].sits[23]);sitEnt(BOTS[6],W[2].sits[2]);for(const b of BOTS)if(b.sit)b.sitT=rnd(20,50);initRooms()
+  const c=NPCS.find(n=>n.id==='clerk');[c.x,c.y]=W[2].clerk;{const n=id=>NPCS.find(n=>n.id===id);['m1','m2','m3','m4'].forEach((k,i)=>[n(k).x,n(k).y]=W[6].man[i]);['coco','nina'].forEach((k,i)=>[n(k).x,n(k).y]=W[6].np[i]);[n('yue').x,n('yue').y]=W[7].np[0];[n('liuli').x,n('liuli').y]=W[7].np[1]}{const q=id=>NPCS.find(n=>n.id===id),m=q('momo'),A=q('pairA'),B=q('pairB');[m.x,m.y]=W[5].momo;{const k=q('tetsu');[k.x,k.y]=W[5].tet}[A.x,A.y]=W[5].ride[0];[B.x,B.y]=W[5].ride[1];sitEnt(BOTS.find(b=>b.id==='b22'),W[5].sits[0]);sitEnt(BOTS.find(b=>b.id==='b23'),W[5].sits[2])}for(const n of NPCS)if(n.sitAt)sitEnt(n,W[1].sits.find(s=>s.id===n.sitAt));sitEnt(BOTS[0],W[1].sits[1]);sitEnt(BOTS[3],W[1].sits[23]);sitEnt(BOTS[6],W[2].sits[2]);for(const b of BOTS)if(b.sit)b.sitT=rnd(20,50);initRooms()
 }
 function putBed(e,i){const b=W[3].beds[i];e.bed=i;e.floor=3;e.x=b.head[0];e.y=b.y;b.who=e.id}
 function resize(){DPR=Math.min(devicePixelRatio||1,2);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR}
@@ -1433,7 +1488,7 @@ function danceStep(dt){const b=beatNow();STARS.forEach((e,i)=>{const ph=b/8|0,sl
 function moveAlong(e,sp,dt){let left=sp*dt;while(left>0&&e.path.length){const[tx,ty]=e.path[0],dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy);if(Math.abs(dx)>2)e.dir=dx>0?1:-1;e.back=dy<-2&&Math.abs(dy)>Math.abs(dx)*.35;if(d<=left){e.x=tx;e.y=ty;e.path.shift();left-=d}else{e.x+=dx/d*left;e.y+=dy/d*left;left=0}}e.mov=e.path.length>0;if(!e.mov)e.back=false}
 /* 走動人數管理：少於 WALKERS 時不再有人入座，並請坐最久的人起來走 */
 const strolling=e=>e.kind==='bot'&&!e.real&&e.bed==null&&!e.sit&&!e.want&&!removed.has(e.id)&&!S.blocked.some(b=>b.id===e.id);
-let walkN=0,walkT=0;const talkAt={};
+let walkN=0,walkT=0,idleT=0;const talkAt={};
 function keepWalking(){walkN=ents.filter(strolling).length;if(walkN<WALKERS+2){const s=ents.filter(e=>e.kind==='bot'&&!e.real&&e.sit&&e.sit.room==null&&e!==talkingTo&&!e.want).sort((a,b)=>a.sitT-b.sitT);s.slice(0,WALKERS+2-walkN).forEach(e=>{e.sitT=0})}}
 const goal=(w,e)=>{let b=pick(w.cells);for(let i=0;i<6&&Math.hypot(b[0]-e.x,b[1]-e.y)>760;i++)b=pick(w.cells);return b};
 function update(dt){
@@ -1446,11 +1501,12 @@ function update(dt){
     const kx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),ky=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0),tired=S.sta<=0&&!me.ghost,run=(me.run||keys.Shift)&&S.sta>5||me.ghost;const sp=(tired?80:run?320:175);
     if(kx||ky){if(me.sit)standEnt(me);me.path=[];me.todo=null;const n=Math.hypot(kx,ky),dx=kx/n*sp*dt,dy=ky/n*sp*dt*.8;if(free(F,me.x+dx,me.y+dy)){me.x+=dx;me.y+=dy}else if(free(F,me.x+dx,me.y))me.x+=dx;else if(free(F,me.x,me.y+dy))me.y+=dy;if(Math.abs(kx)>.15)me.dir=kx>0?1:-1;me.back=ky<-.3;mv=me.mov=true;me.keyed=true}
     else{if(me.keyed){me.keyed=false;me.back=false;me.mov=false}const had=me.path.length;moveAlong(me,sp,dt);mv=me.mov;if(had&&!me.path.length){me.run=false;const t=me.todo;me.todo=null;if(t)t()}}
-    if(mv){me.act=null;cam.ox*=.9;cam.oy*=.9;if(!me.ghost)useSta(dt*(run?.55:.18))} else if(me.act==='dance'&&!me.ghost)useSta(dt*.9);
+    if(mv){me.act=null;cam.ox*=.9;cam.oy*=.9;if(!me.ghost)useSta(dt*(run?.55:.18))} else if(!me.ghost){if(me.act==='dance')useSta(dt*.9);else if((idleT+=dt)>=60){idleT-=60;useSta(1)}}   // 站著、坐著也會慢慢累，一分鐘 1 點；睡覺和夢遊不扣
     let on=false;for(const p of F.portals)if(((me.x-p.x)/54)**2+((me.y-p.y)/30)**2<1){on=true;if(!portalLock)goFloor(p.to)}if(!on)portalLock=false;
   }
   // 其他玩家
   for(const e of ents){ if(e.gl&&e.gl.t>0)e.gl.t-=dt; if(e.actT>0){e.actT-=dt;if(e.actT<=0)e.act=null} if(e.bubT>0){e.bubT-=dt;if(e.bubT<=0)e.bub=null}
+    if(e.kind==='comp'){wedMove(e,dt);continue}
     if(e.real){   // 真人：只照她傳來的路線走，不由程式操控
       if(e.bed==null&&e.path.length){moveAlong(e,(e.run?320:175)*1.08,dt);if(!e.path.length){if(e.want){const s=e.want;e.want=null;sitEnt(e,s)}else if(tick<(e.keep||0))e.mov=true;else e.run=false}}else if(e.mov&&!e.path.length&&tick>=(e.keep||0)){e.mov=e.back=e.run=false}continue}
     if(e.kind!=='bot'||e.bed!=null)continue; const w=W[e.floor];
@@ -1563,18 +1619,18 @@ function render(){
   for(const e of list.slice().sort((a,b)=>(a.id==='xixi')-(b.id==='xixi'))){const bed=e.bed!=null,sx=X(bed?W[3].beds[e.bed].head[0]:e.x),top=bed?W[3].beds[e.bed].head[1]-(awake(e)?122:76):e.y-(e.up||0)-(e.sit?172:182*(e.big||1))*K;let y=Y(top);if(sx<-120||sx>VW+120||y<-60||y>VH+200)continue;
     if((bed||e.zzz)&&!awake(e))zzz(g,sx+26*zz*1.4,y+20*zz,Math.max(.7,zz));
     if(e.pair)continue;if(e.man){const m=M(e.man);if(m)pillT(`${m.name}・${(S.own||[]).includes(m.id)?'已擁有':fmt(m.price)+' 幣'}`,sx,y,'rgba(24,18,32,.82)','#ffe7b8',11,'#F4C97A');continue}
-    if(!e.bar||e.bub){const boss=roleOf(e)==='founder';if(boss&&isBossL(e.look))y-=hostPlate(g,e.name,'老闆娘',sx,y,FT);else if(boss){y-=plate(e.name,sx,y)}else if(e.id==='xixi')y-=hostPlate(g,e.name,e.title,sx,y,FT);else y-=pillT(e.name,sx,y,e===me?'rgba(255,77,166,.9)':e.kind==='npc'?'rgba(60,36,20,.86)':e.real?'rgba(18,84,58,.92)':'rgba(24,18,32,.76)',e===me?'#2a0b1e':e.kind==='npc'?'#F4C97A':'#F5F0E6',12,e===me?lvFrame(myLv()):e.kind==='bot'?lvFrame(botLv(e)):null);if(!boss&&e.title&&e.id!=='xixi')y-=pillT(e.title,sx,y,'#F4C97A','#33200a',11);const bd=e.stg!=null?'':e.look?.badge||(e.title?'':e.sub);if(bd&&!e.bub){g.font=`600 10.5px ${FT}`;g.lineWidth=3;g.lineJoin='round';g.strokeStyle='rgba(16,8,22,.75)';g.strokeText(bd,sx,y+3);g.fillStyle='#fff';g.fillText(bd,sx,y+3);y-=15}}
-    if(e.kind==='npc'&&!e.bub&&qMark[e.id])qDraw(g,e.id,sx,e.bar?Y(e.y-172)-24:y+6,FT);
+    if(!e.bar||e.bub){const boss=roleOf(e)==='founder';if(boss&&isBossL(e.look))y-=hostPlate(g,e.name,'老闆娘',sx,y,FT);else if(boss){y-=plate(e.name,sx,y)}else if(e.id==='xixi')y-=hostPlate(g,e.name,e.title,sx,y,FT);else y-=pillT(e.name,sx,y,e===me?'rgba(255,77,166,.9)':e.kind==='comp'?'rgba(150,34,88,.92)':e.kind==='npc'?'rgba(60,36,20,.86)':e.real?'rgba(18,84,58,.92)':'rgba(24,18,32,.76)',e===me?'#2a0b1e':e.kind==='npc'?'#F4C97A':'#F5F0E6',12,e===me?lvFrame(myLv()):e.kind==='bot'?lvFrame(botLv(e)):null);if(!boss&&e.title&&e.id!=='xixi')y-=pillT(e.title,sx,y,'#F4C97A','#33200a',11);const bd=e.stg!=null?'':e.look?.badge||(e.title?'':e.sub);if(bd&&!e.bub){g.font=`600 10.5px ${FT}`;g.lineWidth=3;g.lineJoin='round';g.strokeStyle='rgba(16,8,22,.75)';g.strokeText(bd,sx,y+3);g.fillStyle='#fff';g.fillText(bd,sx,y+3);y-=15}}
+    if(!e.bub&&(e.kind==='npc'||e.own)&&qMark[e.npc||e.id])qDraw(g,e.npc||e.id,sx,e.bar?Y(e.y-172)-24:y+6,FT);
     const rm=e.bub&&e!==me&&roomOf(e),bub=rm&&rm!==roomOf(me)?'🔒 …':e.bub;
     if(e.bub){g.font=`500 13px ${FT}`;const ls=[];let l='';for(const c of bub){if(g.measureText(l+c).width>164){ls.push(l);l=''}l+=c}ls.push(l);const w=Math.max(...ls.map(t=>g.measureText(t).width))+22,h=ls.length*18+13,bx=clamp(sx-w/2,6,VW-w-6),by=y-h-3;g.fillStyle='#fff8ee';g.beginPath();g.roundRect(bx,by,w,h,12);g.fill();g.beginPath();g.moveTo(sx-6,by+h-1);g.lineTo(sx+6,by+h-1);g.lineTo(sx,by+h+7);g.fill();g.fillStyle='#3d2433';ls.forEach((t,i)=>g.fillText(t,bx+w/2,by+19+i*18))} }
   // 體力增減畫在最上層，不被名牌和對話框蓋住
   for(const p of parts)if(p.k==='sta'){const x=X(p.x),y=Y(p.y);g.save();g.globalAlpha=Math.min(1,p.l*2);g.font=`800 17px ${FT}`;const w=g.measureText(p.ch).width+20;g.fillStyle='rgba(16,8,22,.86)';g.strokeStyle=p.c;g.lineWidth=1.6;g.beginPath();g.roundRect(x-w/2,y-18,w,26,13);g.fill();g.stroke();g.fillStyle=p.c;g.fillText(p.ch,x,y+1);g.restore()}
 }
 let lastT=0;function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;if(running){update(dt);render()}}   // 先排下一格，單一錯誤不會讓畫面停住
-async function loadWorld(){loadUI(.03);await loadArt();loadUI(.08);BGI=art('scene_1F')||await loadBG(p=>loadUI(.08+p*.72));loadUI(.84);const rest=()=>new Promise(r=>setTimeout(r,16));await rest();W[1]=build1();loadUI(.9);await rest();W[2]=build2();W[3]=build3();W[4]=build4();W[5]=build5();W[6]=build6();
-  for(const f of[2,3,4,5,6]){const s=art('scene_'+FLOORS[f].ch);if(s){const g=W[f].bg.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W[f].w,W[f].h);g.drawImage(s,0,0,W[f].w,W[f].h)}}
-  for(const[f,u,v]of[[2,1200,1440],[3,1110,1500],[4,5,985],[5,815,3],[6,420,950]]){const F=W[f];putLift(F,F.bg.getContext('2d'),...F.P(u,v),FLOORS[f].ch)}putLift(W[1],W[1].bg.getContext('2d'),1518,1118,'1F');
-  for(const f of[1,2,3,4,5,6]){const F=W[f];mkGrid(F);for(const o of F.occ){let p=o.poly||o.p;if(o.rect){const[x,y,w,h]=o.rect;o.bb=[x,y,x+w,y+h]}else o.bb=[Math.min(...p.map(a=>a[0])),Math.min(...p.map(a=>a[1])),Math.max(...p.map(a=>a[0])),Math.max(...p.map(a=>a[1]))];const[x0,y0,x1,y1]=o.bb;
+async function loadWorld(){loadUI(.03);await loadArt();loadUI(.08);BGI=art('scene_1F')||await loadBG(p=>loadUI(.08+p*.72));loadUI(.84);const rest=()=>new Promise(r=>setTimeout(r,16));await rest();W[1]=build1();loadUI(.9);await rest();W[2]=build2();W[3]=build3();W[4]=build4();W[5]=build5();W[6]=build6();W[7]=build7();
+  for(const f of[2,3,4,5,6,7]){const s=art('scene_'+FLOORS[f].ch);if(s){const g=W[f].bg.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W[f].w,W[f].h);g.drawImage(s,0,0,W[f].w,W[f].h)}}
+  for(const[f,u,v]of[[2,1200,1440],[3,1110,1500],[4,5,985],[5,815,3],[6,420,950],[7,400,900]]){const F=W[f];putLift(F,F.bg.getContext('2d'),...F.P(u,v),FLOORS[f].ch)}putLift(W[1],W[1].bg.getContext('2d'),1518,1118,'1F');
+  for(const f of[1,2,3,4,5,6,7]){const F=W[f];mkGrid(F);for(const o of F.occ){let p=o.poly||o.p;if(o.rect){const[x,y,w,h]=o.rect;o.bb=[x,y,x+w,y+h]}else o.bb=[Math.min(...p.map(a=>a[0])),Math.min(...p.map(a=>a[1])),Math.max(...p.map(a=>a[0])),Math.max(...p.map(a=>a[1]))];const[x0,y0,x1,y1]=o.bb;
     if(o.img2)o.draw=g=>g.drawImage(o.img2,x0,y0);else{const[c,q]=mkCanvas(Math.ceil(x1-x0),Math.ceil(y1-y0));if(o.cutK){q.translate(-x0,-y0);cut(q,o.cutK,(x0+x1)/2,y1,o.s);if(f>1&&art('scene_'+FLOORS[f].ch)){q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-in';q.drawImage(F.bg,-x0,-y0)}}else{q.translate(-x0,-y0);path(q,p);q.clip();q.drawImage(F.bg,0,0)}o.draw=g=>g.drawImage(c,x0,y0)}}}
   [...BOTS,...NPCS,me].forEach(e=>e.t0=rnd(0,4));initEnts();ready=true;simShow();loadUI(1);loadTalk();if(LOAD.want){LOAD.want=false;enter()}}
 
@@ -1661,7 +1717,7 @@ const mq=[];let mqBusy=false;
 function marquee(t,boss){mq.push([t,boss]);if(!mqBusy)nextMq()}
 function nextMq(){const el=$('#marq'),n=mq.shift();if(!n){mqBusy=false;el.hidden=true;return}mqBusy=true;el.hidden=false;el.className=n[1]?'boss':'';const s=document.createElement('span');s.textContent=n[0];el.replaceChildren(s);setTimeout(nextMq,n[1]?5600:9000)}
 /* 公告事件跨樓層；聊天只在同樓層 */
-Net.on('local:announce',p=>{marquee(p.text,p.boss);new Set([1,2,3,4,5,6,...Object.keys(logs).map(k=>+k||k)]).forEach(f=>log(f,null,p.text))});
+Net.on('local:announce',p=>{marquee(p.text,p.boss);new Set([1,2,3,4,5,6,7,...Object.keys(logs).map(k=>+k||k)]).forEach(f=>log(f,null,p.text))});
 const announce=(text,boss)=>Net.send('announce',{text,boss});
 
 /* ---------- HUD ---------- */
@@ -1772,7 +1828,7 @@ function talkXixi(){const needy=S.coins<200&&S.sta<20,ops=[];
 function editLines(){const b=sheet('修改台詞',`${[['welcome','歡迎詞'],['rules','入店規則'],['notice','活動公告（同步顯示在大螢幕）']].map(([k,t])=>`<div><label class="lab" for="l_${k}">${t}</label><textarea id="l_${k}" maxlength="220" rows="${k==='rules'?6:3}">${esc(S.lines[k])}</textarea></div>`).join('')}<div class="row2"><button class="b o" data-r>還原預設</button><button class="b" data-s>儲存</button></div>`);
   on(b,'[data-r]',()=>{for(const k in DEFAULT_LINES)$('#l_'+k).value=DEFAULT_LINES[k]});on(b,'[data-s]',()=>{for(const k in DEFAULT_LINES)S.lines[k]=$('#l_'+k).value.trim()||DEFAULT_LINES[k];save();closeSheet();toast('台詞已更新')})}
 function editMenu(){const n=(m,k,t,mn)=>`<div><label class="lab" for="m_${m.id}_${k}">${t}</label><input id="m_${m.id}_${k}" type="number" inputmode="numeric" min="${mn}" max="99999" value="${m[k]}"></div>`;
-  const b=sheet('修改價目表',S.menu.map(m=>`<div class="box"><div class="row2"><div><label class="lab" for="m_${m.id}_name">${m.e} ${esc(m.cat)}名稱</label><input id="m_${m.id}_name" maxlength="16" value="${esc(m.name)}"></div></div><div class="row2">${n(m,'price','價格',0)}${m.id==='gacha'||m.id==='bed'||m.id==='room'||m.cat==='造型'||m.cat==='陀螺'?'':n(m,'sta','體力增減',-100)}${m.win!=null?n(m,'win','紅心獎金',0):''}</div><div><label class="lab" for="m_${m.id}_d">效果說明</label><input id="m_${m.id}_d" maxlength="40" value="${esc(m.d)}"></div></div>`).join('')+`<div class="row2" style="position:sticky;bottom:-20px;background:#22162b;padding:10px 0"><button class="b o" data-r>還原預設</button><button class="b" data-s>儲存</button></div>`);
+  const b=sheet('修改價目表',S.menu.map(m=>`<div class="box"><div class="row2"><div><label class="lab" for="m_${m.id}_name">${m.e} ${esc(m.cat)}名稱</label><input id="m_${m.id}_name" maxlength="16" value="${esc(m.name)}"></div></div><div class="row2">${n(m,'price','價格',0)}${m.id==='gacha'||m.id==='bed'||m.id==='room'||m.cat==='造型'||m.cat==='陀螺'||m.cat==='戒指'?'':n(m,'sta','體力增減',-100)}${m.win!=null?n(m,'win','紅心獎金',0):''}</div><div><label class="lab" for="m_${m.id}_d">效果說明</label><input id="m_${m.id}_d" maxlength="40" value="${esc(m.d)}"></div></div>`).join('')+`<div class="row2" style="position:sticky;bottom:-20px;background:#22162b;padding:10px 0"><button class="b o" data-r>還原預設</button><button class="b" data-s>儲存</button></div>`);
   on(b,'[data-r]',()=>{S.menu=structuredClone(DEFAULT_MENU);save();editMenu();toast('已還原預設價目')});
   on(b,'[data-s]',()=>{for(const m of S.menu)for(const k of['name','price','sta','win','d']){const i=$(`#m_${m.id}_${k}`);if(!i)continue;if(i.type==='number'){const v=parseInt(i.value);if(Number.isFinite(v))m[k]=clamp(v,k==='sta'?-100:0,99999)}else if(i.value.trim())m[k]=i.value.trim()}save();closeSheet();toast('價目表已更新，立即生效')})}
 
@@ -1794,7 +1850,7 @@ function cheer(n=0,sim){if(!sim)Net.send('cheer',{n});ents.filter(e=>e.kind==='b
 function champagne(big){const nm=S.profile.name;Snd.play('champagne');partyUntil=Date.now()+18e4;partyBy={name:nm,look:S.look,big};Net.send('party',{big});burst('gold',me.x,me.y,130);cheer(big?M('tycoon').sta:0);announce(big?`👑 全場大老闆 ${nm} 駕到，全場體力 +${M('tycoon').sta}！`:`🍾 ${nm} 豪開香檳，今晚的燈都為她暗下來`);
   const d=document.createElement('div');d.id='bigad';d.innerHTML=`<div>${av(S.look,{pose:'toast',mood:'blush'})}<h2>${esc(nm)}<br>${big?'全場大老闆':'派對開香檳'}</h2><p>${big&&board()[0].me?'貢獻榜 Top 1':'大螢幕特寫播放中'}</p></div>`;$('#bigad')?.remove();ui.append(d);hydrate(d);setTimeout(()=>d.remove(),5000)}
 /* 電梯：每層都有一台，直達任一樓 */
-const FLIST=[3,2,1,4,5,6];
+const FLIST=[7,3,2,1,4,5,6];
 function liftSheet(){if(me.bed!=null)return toast('先起床再搭電梯');const b=sheet('電梯',`<div class="lf">${FLIST.map(f=>{const[a,n]=FLOORS[f].tag.split(' · '),c=ents.filter(e=>e.kind==='bot'&&e.floor===f&&!removed.has(e.id)).length+(f===floor?1:0);return`<button data-f="${f}" ${f===floor?'disabled':''}><b>${a}</b><span>${n}<small>${f===floor?'你在這裡':c+' 人在這層'}</small></span></button>`}).join('')}</div>`);on(b,'[data-f]',x=>{const f=+x.dataset.f;closeSheet();rideLift(f)})}
 function rideLift(f){if(warping||liftGo)return;Snd.play('ding');liftGo={t:0};me.path=[];setTimeout(()=>{liftGo=null;goFloor(f,W[f].lift.at);liftIn=1},620)}
 function stage(){const b=sheet(GROUP.name,`<p>1F 舞台的三人團體。跳舞的時候也聽得到妳說話，點一位聊聊吧。</p>${STARS.map(e=>`<button class="item" style="text-align:left;width:100%" data-c="${e.id}"><span class="avp s">${av(e.look,{head:1})}</span><div><b>${esc(e.name)}</b><small>${esc(e.sub.replace(GROUP.name+' ',''))}・${AFFN[loveLv(loveV(e.id))]} ❤️ ${loveV(e.id)}</small></div></button>`).join('')}<button class="b g w" data-clap>👏 為她們鼓掌</button>`);
@@ -1857,11 +1913,12 @@ setInterval(()=>{if(!running)return;if(me.bed!=null||me.ghost){addSta(4);if(S.st
 /* ============================================================
    14. 小名片、私訊、檢舉封鎖
    ============================================================ */
-function tapEnt(e){Snd.play('tap');if(e===me||e.kind==='body')return openProfile();
+function tapEnt(e){Snd.play('tap');if(e===me||e.kind==='body')return openProfile();if(e.kind==='comp')return wedTap(e);
   if(e.id==='drunk'&&qTalk(e))return;if(e.id==='xixi')return walkDo([950,975],talkXixi);if(e.id==='sleeper')return me.ghost?noGhost():walkDo(bedside(W[3].beds[e.bed]),()=>affTalk(e));if(AFF[e.id])return affTalk(e);
   if(e.man)return shop(e.man.split('_')[0],e.man);
   if(e.pair)return walkDo(W[5].hot.find(h=>h.id==='ride').at,rideLobby);
   if(e.id==='tetsu')return talk(e,[pick(['我是阿澈，這裡的陀螺都是我調的。新貨到了，滿月女王，全店就這款最猛。','陀螺跟人一樣，合手最重要。','換個顏色也行，沒人規定紅的就要兇。'])],[{t:'看陀螺',c:'g',f:()=>topShop()},{t:'看我的背包',f:()=>bag('陀螺')},{t:'🥂 請她喝一杯',f:()=>treat(e)},{t:'先逛逛'}]);
+  if(e.id==='yue')return yueTalk(e);if(e.id==='liuli')return liuTalk(e);
   if(e.id==='momo')return talk(e,['我是關主 Momo，歡迎來到 B2 遊樂場！這裡不用報名費，只要有體力。\n陀螺、騎馬、飛鏢贏了都由店家送月光幣。也可以幫貓咪加油，看誰先跨過紙箱和逗貓棒。'],[{t:'戰鬥陀螺',f:topLobby},{t:'騎馬打仗',c:'g',f:rideLobby},{t:'電子飛鏢',f:dartLobby},...(S.raceOff?[]:[{t:'貓咪障礙賽',f:raceSheet}]),{t:'🥂 請她喝一杯',f:()=>treat(e)},{t:'先看看'}]);
   if(e.kind==='npc'){const t=pick(e.lines);say(e,t);log(e.floor,e.name,t);return}
   card(e)}
@@ -1895,7 +1952,7 @@ function openProfile(t,D){if(typeof t==='string')pfTab=t;const P=structuredClone
    <div class="pfp" data-pn="a">${moodChips()}${titleChips()}<button class="b o w" data-cap>${S.capsule?'🔮 編輯我的盲盒扭蛋':'🔮 投入盲盒扭蛋（免費）'}</button></div>
    <form class="pfp" data-pn="d">${profileFields(P)}<button type="button" class="sw box ${P.hide?'on':''}" style="flex-direction:row" data-h><span>隱藏照片和社群帳號<br><small class="mut">只有盲盒抽到你的人看得到</small></span><em></em></button><div class="row2"><button type="button" class="b o" data-pv>別人看到的樣子</button><button class="b">儲存</button></div></form>`,{cls:'sweet'}),chk=bindProfile(b,P);
   const tab=k=>{pfTab=k;$$('[data-pn]',b).forEach(x=>x.hidden=x.dataset.pn!==k);$$('[data-pt]',b).forEach(x=>{x.classList.toggle('on',x.dataset.pt===k);x.setAttribute('aria-selected',x.dataset.pt===k)})};tab(pfTab);on(b,'[data-pt]',x=>{Snd.play('tap');tab(x.dataset.pt)});
-  const tags=()=>{$('[data-tags]',b).innerHTML=[S.title&&'👑 '+S.title,S.look.badge&&'💭 '+S.look.badge].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')||'<span class="mut">還沒有掛心情</span>'},fc=()=>{faceInto($('[data-face]',b),P);$('[data-doll]',b).hidden=!P.avatar},keepAv=()=>{if(P.avatar)S.profile.avatar=P.avatar;else delete S.profile.avatar;save();hudAv();fc()};fc();tags();
+  const tags=()=>{$('[data-tags]',b).innerHTML=[S.wed&&'💍 '+npcOf(S.wed.id).name,S.title&&'👑 '+S.title,S.look.badge&&'💭 '+S.look.badge].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')||'<span class="mut">還沒有掛心情</span>'},fc=()=>{faceInto($('[data-face]',b),P);$('[data-doll]',b).hidden=!P.avatar},keepAv=()=>{if(P.avatar)S.profile.avatar=P.avatar;else delete S.profile.avatar;save();hudAv();fc()};fc();tags();
   $('[data-af]',b).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{P.avatar=await square(f);keepAv();toast('頭像換好了')}catch(x){toast('這張圖讀不出來，換一張 JPG 或 PNG 試試')}};on(b,'[data-doll]',()=>{delete P.avatar;keepAv();toast('改回人偶頭像')});on(b,'[data-lv]',()=>levelSheet(lvWait()?'r':undefined));
   bindMood(b);bindTitle(b);on(b,'[data-mood],[data-ti]',tags);on(b,'[data-h]',x=>{P.hide=!P.hide;x.classList.toggle('on')});on(b,'[data-cap]',putCapsule);on(b,'[data-pv]',()=>{const m=chk();if(m)return toast(m);preview(P)});$('form',b).onsubmit=e=>{e.preventDefault();const m=chk();if(m)return toast(m);S.profile=P;me.name=P.name;save();hud();hudAv();closeSheet();toast('小名片已更新')}}
 function preview(P){const own=P.hide?[]:P.pics.filter(Boolean),pics=own.length?own:[0],lnk=(n,u,v)=>v&&!P.hide?`<a class="b o s" style="text-decoration:none;flex:1" target="_blank" rel="noopener" href="${u}${encodeURIComponent(v)}">${n}</a>`:'';const b=sheet('小名片',`<div class="avp"><i class="av" data-face></i><div><b class="nm2">${esc(P.name)}</b><span class="tag">Lv.${myLv()} ${lvTitle(myLv())}</span>${S.title?`<span class="tag">👑 ${esc(S.title)}</span>`:''}${S.look.badge?`<span class="tag">${esc(S.look.badge)}</span>`:''}</div></div><div class="photos">${pics.map((p,i)=>photo(p,i,S.look)).join('')}</div>${P.hide?'<p class="mut">這位客人選擇不公開照片與帳號。</p>':`<div class="row2">${lnk('Instagram','https://www.instagram.com/',P.ig)}${lnk('Threads','https://www.threads.com/@',P.threads)}</div>`}<button class="b o w" data-b>回去編輯</button>`,{cls:'sweet'});faceInto($('[data-face]',b),P);on(b,'[data-b]',()=>openProfile('d',P))}
@@ -1938,7 +1995,7 @@ const OPEN={actions,profile:openProfile,menu:()=>openMenu()};
 [['wardrobe','bag','背包'],['actions','move','動作']].forEach(([k,i,t])=>{const b=$(`[data-open=${k}]`);b.innerHTML=`<span>${ic(i)}</span>${t}`;b.onclick=()=>{Snd.play('tap');OPEN[k]()}});
 $('#say .snd').innerHTML=ic('send');$('#bSet').innerHTML=ic('gear');$('#bSet').onclick=settings;$('#me').onclick=openProfile;$('#me').onkeydown=e=>{if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openProfile()}};$('#bMus').onclick=()=>{S.set.music=!S.set.music;Music.apply();save();toast(S.set.music?'音樂開啟':'音樂關閉')};
 function walkDo(at,f,run=true){if(me.bed!=null)return toast('你正在睡覺，先起床或靈魂夢遊');standEnt(me);const p=findPath(W[floor],me.x,me.y,...at);if(!p||Math.hypot(at[0]-me.x,at[1]-me.y)<60){me.path=[];return f&&f()}me.path=p;me.run=run;me.keyed=false;me.todo=f||null}
-const HOT={put:()=>noGhost()||putCapsule(),bar:()=>openMenu(),lift:()=>liftSheet(),tower(){const b=sheet('黃金香檳塔',boardHTML()+`<button class="b g w" data-k>去開酒</button>`);on(b,'[data-k]',()=>openMenu('開酒'))},stage,dj:djPanel,counter:talkXixi,screen(){sheet('店家大螢幕',`<p style="font-size:18px;white-space:pre-wrap">${esc(S.lines.notice)}</p><p class="mut">開香檳就能讓自己的人偶登上大螢幕 3 分鐘。</p>`)}};
+const HOT={ring:()=>ringShop(),put:()=>noGhost()||putCapsule(),bar:()=>openMenu(),lift:()=>liftSheet(),tower(){const b=sheet('黃金香檳塔',boardHTML()+`<button class="b g w" data-k>去開酒</button>`);on(b,'[data-k]',()=>openMenu('開酒'))},stage,dj:djPanel,counter:talkXixi,screen(){sheet('店家大螢幕',`<p style="font-size:18px;white-space:pre-wrap">${esc(S.lines.notice)}</p><p class="mut">開香檳就能讓自己的人偶登上大螢幕 3 分鐘。</p>`)}};
 function tapAt(x,y,dbl){const[wx,wy]=toWorld(x,y),F=W[floor],l=ents.filter(visible).sort((a,b)=>b.y-a.y);cam.ox*=.5;cam.oy*=.5;
   if(dbl){if(me.path.length){me.run=true;return}}
   /* 傳送門：光圈、光柱、文字標籤都能點，走到就換樓層；人站在上面也不影響 */
@@ -2221,7 +2278,7 @@ function topShop(sel,pv){if(noGhost())return;if(typeof sel==='string')tsSel=sel;
 let wdD=null,wdRe=0;
 const lookK=x=>JSON.stringify(Object.keys(x).sort().filter(k=>k!=='badge').map(k=>[k,x[k]])), wdDirty=()=>!!wdD&&(lookK(wdD)!==lookK(S.look)||(wdD.badge||'')!==(S.look.badge||''));
 function wdOk(){const o=S.look,n=wdD;wdD=null;if(!n)return;S.look=me.look=n;save();hudAv();Snd.play('reveal');act(me,'spin',2.2);if(lookK(o)!==lookK(n))QE('wear');if((o.badge||'')!==(n.badge||''))QE('mood',n.badge)}
-const WCAT={髮型:['hair',()=>HAIRS],髮色:['hc'],膚色:['skin'],穿搭:['outfit',()=>OUTFITS],衣服顏色:['oc'],褲裙:['bot',()=>BOTS2],配件:['acc',()=>ACCS],狀態牌:['badge',()=>myBadges().map(b=>[b,b||'不掛牌'])],收藏:['sets']};
+const WCAT={髮型:['hair',()=>HAIRS],髮色:['hc'],膚色:['skin'],穿搭:['outfit',()=>OUTFITS],衣服顏色:['oc'],褲裙:['bot',()=>BOTS2],配件:['acc',()=>ACCS],心情牌:['badge',()=>myBadges().map(b=>[b,b||'不掛牌'])],收藏:['sets']};
 const cleanL=L=>{const n={...L,prop:''};delete n.boss;if(!OUTFITS.some(([v])=>v===n.outfit))n.outfit='suit';return n};
 const bagTabs=t=>`<div class="seg2"><button data-w class="${t==='w'?'on':''}">👗 造型</button><button data-bg class="${t==='b'?'on':''}">🎒 物品</button></div>`;
 const bindBag=b=>{on(b,'[data-w]',()=>{Snd.play('tap');wardrobe()});on(b,'[data-bg]',()=>{Snd.play('tap');bag()})};
@@ -2245,21 +2302,27 @@ function wardrobe(tab='髮型',prev=null){if(typeof tab!=='string'||!WCAT[tab]){
   const sv=i=>{S.sets=S.sets||[];if(i<0){i=[0,1,2,3,4,5].find(k=>!S.sets[k]);if(i==null)return toast('6 格都滿了，先清空再存')}S.sets[i]={...L};save();Snd.play('coin');toast(`存成造型 ${i+1}`);wardrobe('收藏')};on(b,'[data-sv2]',()=>sv(-1));on(b,'[data-sv]',x=>sv(+x.dataset.sv));on(b,'[data-set]',x=>put({...S.sets[+x.dataset.set]}));on(b,'[data-clr]',()=>confirmBox('清空造型收藏？','存好的造型會全部刪掉，已買的衣服不受影響。','清空',()=>{S.sets=[];save();wardrobe('收藏')},{back:()=>wardrobe('收藏')}))}
 
 /* ---------- 背包 ---------- */
-const BAG_FOOD=10;
+/* 隨身格：吃喝和戒指每一種佔一格、每格最多 BAG_MAX 個；陀螺、造型、票券不佔格。擴充一次 +BAG_ADD 格，價格照 BAG_UP */
+const BAG_MAX=10,BAG_BASE=12,BAG_ADD=4,BAG_UP=[500,1000,2000];
+const bagCap=()=>BAG_BASE+BAG_ADD*Math.min(BAG_UP.length,S.bagUp||0),bagUse=()=>Object.values(S.food||{}).filter(n=>n>0).length+Object.values(S.rings||{}).filter(n=>n>0).length;
+/* 放不放得下：回傳空字串＝可以，否則是原因 */
+const bagNo=(box,id)=>{const n=(box||{})[id]||0;return n>=BAG_MAX?`同一樣最多放 ${BAG_MAX} 個`:!n&&bagUse()>=bagCap()?'背包的格子滿了':''};
+function bagFull(why){if(!/格子/.test(why)||(S.bagUp||0)>=BAG_UP.length)return toast(why);bagGrow(why)}
+function bagGrow(why){const p=BAG_UP[S.bagUp||0];if(p==null)return toast('背包已經是最大的了');confirmBox('擴充背包',`${why?why+'。':''}現在有 ${bagCap()} 格，花 ${fmt(p)} 月光幣可以多 ${BAG_ADD} 格，永久有效。`,`${fmt(p)} 幣擴充`,()=>{if(!pay(p))return;S.bagUp=(S.bagUp||0)+1;save();Snd.play('buy');toast(`背包變大了，現在有 ${bagCap()} 格`);bag()})}
 /* 「全場一人一杯」外帶時是單杯 Shot，價格與體力同「送一杯 Shot」 */
 const foodM=id=>id==='shots'?{...M('shots'),name:'一杯 Shot',price:M('gift').price,sta:M('gift').sta,d:'一口乾，單杯外帶',fx:''}:M(id);
-const foodN=()=>Object.values(S.food||{}).reduce((a,b)=>a+b,0);
-function takeout(id){const m=foodM(id);if(noGhost())return;if(foodN()>=BAG_FOOD)return toast(`背包最多放 ${BAG_FOOD} 份吃的`);if(!pay(m.price))return;S.food={...(S.food||{}),[id]:((S.food||{})[id]||0)+1};save();Snd.play('coin');toast(`${m.name} 放進背包（${foodN()} / ${BAG_FOOD}）`);openMenu(m.cat)}
+function takeout(id){const m=foodM(id);if(noGhost())return;{const w=bagNo(S.food,id);if(w)return bagFull(w)}if(!pay(m.price))return;S.food={...(S.food||{}),[id]:((S.food||{})[id]||0)+1};save();Snd.play('coin');toast(`${m.name} 放進背包（這樣有 ${S.food[id]} / ${BAG_MAX}）`);openMenu(m.cat)}
 let bgT='全部',bgS='';
 function bag(t=bgT,s=''){bgT=t;bgS=s;const I=[];
   TOPS.filter(topOwn).forEach(x=>I.push({k:'t:'+x.id,c:'陀螺',n:M('top_'+x.id)?.name||x.n,h:`<canvas data-tp="${x.id}" width="150" height="100"></canvas>`,q:myTop()===x?'出戰中':'',d:x.d,x,tag:myTop()===x}));
   Object.entries(S.food||{}).filter(([,n])=>n>0).forEach(([id,n])=>{const m=foodM(id);m&&I.push({k:'f:'+id,c:'吃喝',n:m.name,h:artHTML('menu_'+m.id,'','width:78%;height:78%;object-fit:contain')||`<span class="em">${m.e}</span>`,q:'×'+n,d:`${m.d}，體力 +${m.sta}`,m})});
+  Object.keys(RING).filter(k=>(S.rings||{})[k]>0).forEach(k=>{const m=M('ring_'+k);I.push({k:'r:'+k,c:'戒指',n:m.name,h:ringSVG(k,'width:82%;height:82%'),q:'×'+S.rings[k],d:m.d+'。好感 100 並完成四段主線，就能帶著它去求婚。'})});
   if(S.tickets)I.push({k:'tk',c:'票券',n:'3F 免費入睡券',h:'<span class="em">🎫</span>',q:'×'+S.tickets,d:'到 3F 點空床時會自動使用。'});if(S.cards.length)I.push({k:'cd',c:'票券',n:'盲盒小卡',h:'<span class="em">💌</span>',q:'×'+S.cards.length,d:'你抽到的心動小卡都收在這裡。'});if(S.myRoom)I.push({k:'rm',c:'票券',n:ROOMS[S.myRoom.i]+'包廂鑰匙',h:'<span class="em">🗝️</span>',q:'今晚',d:'你開的包廂，在 B1，今晚打烊前有效。'});
   [...Object.keys(KIGU).map(k=>isPaid('outfit',k)),...goods()].filter(g=>(S.own||[]).includes(g.m.id)).forEach(g=>{const on=S.look[g.slot]===g.val;I.push({k:'g:'+g.m.id,c:'造型',n:g.m.name,h:av(wearLook(S.look,g),{head:['hair','hc','acc'].includes(g.slot)}),q:on?'穿著':'',d:g.m.d,g,tag:on})});
   const L=I.filter(i=>t==='全部'||i.c===t),c=I.find(i=>i.k===s),pad=Math.max(0,12-L.length,(4-L.length%4)%4);
-  const b=sheet('背包',`${bagTabs('b')}<div class="tabs">${['全部','陀螺','吃喝','票券','造型'].map(x=>`<button data-t="${x}" class="${x===t?'on':''}">${x} ${x==='全部'?I.length:I.filter(i=>i.c===x).length}</button>`).join('')}</div><div class="slots">${L.map(i=>`<button data-k="${esc(i.k)}" class="${i.k===s?'on':''} ${i.tag?'use':''}" aria-label="${esc(i.n)}">${i.h}${i.q?`<em>${i.q}</em>`:''}</button>`).join('')}${'<div></div>'.repeat(pad)}</div>
-   <div class="box bdet">${c?`<b>${esc(c.n)}</b><small class="mut">${esc(c.d)}</small>${c.x?statBars(c.x):''}<div class="row2">${c.x?`<button class="b g s" data-eq ${c.tag?'disabled':''}>${c.tag?'出戰中':'設為出戰'}</button>`:c.m?'<button class="b g s" data-eat>吃掉 / 喝掉</button>':c.g?`<button class="b g s" data-wear ${c.tag?'disabled':''}>${c.tag?'穿著':'穿上'}</button>`:c.k==='cd'?'<button class="b g s" data-cards>打開</button>':''}</div>`:`<small class="mut">${L.length?'點一樣東西看看。':'這裡還是空的。'}陀螺在 B2 選配櫃台買，造型在 B3 買，酒和小點可以找 1F 吧台的 Mina 外帶。</small>`}</div>`);bindBag(b);topCv(b);
-  const re=(k)=>{const y=$('.slots',b).scrollTop;bag(t,k)};on(b,'[data-t]',x=>{Snd.play('tap');bag(x.dataset.t)});on(b,'[data-k]',x=>{Snd.play('tap');re(x.dataset.k)});on(b,'[data-eq]',()=>{S.top=c.x.id;save();toast(c.n+' 出戰');re(s)});on(b,'[data-cards]',cardBook);on(b,'[data-wear]',()=>{S.look=me.look=wearLook(S.look,c.g);QE('wear');save();hudAv();Snd.play('reveal');re(s)});
+  const b=sheet('背包',`${bagTabs('b')}<div class="tabs">${['全部','戒指','陀螺','吃喝','票券','造型'].map(x=>`<button data-t="${x}" class="${x===t?'on':''}">${x} ${x==='全部'?I.length:I.filter(i=>i.c===x).length}</button>`).join('')}</div><div class="bagc"><span>隨身格 <b>${bagUse()} / ${bagCap()}</b>，每格最多 ${BAG_MAX} 個</span>${(S.bagUp||0)<BAG_UP.length?'<button class="b o s" data-grow>擴充</button>':'<small>已經最大</small>'}</div><div class="slots">${L.map(i=>`<button data-k="${esc(i.k)}" class="${i.k===s?'on':''} ${i.tag?'use':''}" aria-label="${esc(i.n)}">${i.h}${i.q?`<em>${i.q}</em>`:''}</button>`).join('')}${'<div></div>'.repeat(pad)}</div>
+   <div class="box bdet">${c?`<b>${esc(c.n)}</b><small class="mut">${esc(c.d)}</small>${c.x?statBars(c.x):''}<div class="row2">${c.x?`<button class="b g s" data-eq ${c.tag?'disabled':''}>${c.tag?'出戰中':'設為出戰'}</button>`:c.m?'<button class="b g s" data-eat>吃掉 / 喝掉</button>':c.g?`<button class="b g s" data-wear ${c.tag?'disabled':''}>${c.tag?'穿著':'穿上'}</button>`:c.k==='cd'?'<button class="b g s" data-cards>打開</button>':''}</div>`:`<small class="mut">${L.length?'點一樣東西看看。':'這裡還是空的。'}戒指在 4F 買，陀螺在 B2 選配櫃台買，造型在 B3 買，酒和小點可以找 1F 吧台的 Mina 外帶。</small>`}</div>`);bindBag(b);topCv(b);
+  const re=(k)=>{const y=$('.slots',b).scrollTop;bag(t,k)};on(b,'[data-t]',x=>{Snd.play('tap');bag(x.dataset.t)});on(b,'[data-k]',x=>{Snd.play('tap');re(x.dataset.k)});on(b,'[data-eq]',()=>{S.top=c.x.id;save();toast(c.n+' 出戰');re(s)});on(b,'[data-grow]',()=>{Snd.play('tap');bagGrow()});on(b,'[data-cards]',cardBook);on(b,'[data-wear]',()=>{S.look=me.look=wearLook(S.look,c.g);QE('wear');save();hudAv();Snd.play('reveal');re(s)});
   on(b,'[data-eat]',()=>{if(noGhost())return;if(S.sta>=100)return toast('體力是滿的，留著等等再吃');const id=c.m.id;S.food[id]--;if(!S.food[id])delete S.food[id];addSta(c.m.sta);act(me,'toast',3);addXp('drink');Snd.play(c.m.cat==='小點'?'eat':'clink');burst(c.m.e,me.x,me.y-110,4);if(c.m.fx==='sway')sway=24;toast(`${c.m.name}，體力 +${c.m.sta}`);re(S.food[id]?s:'')})}
 Object.assign(OPEN,{wardrobe:()=>wardrobe()});Object.assign(HOT,{topshop:()=>topShop()});
 
@@ -2432,17 +2495,17 @@ const AFFX={dj:()=>[{t:'🎵 點歌・調音量',c:'g',f:djPanel}],barista:()=>[
 /* love 好感 0～100；loveGift 今天已送幾次；loveChat 今天是否已加過聊天／陪伴；loveReward 已領的回禮；loveKnow 送過才知道的喜好 */
 for(const k of['love','loveGift','loveChat','loveReward','loveKnow'])S[k]=S[k]||{};
 const dayKey=()=>tw().toISOString().slice(0,10);          // 午夜 00:00 換日（簽到等其他每晚項目是中午換日 nightKey）
-const loveV=id=>S.love[id]||0, loveLv=v=>LOVE.stage.filter(n=>v>=n).length-1, loveLeft=id=>{const g=S.loveGift[id];return LOVE.perNight-(g&&g.d===dayKey()?g.n:0)};
+const loveV=id=>S.love[id]||0, loveLv=v=>Math.max(0,LOVE.stage.filter(n=>v>=n).length-1), loveLeft=id=>{const g=S.loveGift[id];return LOVE.perNight-(g&&g.d===dayKey()?g.n:0)};
 const loveTier=(id,g)=>AFF[id].love.includes(g)?'love':AFF[id].hate.includes(g)?'hate':'like', loveT=t=>t.replaceAll('{n}',S.profile.name);
 const loveDue=(id,at)=>loveV(id)>=at&&!S.loveReward[id+'_'+at];
-const affBar=e=>{const v=loveV(e.id),A=AFF[e.id];return`<div class="af"><b>❤️ ${AFFN[loveLv(v)]}</b><span class="afb" role="img" aria-label="好感度 ${v}，滿分 100"><i style="width:${v}%"></i>${[30,60,100].map(r=>`<u class="${S.loveReward[e.id+'_'+r]?'ok':''}" style="left:${r}%">🎁</u>`).join('')}</span><small>${v} / ${LOVE.max}</small></div><div class="aft"><span class="tag p">${A.type==='H'?'不分':A.type}</span><span class="tag">${A.tag}</span></div>`};
+const affBar=e=>{const v=loveV(e.id),A=AFF[e.id];return`<div class="af"><b>${wedIs(e.id)?'💍 老婆':isCold(e.id)?v<0?'💔 討厭妳':'💔 還在生氣':'❤️ '+AFFN[loveLv(v)]}</b><span class="afb" role="img" aria-label="好感度 ${v}，滿分 100"><i style="width:${Math.max(0,v)}%"></i>${[30,60,100].map(r=>`<u class="${S.loveReward[e.id+'_'+r]?'ok':''}" style="left:${r}%">🎁</u>`).join('')}</span><small>${v} / ${LOVE.max}</small></div><div class="aft"><span class="tag p">${A.type==='H'?'不分':A.type}</span><span class="tag">${A.tag}</span></div>`};
 /* 胸口的愛心：顏色隨關係階段加深，越熟跳得越快。HP＝愛心中心在立繪上的位置（寬、高的百分比） */
 const HP={barista:[58,57],reader:[61,57],clerk:[53,58],sleeper:[43,53],coco:[61,57],nina:[59,58],dj:[57,53],sera:[58,55],vanessa:[60,57],claire:[60,57]};
 const affHeart=e=>{const l=loveLv(loveV(e.id));return`<svg class="lh l${l}" style="--hx:${(HP[e.id]||[58,57])[0]/100};--hy:${(HP[e.id]||[58,57])[1]/100}" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 41C8 29 3 22 3 14A10.500 10.500 0 0 1 24 10.500 10.500 10.500 0 0 1 45 14C45 22 40 29 24 41Z"/><path d="M11 15a5 5 0 0 1 5-5" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".75"/></svg>`};
 let affLast='';
-const affLine=e=>loveT(affLast=pick(AFF[e.id].say[loveLv(loveV(e.id))].filter(t=>t!==affLast)));
-const affXY=e=>{const h=e.bed!=null&&W[3].beds[e.bed].head;return h?[h[0],h[1]-78]:[e.x,e.y-(e.up||0)-120*K]};
-function loveAdd(e,n){const b=loveV(e.id),v=S.love[e.id]=Math.min(LOVE.max,b+n),[x,y]=affXY(e);if(v>b)parts.push({k:'sta',ch:`好感 +${v-b}`,c:'#ff9ccc',x,y,vx:0,vy:-16,l:2.4});save();return v-b}
+const affLine=e=>loveT(affLast=pick((isCold(e.id)?WED[e.id].cold:wedIs(e.id)?[...WED[e.id].say,...AFF[e.id].say[3]]:AFF[e.id].say[loveLv(loveV(e.id))]).filter(t=>t!==affLast)));
+const affXY=e=>{const w=wedXY(e.id);if(w)return w;const h=e.bed!=null&&W[3].beds[e.bed].head;return h?[h[0],h[1]-78]:[e.x,e.y-(e.up||0)-120*K]};
+function loveAdd(e,n){const b=loveV(e.id),v=S.love[e.id]=Math.min(LOVE.max,b+n),[x,y]=affXY(e);if(v>b)parts.push({k:'sta',ch:`好感 +${v-b}`,c:'#ff9ccc',x,y,vx:0,vy:-16,l:2.4});if(S.cold[e.id]&&v>=WEDC.back){delete S.cold[e.id];setTimeout(()=>toast(`${e.name}氣消了，願意再跟妳說話`),1200)}save();return v-b}
 /* 每天一次：首次聊天、睡在桃子旁邊、坐在茉莉旁邊，三種共用一次 */
 function loveDaily(e,why){if(!e||S.loveChat[e.id]===dayKey())return false;S.loveChat[e.id]=dayKey();const n=loveAdd(e,LOVE.chat);if(why&&n){toast(`${why}，好感 +${n}`);burst('💗',...affXY(e),4)}return true}
 const npcOf=id=>NPCS.find(n=>n.id===id);
@@ -2450,21 +2513,21 @@ const nearSit=s=>{const e=npcOf('reader');if(floor===1&&Math.hypot(s.x-e.x,s.y-e
 const byBed=i=>{const s=npcOf('sleeper').bed;return Math.abs(i-s)===1&&(i/10|0)===(s/10|0)||Math.abs(i-s)===10};
 /* 達標回禮：30 讓玩家二選一；60、100 直接送。沒領到就關掉的話，下次點她會再給 */
 function loveGot(e,at){S.loveReward[e.id+'_'+at]=dayKey();save();Snd.play(at===100?'levelup':'claim');burst('💗',me.x,me.y-110,10);log(chanOf(me),null,`💗 ${S.profile.name} 和 ${e.name} 的好感達到 ${at}`)}
-function affTalk(e,pages,mood){if(noGhost())return;const A=AFF[e.id],id=e.id,zz=id==='sleeper';
+function affTalk(e,pages,mood){if(noGhost())return;const A=AFF[e.id],id=e.id,zz=id==='sleeper'&&!(away(id)&&!byHer(e));
   if(zz){if(!awake(e)){wakeAt=tick;Snd.play('cloth')}cam.oy=175;cam.ox=(W[3].beds[e.bed].head[0]-me.x)*.8}
-  const first=!(id in S.love);loveDaily(e);giftTo=null;const pg=pages||[first?loveT(A.say[0][0]):affLine(e)],o={aff:1,mood:mood||(zz?'sleepy':'')};
-  if(loveDue(id,30)){const m=M(A.love[0]),full=foodN()>=BAG_FOOD,done=t=>affTalk(e,[`🎁 收到 ${t}`],'blush');pg.push({t:loveT(A.g[0]),m:'blush'});
+  const first=!(id in S.love);loveDaily(e);giftTo=null;const pg=pages||[first?loveT(A.say[0][0]):affLine(e)],o={aff:1,mood:mood||(zz?'sleepy':loveV(id)>=50?'blush':'')};
+  if(loveDue(id,30)){const m=M(A.love[0]),full=!!bagNo(S.food,m.id),done=t=>affTalk(e,[`🎁 收到 ${t}`],'blush');pg.push({t:loveT(A.g[0]),m:'blush'});
     return talk(e,pg,[{t:`${LOVE.r30} 月光幣`,c:'g',f(){loveGot(e,30);earn(LOVE.r30);done(LOVE.r30+' 月光幣')}},...(full?[]:[{t:`${m.name} ×1`,c:'g',f(){loveGot(e,30);S.food={...(S.food||{}),[m.id]:((S.food||{})[m.id]||0)+1};save();done(`${m.name} 一份，放進背包了`)}}])],{...o,noq:1})}
   if(loveDue(id,60))pg.push({m:'blush',t:loveT(A.g[1])+'\n\n🎁 收到 3F 免費入睡券 ×1',f(){loveGot(e,60);S.tickets++;save()}});
   if(loveDue(id,100))pg.push({m:'blush',t:loveT(A.g[2])+`\n\n🧧 收到專屬好感紅包 ${LOVE.r100} 月光幣`,f(){loveGot(e,100);earn(LOVE.r100)}},{m:'blush',t:A.tip});
   const ex=(AFFX[id]||(()=>[]))(),left=loveLeft(id)>0;
-  talk(e,pg,[...ex.filter(o=>o.c),{t:'💬 聊聊天',f:()=>affTalk(e)},{t:'🎁 送禮給她'+(left?'':'（今晚送過了）'),f:()=>affGift(e)},...ex.filter(o=>!o.c),{t:zz?'讓她睡':'下次聊',f(){if(zz)Snd.play('sleep')}}],o)}
+  talk(e,pg,[...ex.filter(o=>o.c),{t:'💬 聊聊天',f:()=>affTalk(e)},{t:'🎁 送禮給她'+(left?'':'（今晚送過了）'),f:()=>affGift(e)},...ex.filter(o=>!o.c),...wedOps(e),{t:zz?'讓她睡':'下次聊',f(){if(zz)Snd.play('sleep')}}],o)}
 /* 只能送背包裡的吃喝 */
 function affGift(e){const id=e.id,back=()=>{closeSheet();affTalk(e)};if(loveLeft(id)<1){toast('今晚已經送過她了，過了午夜再來');return affTalk(e)}giftTo=e;const T={love:'💗 最愛',like:'🙂 普通',hate:'😶 不太喜歡'},K0=S.loveKnow[id]||[],L=Object.entries(S.food||{}).filter(([k,n])=>n>0&&foodM(k));
   const b=sheet(`送禮給 ${e.name}`,`${affBar(e)}${L.length?`<p class="mut">每位每晚可以送一份，從背包裡挑。</p><div>${L.map(([k,n])=>{const m=foodM(k);return`<div class="item"><span style="font-size:27px">${artHTML('menu_'+k,'','width:44px;height:44px;object-fit:contain;display:block')||m.e}</span><div><b>${esc(m.name)}</b><small>背包 ×${n}，${K0.includes(k)?T[loveTier(id,k)]:'還不知道她喜不喜歡'}</small></div><button class="b g s" data-g="${k}">送她</button></div>`}).join('')}</div>`:`<p>背包裡沒有吃的喝的。先到 1F 吧台，在菜單按「外帶」，再拿來送她。</p><button class="b g w" data-bar>去 1F 吧台外帶</button>`}<button class="b o w" data-bk>先不送</button>`);
   on(b,'[data-bk]',back);on(b,'[data-bar]',()=>{closeSheet();if(floor===1)openMenu();else rideLift(1)});
   on(b,'[data-g]',x=>{const k=x.dataset.g;if(loveLeft(id)<1||!((S.food||{})[k]>0))return;const st=loveLv(loveV(id)),t=loveTier(id,k),g=S.loveGift[id];S.food[k]--;if(!S.food[k])delete S.food[k];
-    S.loveGift[id]={d:dayKey(),n:(g&&g.d===dayKey()?g.n:0)+1};if(!K0.includes(k))S.loveKnow[id]=[...K0,k];closeSheet();giftTo=e;loveAdd(e,LOVE[t]);Snd.play(foodM(k).cat==='小點'?'eat':'clink');if(t!=='hate')burst('💗',...affXY(e),t==='love'?12:5);affTalk(e,[loveT(AFF[id].r[t][st])],t==='hate'?'':'blush')})}
+    S.loveGift[id]={d:dayKey(),n:(g&&g.d===dayKey()?g.n:0)+1};if(!K0.includes(k))S.loveKnow[id]=[...K0,k];closeSheet();giftTo=e;loveAdd(e,LOVE[t]);Snd.play(foodM(k).cat==='小點'?'eat':'clink');if(t!=='hate')burst('💗',...affXY(e),t==='love'?12:5);affTalk(e,[isCold(id)?WED[id].coldG:loveT(AFF[id].r[t][st])],t==='hate'||isCold(id)?'':'blush')})}
 
 /* ============================================================
    14. 委託資料（劇本：希姐＋Gemini；要改台詞、獎勵直接改這裡）
@@ -2514,6 +2577,7 @@ const QUESTS=[
   {"id":"claire_2","npc":"claire","title":"門面的消夜","min":25,"prev":"claire_1","hint":"外帶鹽酥毛豆和一杯 Shot 給克萊爾。","steps":[{"t":"give","items":["bean","shots"]}],"intro":["妳看，今天又收到三盒小蛋糕。","大家都覺得我只吃甜的。我知道她們是好意，可是……","我好想要毛豆，配一杯 Shot，一口乾那種。拜託妳，偷偷的！"],"done":["（一口乾）哈——！就是這個！","妳那什麼表情，沒看過門面剝毛豆剝這麼快嗎？","嘿嘿，全店只有妳看過。"],"rw":{"coins":180,"aff":15,"items":[["bean",2]]}},
   {"id":"claire_3","npc":"claire","title":"沒有笑的那張照片","min":50,"prev":"claire_2","hint":"回答克萊爾的問題，再換一張自己的心情牌。","steps":[{"t":"pick","ok":"笑的和不笑的，都是妳啊","no":["笑的比較可愛，選笑的","不笑比較酷，以後都別笑了"],"re":"嗯……妳也是選一個啊。可是我想問的不是哪個比較好看。再想一下下？","name":"回答克萊爾的問題","yes":"……欸，妳不要突然講這種話啦。那妳也換一張今天真正的心情牌，我們都不要裝。"},{"t":"mood","v":null,"need":0}],"intro":["今天拍團照，我不小心沒有笑。","攝影師說：「克萊爾，妳不笑就不像妳了。」","可是我看那張照片，覺得最像我。……妳喜歡哪一個我？"],"done":["原來妳今天是這個心情。早說嘛，我陪妳。","那張沒有笑的照片，我跟攝影師要來了。","背面寫了妳的名字，給妳保管。"],"rw":{"coins":260,"aff":15,"items":[["ticket",1]],"badge":"看過她不笑的人"}},
   {"id":"claire_4","npc":"claire","title":"鏡子的另一面","min":75,"prev":"claire_3","hint":"幫克萊爾問賽拉結尾動作，換一套自己喜歡的造型，再和她碰杯。","steps":[{"t":"go","npc":"sera","ask":"幫克萊爾問結尾動作","lines":["最後一個動作，克萊爾想自己決定？","……我等她開口等了很久。告訴她，想怎麼站就怎麼站。","我和凡妮莎會接住她。"]},{"t":"wear","need":0},{"t":"toast","need":1}],"intro":["每次表演最後，我都要比愛心、歪頭、眨眼。","今天我想用自己的樣子結束。可是我不敢跟賽拉講……妳幫我問好不好？","還有，妳也換成妳最喜歡的樣子來。我想要我們兩個都是真的。"],"done":["妳看到了嗎！最後我沒有歪頭，我就站著，看著妳！","我好像笑了。不是練習過的那種，是自己跑出來的。","鏡子裡面的我和外面的我，現在都喜歡妳。"],"rw":{"coins":450,"aff":20,"items":[["bean",1],["shots",2]],"title":"克萊爾的真心笑容"}},
+  {"id":"luna_date","npc":"dj","title":"右邊那一耳","min":100,"prev":"luna_4","hint":"打烊後留下來，陪 Luna 聽她偷偷做的那首歌。","steps":[{"t":"sit","after":["（把左邊耳機輕輕戴到妳耳朵上）聽得出來嗎？","冰塊的聲音，門口的風鈴，還有……這裡，是妳在笑。","我偷偷錄了好幾個晚上，做成一首歌。只差一個名字。"]},{"t":"pick","ok":"不用取，我們知道是哪一首就好","no":["就叫 Lazy Moon 吧","妳取就好，我都可以"],"re":"……嗯，不難聽。可是聽起來像要放給大家的。這首我不打算放給別人。","name":"幫這首歌取名字","need":0,"q":"所以，妳覺得這首歌該叫什麼？","yes":"……妳每次都這樣，一句話就讓我忘記要接什麼。過來，最後一支舞陪我跳。"},{"t":"dance","f":1,"need":1}],"intro":["打烊了，大家都走了。……妳先別走。","平常這個時候，我會把音樂全部關掉，一個人收線。","今天不想一個人。過來坐，我有東西要給妳聽。"],"done":["我說過，左邊這一耳留給妳，右邊要工作。","（把右邊的耳機也拿下來）現在下班了。","兩邊都給妳。……靠近一點，我想聽妳的，不想聽歌了。","心跳好快。是妳的，還是我的？","算了，不用分。剛好同一拍。"],"rw":{"coins":500,"aff":0,"items":[["ticket",2]],"title":"Luna 的右耳"},"bonus":1},
   {"id":"sera_b","npc":"sera","title":"排練室的空拍","min":25,"prev":"sera_2","hint":"帶一杯「長島冰茶」去 1F 舞台邊給賽拉，坐下來陪她看走位影片。","steps":[{"t":"give","items":["long"],"thx":"……謝謝。有時候只有這杯能讓我冷靜下來想事情。"},{"t":"sit","need":0},{"t":"pick","ok":"把利弊講清楚，讓她們自己決定","no":["妳是隊長，直接幫她們推掉最省事","多賺一筆也不錯，先答應再說"],"re":"……以前我確實會這樣想。但今晚我不想再自己扛了，妳再幫我想一次？","name":"回答賽拉的問題","need":1,"q":"以前我只要算準拍子就能把隊撐起來，現在多了一個妳，我反而會怕自己算錯。……妳覺得我該直接擋掉，還是拿去問她們？","yes":"……對，這才是她們想要的隊長。我剛才差點又把責任全往自己身上攬了。"}],"intro":["妳來了？我剛好把今晚的燈光全關了，只有螢幕還亮著。","剛剛有間外面的場地來問，週末要不要加一場臨時商演。","她們兩個最近排練已經夠緊了，我一直在猶豫……要不要直接幫她們推掉。","可是不問過她們就說不要，好像又變成我在替別人做決定。"],"done":["……對，這才是她們想要的隊長。我剛才差點又把責任全往自己身上攬了。","我剛剛把邀約訊息轉進 Mirror 的群組裡了，也順便打了我想休息的念頭。","結果克萊爾第一個回我「那週末就放假去喝一杯」。……原來說出來沒有那麼難。","謝謝妳陪我看這幾分鐘的空拍，下次有煩惱，我第一個找妳商量。","……今晚先不數拍子了，陪妳坐著就好。"],"rw":{"coins":200,"aff":12,"items":[["long",1]]},"bonus":1},
   {"id":"vanessa_b","npc":"vanessa","title":"沒有和聲的耳返","min":25,"prev":"vanessa_2","hint":"陪凡妮莎聽耳返測試，在公頻給她一句回饋，再跟她碰杯。","steps":[{"t":"say","kw":["聽得到","很好聽"],"pre":"凡妮莎的和聲我聽得到，很好聽！"},{"t":"toast","need":0,"after":[{"w":"vanessa","t":"謝謝妳，這杯算我的。心裡突然踏實多了。"}]}],"intro":["{n}，耳朵借我一下好嗎？我剛才聽完新混音的試音帶。","我的和聲被調小了一點，音響師說是為了讓主旋律更乾淨。","我沒有生氣，只是突然在想……如果大家連這條聲音都聽不太到，那我站在這裡的意義是什麼。","妳幫我聽這一段，然後老實告訴我，妳聽得出我在哪裡嗎？"],"done":["副唱不是躲在後面，是妳聽見那句的時候，知道我在哪裡。","我剛剛自己去跟音響師說好了，不用整段拉大，只要把尾音留給我。","沒有吵架，也沒有忍著不講，感覺真好。","……下次妳來，我會記得那個尾音是要唱給妳聽的。"],"rw":{"coins":200,"aff":12,"items":[["shrimp",1]]},"bonus":1},
   {"id":"claire_b","npc":"claire","title":"把麥克風還給她們","min":25,"prev":"claire_2","hint":"換上一張心情牌陪克萊爾喘口氣，再回答她的問題。","steps":[{"t":"mood","v":null},{"t":"pick","ok":"一點都不任性，妳本來就不需要每次都打圓場","no":["還是趕快回去笑一下比較好吧","以後妳乾脆都不要管她們了"],"re":"唔……妳這樣講我會不知道該怎麼回啦。再陪我想一下下好不好？","name":"回答克萊爾的問題","need":0,"q":"我剛剛這樣直接走出來，是不是很任性？"}],"intro":["呼——終於逃出來了！{n}，幫我擋一下門口，不要讓她們看到我在這裡！","剛才在休息室為了下週的歌單順序，賽拉跟凡妮莎又各自安靜下來了。","然後兩個人同時轉頭看我……意思是叫我趕快講個笑話帶過去。","我今天真的不想當潤滑劑了，就把麥克風丟回桌上說「妳們自己講」，然後跑出來了。"],"done":["……真的？聽妳這樣講，我心裡那塊石頭終於放下了。","笑臉借給舞台夠了，今晚在妳面前，我想當個會卡詞的人。","剛才手機震了一下，賽拉傳訊息來說「妳沒事吧，我們講開了」。","原來我不打圓場，她們自己也是會好好說話的嘛。","……謝謝妳陪我偷懶這五分鐘。這顆心情牌，今晚算我們兩個的祕密喔。"],"rw":{"coins":200,"aff":12,"items":[["bean",1]]},"bonus":1},
@@ -2546,6 +2610,10 @@ const DAILY_QUESTS=[
    ============================================================ */
 const QALL=Object.fromEntries([...QUESTS,...DAILY_QUESTS].map(q=>[q.id,q]));
 S.q=S.q||{on:{},done:{}};S.qd=S.qd||{};S.qBadge=S.qBadge||[];S.qTitle=S.qTitle||[];
+/* 心情＝今天的狀態，誰都能選；稱號＝完成故事得到的。以前故事送的「狀態牌」都歸到稱號 */
+for(const b of S.qBadge)if(!S.qTitle.includes(b))S.qTitle.push(b);if(S.look&&S.qBadge.includes(S.look.badge)){if(!S.title)S.title=S.look.badge;S.look.badge=''}S.qBadge=[];
+/* 修復存檔：已完成的不能還在進行中；改版後步驟數不同的，補齊長度 */
+for(const D of[S.q,S.qd])if(D&&D.on)for(const id of Object.keys(D.on)){const q=QALL[id];if(!q||(D.done||{})[id]||!Array.isArray(D.on[id]))delete D.on[id];else if(D.on[id].length!==q.steps.length)D.on[id]=q.steps.map((_,i)=>!!D.on[id][i])}
 var qMark={},qSitT={},qTab='s';
 const Q_GAME={top:'戰鬥陀螺',ride:'騎馬打仗',dart:'電子飛鏢',cat:'貓咪障礙賽應援',liar:'吹牛骰',bomb:'終極密碼'},Q_SIT={sera:420,vanessa:420,claire:420,barista:190,reader:175,nina:300,dj:230};
 /* 交東西時的回應（常駐角色＋其他人共用最後一句） */
@@ -2564,7 +2632,7 @@ const qHas=st=>st.items.every((k,i)=>((S.food||{})[k]||0)>=st.items.filter(x=>x=
 const qNm=id=>npcOf(id).name, qAct=()=>Object.values(QALL).filter(q=>qSt(q)&&!qStore(q).done[q.id]);
 function qName(q,st){const n=qNm(q.npc);return({go:()=>`${st.ask}（找 ${FLOORS[npcOf(st.npc).floor].ch} 的 ${qNm(st.npc)}）`,pick:()=>st.name,give:()=>`把${st.items.map(k=>'「'+foodM(k).name+'」').join('、')}交給 ${n}`,sit:()=>st.sec?`坐在 ${n} 旁邊 ${st.sec} 秒（${Math.min(st.sec,qSitT[q.id]|0)} / ${st.sec}）`:`坐在 ${q.grp?'舞台邊的 '+GROUP.name:n} 旁邊`,toast:()=>`和 ${q.grp?GROUP.name:n} 碰杯`,sleep:()=>'在 3F 大通鋪睡一下',gacha:()=>'抽一顆心動盲盒',say:()=>st.kw?`在公頻說出「${st.kw[0]}」`:'在公頻說一句加油的話',wear:()=>'換一個造型（衣服、髮型、配件都可以）',dance:()=>`在 ${FLOORS[st.f].ch} 跳舞`,clap:()=>'在 1F 舞台前鼓掌',game:()=>'玩一局'+st.k.map(k=>Q_GAME[k]).join('或'),mood:()=>st.v?'把心情牌換成'+st.v.map(v=>'「'+v+'」').join('或'):'換一張今日心情牌',cheers:()=>`在 ${FLOORS[st.f].ch} 和任何人碰杯，或請她喝一杯`}[st.t])()}
 const qIco={ticket:['🎫','3F 入睡券']};
-const qRw=(q,t)=>{const r=q.rw,L=[[COIN,fmt(r.coins)+(t?' 月光幣':'')]];for(const[k,n]of r.items)L.push(k==='ticket'?['🎫',`入睡券 ×${n}`]:[foodM(k).e,`${foodM(k).name.replace('一杯 ','')} ×${n}`]);if(r.aff&&AFF[q.npc])L.push(['💗',`好感 +${r.aff}`]);if(r.badge)L.push(['🏷️',`狀態牌「${r.badge}」`]);if(r.title)L.push(['👑',`稱號「${r.title}」`]);return L};
+const qRw=(q,t)=>{const r=q.rw,L=[[COIN,fmt(r.coins)+(t?' 月光幣':'')]];for(const[k,n]of r.items)L.push(k==='ticket'?['🎫',`入睡券 ×${n}`]:[foodM(k).e,`${foodM(k).name.replace('一杯 ','')} ×${n}`]);if(r.aff&&AFF[q.npc])L.push(['💗',`好感 +${r.aff}`]);if(r.badge)L.push(['👑',`稱號「${r.badge}」`]);if(r.title)L.push(['👑',`稱號「${r.title}」`]);return L};
 const qRwH=q=>`<div class="qrw">${qRw(q).map(([i,t])=>`<span>${i} ${esc(t)}</span>`).join('')}</div>`;
 const qO=(q,mood)=>({noq:1,aff:AFF[q.npc]?1:0,mood:mood||(q.npc==='sleeper'?'sleepy':'')}), qT=t=>t.t?{...t,t:loveT(t.t)}:loveT(t), qMine=(q,id)=>q.npc===id||!!q.grp&&q.grp.includes(id);
 /* ---------- 事件：遊戲裡做了什麼就呼叫 QE，符合條件的步驟會自動打勾 ---------- */
@@ -2577,25 +2645,27 @@ function qTake(q){if(noGhost()||qStat(q)!=='open')return;const D=qStore(q);D.on[
   const st=q.steps[0];if(st.t==='pick')return qAsk(q,0);toast(`📜 接下「${q.title}」：${qName(q,q.steps[q.steps.findIndex((s,i)=>!qSt(q)[i])]||st)}`)}
 function qAsk(q,i){const st=q.steps[i],e=npcOf(q.npc),L=[st.ok,...st.no].map((t,k)=>({t,k})).sort(()=>Math.random()-.5);
   talk(e,[qT(st.q||q.intro.at(-1))+'\n\n（選一句妳想對她說的話）'],L.map(({t,k})=>({t:'「'+t+'」',f(){if(k)return talk(e,[qT(st.re)],[{t:'💬 再回答一次',c:'g',f:()=>qAsk(q,i)},{t:'我再想想'}],qO(q));
-    burst('💗',...affXY(e),6);QE('pick',q.id,1);if(qStat(q)==='ready')return qDone(q);qThen(q,st.yes||Q_THX[q.npc]||Q_THX._,'blush')}})),qO(q))}
+    const s=qSt(q);if(!s||qStore(q).done[q.id]){delete qStore(q).on[q.id];save();qTick();return toast(qStore(q).done[q.id]?'這個委託之前就完成了':'這個委託已經不在進行中')}
+      /* 答對就直接記在這一步，前面漏記的步驟一起補上，避免答對了還一直重問 */
+      for(let j=i;j!=null;j=q.steps[j].need)s[j]=true;save();qTick();Snd.play('claim');toast('說到她心裡了');burst('💗',...affXY(e),6);if(qStat(q)==='ready')return qDone(q);qThen(q,st.yes||Q_THX[q.npc]||Q_THX._,'blush')}})),qO(q))}
 /* 做完一步、還有下一步：她回一句，下面接著能做的事 */
 function qThen(q,line,mood){const e=npcOf(q.npc),o=qOps(e).filter(x=>x.q===q.id),s=qSt(q),i=q.steps.findIndex((st,i)=>!s[i]&&qOpenStep(q,st,s));talk(e,[qT(line)+(i>=0?`\n\n📜 接下來：${qName(q,q.steps[i])}`:'')],[...o,{t:'好，等我一下'}],qO(q,mood))}
 function qGive(q,i){const st=q.steps[i],e=npcOf(q.npc);if(!qHas(st)){const m=st.items.filter(k=>!((S.food||{})[k]>0)).map(k=>'「'+foodM(k).name+'」').join('、');return talk(e,[`（背包裡還少${m}。\n到 1F 吧台的菜單按「外帶」就能放進背包。）`],[{t:'🍸 去吧台外帶',c:'g',f:()=>qBar(st)},{t:'等等再說'}],qO(q))}
   for(const k of st.items){S.food[k]--;if(!S.food[k])delete S.food[k]}save();Snd.play('clink');burst('💗',...affXY(e),7);QE('give',q.id,1);if(qStat(q)==='ready')return qDone(q);qThen(q,st.thx||Q_THX[q.npc]||Q_THX._,'blush')}
 function qToast(q){const e=npcOf(q.npc),st=q.steps.find((s,i)=>s.t==='toast'&&!qSt(q)[i]);for(const k of q.grp||[]){act(npcOf(k),'toast',3.5);if(k!==q.npc)say(npcOf(k),'乾杯！')}act(me,'toast',3.5);if(e.bed==null)act(e,'toast',3.5);Snd.play('clink');burst('🥂',(me.x+affXY(e)[0])/2,Math.min(me.y,affXY(e)[1]+120)-120,6);QE('toast',q.npc,1);QE('cheers',floor);const n=S.profile.name;if(e.bed==null)say(e,'乾杯！');setTimeout(()=>{if($('#talk')||sheetEl)return;qStat(q)==='ready'?qDone(q,st&&st.after):qThen(q,`乾杯，${n}。`)},900)}
 /* 坐下之後她會先開口；下一步是回答問題就直接接著問 */
-function qSat(q,st){const s=qSt(q);if(!s||$('#talk')||sheetEl)return;const i=q.steps.findIndex((p,i)=>!s[i]&&qOpenStep(q,p,s)),n=q.steps[i],e=npcOf(q.npc);if(st.after)return qStat(q)==='ready'?qDone(q,st.after):talk(e,st.after.map(qT),[...(n&&n.t==='toast'?[{t:'🥂 和她們碰杯',c:'g',f:()=>qToast(q)}]:[]),{t:'再坐一下'}],qO(q));if(n&&n.t==='pick'&&q.bonus)qAsk(q,i)}
+function qSat(q,st){const s=qSt(q);if(!s||$('#talk')||sheetEl)return;const i=q.steps.findIndex((p,i)=>!s[i]&&qOpenStep(q,p,s)),n=q.steps[i],e=npcOf(q.npc);if(st.after)return qStat(q)==='ready'?qDone(q,st.after):talk(e,st.after.map(qT),[...(n&&n.t==='toast'?[{t:'🥂 和她們碰杯',c:'g',f:()=>qToast(q)}]:n&&n.t==='pick'?[{t:'💬 '+n.name,c:'g',f:()=>qAsk(q,i)}]:[]),{t:'再坐一下'}],qO(q));if(n&&n.t==='pick'&&q.bonus)qAsk(q,i)}
 function qRun(q,i){const st=q.steps[i],e=npcOf(st.npc);talk(e,st.lines.map(qT),[{t:'📌 好，我這就回去',c:'g',f(){QE('go',q.id)}}],{noq:1,lock:1,aff:AFF[st.npc]?1:0})}
 function qDone(q,pre){const e=npcOf(q.npc);if(qStat(q)!=='ready')return;talk(e,[...(pre||[]),...q.done].map(qT),[{t:'🎁 收下獎勵',c:'g',f:()=>qClaim(q)}],{...qO(q,'blush'),lock:1,rw:qRwH(q)})}
 function qClaim(q){if(qStat(q)!=='ready')return;const D=qStore(q),r=q.rw,e=npcOf(q.npc);delete D.on[q.id];D.done[q.id]=Date.now();
   S.coins+=r.coins;for(const[k,n]of r.items)k==='ticket'?S.tickets+=n:S.food={...(S.food||{}),[k]:((S.food||{})[k]||0)+n};   // 獎勵可以超過背包 10 份上限，不會被吃掉
-  if(r.aff&&AFF[q.npc])loveAdd(e,r.aff);if(r.badge&&!S.qBadge.includes(r.badge))S.qBadge.push(r.badge);if(r.title&&!S.qTitle.includes(r.title))S.qTitle.push(r.title);
+  if(r.aff&&AFF[q.npc])loveAdd(e,r.aff);for(const t of[r.badge,r.title])if(t&&!S.qTitle.includes(t))S.qTitle.push(t);
   save();addXp('quest');hud();qTick();Snd.play(r.title?'levelup':'reveal');burst('coin',me.x,me.y-90,14);burst('💗',me.x,me.y-110,8);log(chanOf(me),null,`📜 ${S.profile.name} 完成了委託「${q.title}」`);
-  const nx=!q.daily&&QUESTS.find(x=>x.prev===q.id),b=sheet('委託完成',`<div class="qfin"><span>${av(e.look,{head:1,mood:'blush'})}</span><b>${esc(q.title)}</b><small>${esc(e.full||e.name)}</small></div>${qRwH(q)}${r.badge?`<button class="b g w" data-wb>🏷️ 掛上「${esc(r.badge)}」</button>`:''}${r.title?`<button class="b g w" data-wt>👑 戴上稱號「${esc(r.title)}」</button>`:''}${nx?`<p class="mut">${qStat(nx)==='open'?`${e.name} 好像還有話想說。`:`下一章「${esc(nx.title)}」在好感 ${nx.min} 解鎖，目前 ${loveV(q.npc)}。`}</p>`:q.daily?'':`<p class="mut">${e.name} 的故事線全部完成了。</p>`}<button class="b o w" data-x>好</button>`);
-  on(b,'[data-wb]',x=>{S.look={...S.look,badge:r.badge};me.look=S.look;save();hudAv();Snd.play('cloth');x.disabled=true;x.textContent='已經掛上了'});on(b,'[data-wt]',x=>{qWearT(r.title);x.disabled=true;x.textContent='已經戴上了'})}
+  const nx=!q.daily&&QUESTS.find(x=>x.prev===q.id),b=sheet('委託完成',`<div class="qfin"><span>${av(e.look,{head:1,mood:'blush'})}</span><b>${esc(q.title)}</b><small>${esc(e.full||e.name)}</small></div>${qRwH(q)}${r.title||r.badge?`<button class="b g w" data-wt>👑 戴上稱號「${esc(r.title||r.badge)}」</button>`:''}${nx?`<p class="mut">${qStat(nx)==='open'?`${e.name} 好像還有話想說。`:`下一章「${esc(nx.title)}」在好感 ${nx.min} 解鎖，目前 ${loveV(q.npc)}。`}</p>`:q.daily?'':`<p class="mut">${e.name} 的故事線全部完成了。</p>`}<button class="b o w" data-x>好</button>`);
+  on(b,'[data-wt]',x=>{qWearT(r.title||r.badge);x.disabled=true;x.textContent='已經戴上了'})}
 function qWearT(t){S.title=t;me.title=t;save();Snd.play('cloth')}
-const myBadges=()=>[...BADGES,...S.qBadge];
-const titleChips=()=>S.qTitle.length?`<div><span class="lab">稱號，會掛在名字上面</span><div class="chips">${['',...S.qTitle].map(t=>`<button type="button" class="chip ${(S.title||'')===t?'on':''}" data-ti="${esc(t)}">${esc(t)||'不戴'}</button>`).join('')}</div></div>`:'';
+const myBadges=()=>BADGES;
+const titleChips=()=>S.qTitle.length?`<div><span class="lab">稱號，完成故事得到的，會掛在名字上面</span><div class="chips">${['',...S.qTitle].map(t=>`<button type="button" class="chip ${(S.title||'')===t?'on':''}" data-ti="${esc(t)}">${esc(t)||'不戴'}</button>`).join('')}</div></div>`:'';
 const bindTitle=b=>on(b,'[data-ti]',x=>{qWearT(x.dataset.ti);$$('[data-ti]',b).forEach(y=>y.classList.toggle('on',y===x));toast(S.title?`戴上稱號「${S.title}」`:'稱號收起來了')});
 /* 這位 NPC 現在能對她做的委託動作，會加在對話按鈕最前面 */
 function qOps(e){if(me.ghost||!S.profile||!S.tutorial&&!S.boss)return[];const A=[],B=[],C=[],G=[];
@@ -2612,26 +2682,26 @@ const qTalk=e=>(talk(e,[pick(qOps(e).length?['呼…布丁…嘿嘿…','唔…�
 /* ---------- 每半秒：頭上記號、坐在旁邊、按鈕數字 ---------- */
 function qTick(){const M={};if(running&&S.profile)for(const e of NPCS)if(e.name&&!e.man){const o=qOps(e);if(o.length)M[e.id]=['?','!','…'].find(m=>o.some(x=>x.m===m))}qMark=M;
   const b=$('#bQ');if(b){const L=Object.values(QALL).map(qStat),r=L.filter(x=>x==='ready').length,o=L.filter(x=>x==='open').length,d=L.filter(x=>x==='doing').length;b.innerHTML=`📜 委託${r?`<em class="r">${r} 可交付</em>`:o?`<em>${o}</em>`:''}`;b.setAttribute('aria-label',`委託任務：${r} 個可交付、${o} 個可接、${d} 個進行中`)}}
-setInterval(()=>{if(!running)return;qDaily();if(me.sit&&!me.ghost)for(const q of qAct()){const s=qSt(q),i=q.steps.findIndex((p,i)=>p.t==='sit'&&!s[i]&&qOpenStep(q,p,s)),e=npcOf(q.npc);if(i<0||e.floor!==floor||Math.hypot(me.sit.x-e.x,me.sit.y-e.y)>Q_SIT[q.npc])continue;
+setInterval(()=>{if(!running)return;qDaily();if(me.sit&&!me.ghost)for(const q of qAct()){const s=qSt(q),i=q.steps.findIndex((p,i)=>p.t==='sit'&&!s[i]&&qOpenStep(q,p,s)),e=npcOf(q.npc);if(i<0||!away(q.npc)&&(e.floor!==floor||Math.hypot(me.sit.x-e.x,me.sit.y-e.y)>Q_SIT[q.npc]))continue;
     const n=q.steps[i].sec;if(n){const a=qSitT[q.id]=(qSitT[q.id]||0)+.5;if(a===1)toast(`坐著就好，還要 ${n} 秒`);else if(a%20===0&&a<n)toast(`再坐 ${n-a} 秒`);if(a<n)continue}QE('sit',q.id);setTimeout(()=>qSat(q,q.steps[i]),700)}qTick()},500);
 /* 頭上記號（畫面座標） */
 function qDraw(g,id,x,y,FT){const m=qMark[id];if(!m)return 0;const c={'!':['#F4C97A','#33200a'],'?':['#FF4DA6','#fff'],'…':['#cfc6da','#2b2135']}[m];y+=Math.sin(tick*3.2)*3;g.save();g.fillStyle=c[0];g.strokeStyle='#fff8ee';g.lineWidth=2.5;g.beginPath();g.arc(x,y-13,13,0,7);g.moveTo(x-5,y-2);g.lineTo(x+5,y-2);g.lineTo(x,y+5);g.closePath();g.shadowColor='rgba(16,8,22,.7)';g.shadowBlur=7;g.stroke();g.shadowBlur=0;g.beginPath();g.moveTo(x-6,y-3);g.lineTo(x+6,y-3);g.lineTo(x,y+4);g.fill();g.beginPath();g.arc(x,y-13,13,0,7);g.fill();g.fillStyle=c[1];g.font=`900 18px ${FT}`;g.textAlign='center';g.textBaseline='alphabetic';g.fillText(m,x,y-(m==='…'?11:6.5));g.restore();return 32}
 /* ---------- 帶我去 ---------- */
 function qGo(f,at,then){closeSheet();if(me.bed!=null||me.ghost)return toast('先起床再出發');const go=()=>{const w=()=>warping?setTimeout(w,120):setTimeout(then,150);w()};if(floor===f){standEnt(me);return walkDo(at,then)}goFloor(f,at);go()}
-function qMeet(id){const e=npcOf(id),at=id==='sleeper'?bedside(W[3].beds[e.bed]):id==='barista'?[e.x-10,e.y+130]:id==='xixi'?[950,975]:e.stg!=null?[1470,850]:[e.x+(e.x<300?60:-60),e.y+45];if(me.bed!=null&&id==='sleeper')return closeSheet(),affTalk(e);qGo(e.floor,at,()=>e.id==='drunk'?qTalk(e):tapEnt(e))}
+function qMeet(id){const e=npcOf(id);if(away(id)&&me.bed==null){closeSheet();return affTalk(e)}const at=id==='sleeper'?bedside(W[3].beds[e.bed]):id==='barista'?[e.x-10,e.y+130]:id==='xixi'?[950,975]:e.stg!=null?[1470,850]:[e.x+(e.x<300?60:-60),e.y+45];if(me.bed!=null&&id==='sleeper')return closeSheet(),affTalk(e);qGo(e.floor,at,()=>e.id==='drunk'?qTalk(e):tapEnt(e))}
 const qBar=st=>{const k=st.items.find(k=>!((S.food||{})[k]>0)),b=npcOf('barista');qGo(1,[b.x-10,b.y+130],()=>openMenu(k?foodM(k).cat==='小點'?'小點':'調酒':undefined))};
 /* 她旁邊的空位；都坐滿時，會有一位客人起身讓位 */
-function qSeat(q){const e=npcOf(q.npc),F=W[e.floor],D=s=>Math.hypot(s.x-e.x,s.y-e.y),L=F.sits.filter(s=>D(s)<=Q_SIT[q.npc]&&s.who!==e.id).sort((a,b)=>D(a)-D(b));qGo(e.floor,[L[0].x,L[0].y+50],()=>{if(me.sit&&D(me.sit)<=Q_SIT[q.npc])return;let s=L.find(s=>seatFree(e.floor,s));if(!s){s=L.find(s=>BOTS.some(b=>b.id===s.who&&!b.real));if(!s)return toast('旁邊的位子剛好都有人，等一下再來');const b=BOTS.find(b=>b.id===s.who);standEnt(b);say(b,'妳坐這裡吧，我去逛逛')}sitMe(s)})}
-function qStepGo(q,i){const p=q.steps[i];({go:()=>qMeet(p.npc),pick:()=>qMeet(q.npc),toast:()=>qMeet(q.npc),give:()=>qHas(p)?qMeet(q.npc):qBar(p),sit:()=>qSeat(q),sleep(){closeSheet();if(floor!==3)goFloor(3);toast('點一張空床就能睡，挑桃子旁邊的更好')},gacha(){const c=npcOf('clerk');qGo(2,[c.x-60,c.y+60],()=>gacha())},say(){closeSheet();setCh('pub');const m=$('#msg');m.value=p.pre;m.focus({preventScroll:true});toast('幫妳打好了，按送出就可以，也能改成自己的話')},wear:()=>wardrobe(),dance(){qGo(p.f,p.f===floor?[me.x,me.y]:W[p.f].tap,()=>actions())},clap(){qGo(1,[1470,850],()=>clapNow())},game:()=>qMeet('momo'),mood:()=>wardrobe('狀態牌'),cheers(){qGo(p.f,p.f===floor?[me.x,me.y]:W[p.f].tap,()=>{actions();toast('按「乾杯」就可以')})}}[p.t])()}
+function qSeat(q){if(away(q.npc)){closeSheet();const s=(W[floor].sits||[]).filter(s=>s.room==null&&seatFree(floor,s)).sort((a,b)=>Math.hypot(a.x-me.x,a.y-me.y)-Math.hypot(b.x-me.x,b.y-me.y))[0];return s?walkDo([s.x,s.y+34],()=>sitMe(s)):toast('這層沒有空位，換一層找個位子坐')}const e=npcOf(q.npc),F=W[e.floor],D=s=>Math.hypot(s.x-e.x,s.y-e.y),L=F.sits.filter(s=>D(s)<=Q_SIT[q.npc]&&s.who!==e.id).sort((a,b)=>D(a)-D(b));qGo(e.floor,[L[0].x,L[0].y+50],()=>{if(me.sit&&D(me.sit)<=Q_SIT[q.npc])return;let s=L.find(s=>seatFree(e.floor,s));if(!s){s=L.find(s=>BOTS.some(b=>b.id===s.who&&!b.real));if(!s)return toast('旁邊的位子剛好都有人，等一下再來');const b=BOTS.find(b=>b.id===s.who);standEnt(b);say(b,'妳坐這裡吧，我去逛逛')}sitMe(s)})}
+function qStepGo(q,i){const p=q.steps[i];({go:()=>qMeet(p.npc),pick:()=>qMeet(q.npc),toast:()=>qMeet(q.npc),give:()=>qHas(p)?qMeet(q.npc):qBar(p),sit:()=>qSeat(q),sleep(){closeSheet();if(floor!==3)goFloor(3);toast('點一張空床就能睡，挑桃子旁邊的更好')},gacha(){const c=npcOf('clerk');qGo(2,[c.x-60,c.y+60],()=>gacha())},say(){closeSheet();setCh('pub');const m=$('#msg');m.value=p.pre;m.focus({preventScroll:true});toast('幫妳打好了，按送出就可以，也能改成自己的話')},wear:()=>wardrobe(),dance(){qGo(p.f,p.f===floor?[me.x,me.y]:W[p.f].tap,()=>actions())},clap(){qGo(1,[1470,850],()=>clapNow())},game:()=>qMeet('momo'),mood:()=>wardrobe('心情牌'),cheers(){qGo(p.f,p.f===floor?[me.x,me.y]:W[p.f].tap,()=>{actions();toast('按「乾杯」就可以')})}}[p.t])()}
 /* ---------- 委託清單 ---------- */
 const Q_NPC=['barista','reader','clerk','sleeper','coco','nina','dj',...GROUP.ids];
 const qSteps=q=>{const s=qSt(q);return`<ul class="qst">${q.steps.map((p,i)=>`<li class="${s[i]?'ok':qOpenStep(q,p,s)?'':'wait'}"><i>${s[i]?'✓':''}</i>${esc(qName(q,p))}</li>`).join('')}</ul>`};
 function qCard(q){const st=qStat(q),e=npcOf(q.npc),s=qSt(q),nx=s?q.steps.findIndex((p,i)=>!s[i]&&qOpenStep(q,p,s)):-1,ch=q.daily?0:+q.id.split('_')[1]||0,T={open:['可以接','o'],doing:['進行中','d'],ready:['可交付','r'],done:['完成','k'],lock:['未解鎖','l']}[st];
   return`<article class="qc ${T[1]}"><header><span class="qf">${av(e.look,{head:1})}</span><div><small>${q.grp?GROUP.name:esc(e.name)}・${FLOORS[e.floor].ch}${ch?`　第 ${ch} / 4 章`:q.bonus?'　特別篇':''}</small><b>${esc(q.title)}</b></div><em>${T[0]}</em></header>
    ${st==='lock'?`<p class="mut">${q.grp?`三人好感都到 ${q.min}，並完成她們各自的特別篇後解鎖。目前完成 ${q.all.filter(k=>S.q.done[k]).length} / ${q.all.length}。`:q.bonus?`好感 ${q.min}，並完成「${QALL[q.prev].title}」後解鎖。目前好感 ${loveV(q.npc)}。`:`好感 ${q.min} 解鎖，目前 ${loveV(q.npc)}。和她聊天、送她喜歡的東西會變熟。`}</p>`:st==='doing'||st==='ready'?qSteps(q):`<p>${esc(q.hint)}</p>`}${st==='done'?'':qRwH(q)}
-   ${st==='open'?`<button class="b g s" data-m="${q.npc}">去找 ${esc(e.name)}</button>`:st==='ready'?`<button class="b s" data-m="${q.npc}">回去交付</button>`:nx>=0?`<button class="b g s" data-go="${q.id}|${nx}">${({say:'幫我打好句子',wear:'打開衣櫃',mood:'打開狀態牌',give:qHas(q.steps[nx].t==='give'?q.steps[nx]:{items:[]})?'帶我去找她':'去吧台外帶',sit:'帶我去坐'})[q.steps[nx].t]||'帶我去'}</button>`:st==='lock'?`<button class="b o s" data-m="${q.npc}">去找 ${esc(e.name)}</button>`:''}</article>`}
+   ${st==='open'?`<button class="b g s" data-m="${q.npc}">去找 ${esc(e.name)}</button>`:st==='ready'?`<button class="b s" data-m="${q.npc}">回去交付</button>`:nx>=0?`<button class="b g s" data-go="${q.id}|${nx}">${({say:'幫我打好句子',wear:'打開衣櫃',mood:'打開心情牌',give:qHas(q.steps[nx].t==='give'?q.steps[nx]:{items:[]})?'帶我去找她':'去吧台外帶',sit:'帶我去坐'})[q.steps[nx].t]||'帶我去'}</button>`:st==='lock'?`<button class="b o s" data-m="${q.npc}">去找 ${esc(e.name)}</button>`:''}</article>`}
 function qSheet(t=qTab){if(typeof t!=='string')t=qTab;qTab=t;qDaily();const rk={ready:0,doing:1,open:2,lock:3,done:4},cnt=L=>L.filter(q=>['ready','open'].includes(qStat(q))).length;let h='';
-  if(t==='s'){const L=Q_NPC.map(id=>QUESTS.filter(q=>q.npc===id&&!q.bonus)).map(l=>l.find(q=>qStat(q)!=='done')||l.at(-1)).sort((a,b)=>rk[qStat(a)]-rk[qStat(b)]);h=`<p class="mut">七位店員和 Mirror 三人的小故事，每位四章，已完成 ${QUESTS.filter(q=>S.q.done[q.id]).length} / ${QUESTS.length}（含特別篇）。</p>${L.map(qCard).join('')}<h3 class="qh">Mirror 特別篇</h3>${QUESTS.filter(q=>q.bonus).sort((a,b)=>rk[qStat(a)]-rk[qStat(b)]).map(qCard).join('')}`}
+  if(t==='s'){const L=Q_NPC.map(id=>QUESTS.filter(q=>q.npc===id&&!q.bonus)).map(l=>l.find(q=>qStat(q)!=='done')||l.at(-1)).sort((a,b)=>rk[qStat(a)]-rk[qStat(b)]);h=`<p class="mut">七位店員和 Mirror 三人的小故事，每位四章，已完成 ${QUESTS.filter(q=>S.q.done[q.id]).length} / ${QUESTS.length}（含特別篇）。</p>${L.map(qCard).join('')}<h3 class="qh">特別篇與約會</h3>${QUESTS.filter(q=>q.bonus).sort((a,b)=>rk[qStat(a)]-rk[qStat(b)]).map(qCard).join('')}`}
   else{const m=Math.max(0,Math.ceil((Date.parse(S.qd.k+'T19:00:00+08:00')+864e5-Date.now())/6e4));h=`<p class="mut">每晚 19:00 換新，${m>=60?`還有 ${m/60|0} 小時 ${m%60} 分`:`還有 ${m} 分`}。</p>${S.qd.ids.map(i=>QALL[i]).sort((a,b)=>rk[qStat(a)]-rk[qStat(b)]).map(qCard).join('')}`}
   const n=[cnt(QUESTS),cnt(DAILY_QUESTS)],b=sheet('今晚委託',`<div class="tabs two">${[['s','主線故事'],['d','每日委託']].map(([k,x],i)=>`<button data-t="${k}" class="${t===k?'on':''}">${x}${n[i]?` ${n[i]}`:''}</button>`).join('')}</div>${h}<p class="mut">獎勵都由店家發，月光幣只能在店裡用。</p>`);
   on(b,'[data-t]',x=>{Snd.play('tap');qSheet(x.dataset.t)});on(b,'[data-m]',x=>{Snd.play('tap');qMeet(x.dataset.m)});on(b,'[data-go]',x=>{Snd.play('tap');const[i,k]=x.dataset.go.split('|');qStepGo(QALL[i],+k)})}
@@ -2656,11 +2726,11 @@ const realOn=()=>NET.st==='on', reals=()=>BOTS.filter(e=>e.real), realPeople=()=
 const nz=(v,a,b,d=a)=>Number.isFinite(+v)?clamp(+v,a,b):d, tx=(v,n)=>String(v??'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').slice(0,n);
 const HEX=/^#[0-9a-f]{6}$/i, inL=(L,v,d)=>L.some(([k])=>k===v)?v:d;
 function okLook(L,founder){L=L&&typeof L==='object'?L:{};if(isBossL(L))return founder?{...BOSS_LOOK,badge:censor(tx(L.badge,12))}:okLook({...L,outfit:'suit',hair:'bob'});return{hair:inL(HAIRS,L.hair,'bob'),hc:HEX.test(L.hc)?L.hc:HAIRC[0],outfit:inL(OUTFITS,L.outfit,'suit'),oc:HEX.test(L.oc)?L.oc:CLOC[0],acc:inL(ACCS,L.acc,'none'),bot:inL(BOTS2,L.bot,'def'),skin:nz(L.skin,0,SKINS.length-1)|0,badge:censor(tx(L.badge,12))}}
-const myMeta=()=>{const{hair,hc,outfit,oc,acc,bot,skin,badge}=S.look;return{n:S.profile.name,l:{hair,hc,outfit,oc,acc,bot,skin,badge},v:myLv(),t:S.title||'',b:S.boss?1:0,u:CL.user?.id||''}};
+const myMeta=()=>{const{hair,hc,outfit,oc,acc,bot,skin,badge}=S.look;return{n:S.profile.name,l:{hair,hc,outfit,oc,acc,bot,skin,badge},v:myLv(),t:S.title||'',b:S.boss?1:0,u:CL.user?.id||'',w:S.wed?S.wed.id:'',wo:S.wed&&S.wed.out?1:0,wr:S.wed?.ring||''}};
 /* ---------- 真人進場、更新、離場 ---------- */
 function setPeer(k,m){const id0='u'+k.split('.')[0],L=okLook(m.l,m.b===1);let e=NET.peers.get(k);const isNew=!e;
   if(isNew){const id=k.split('.')[0]===S.nid||BOTS.some(b=>b.id===id0)?'u'+k.replace('.','_'):id0,p=near(W[1],...W[1].spawn);e={id,key:k,kind:'bot',real:true,floor:1,x:p[0]+rnd(-40,40),y:p[1],dir:1,path:[],pics:[],type:'',bio:'',t:1e9,t0:rnd(0,4),sitT:1e9,cr:{}};NET.peers.set(k,e);BOTS.push(e);ents.push(e)}
-  e.name=censor(tx(m.n,10).trim())||'客人';e.look=L;e.lv=nz(m.v,1,LV_MAX,1)|0;e.title=censor(tx(m.t,12));e.role=m.b===1?'founder':'';e.uid=UID.test(m.u)?m.u:'';return isNew?e:null}
+  e.name=censor(tx(m.n,10).trim())||'客人';e.look=L;e.lv=nz(m.v,1,LV_MAX,1)|0;e.title=censor(tx(m.t,12));e.role=m.b===1?'founder':'';e.uid=UID.test(m.u)?m.u:'';e.wife=typeof m.w==='string'&&Object.hasOwn(WED,m.w)?m.w:'';e.wifeOut=m.wo===1;e.wifeRing=typeof m.wr==='string'&&Object.hasOwn(RING,m.wr)?m.wr:'';return isNew?e:null}
 function dropPeer(k){const e=NET.peers.get(k);if(!e)return;NET.peers.delete(k);if(e.sit)e.sit.who=null;if(e.bed!=null&&W[3].beds[e.bed].who===e.id)W[3].beds[e.bed].who=null;BOTS.splice(BOTS.indexOf(e),1);const i=ents.indexOf(e);if(i>=0)ents.splice(i,1);if(running)log(1,null,`${e.name} 先離開了，下次再聊`);hud()}
 const goneT={};
 function onSync(){const s=NET.ch.presenceState(),keys=Object.keys(s).filter(k=>k!==NID&&/^[a-z0-9]{12}\.[a-z0-9]{4}$/.test(k)).slice(0,80);let nw=0;
@@ -2681,7 +2751,7 @@ setInterval(beat,120);
 /* ---------- 大家 → 我的畫面 ---------- */
 const lim=(e,k,ms)=>{const n=Date.now();if(n-(e.cr[k]||0)<ms)return false;e.cr[k]=n;return true};
 const freeBed=(e,i)=>{const b=W[3].beds[i];if(b.who&&b.who!==e.id){const o=ents.find(x=>x.id===b.who);if(o&&o.kind==='bot'&&!o.real){const n=W[3].beds.find(x=>!x.who&&x.i!==i);if(n)putBed(o,n.i)}else return W[3].beds.find(x=>!x.who)?.i}return i};
-function rxMove(e,p){const f=nz(p.f,1,6)|0,F=W[f],x=nz(p.x,0,F.w),y=nz(p.y,0,F.h);e.act=null;
+function rxMove(e,p){const f=nz(p.f,1,7)|0,F=W[f],x=nz(p.x,0,F.w),y=nz(p.y,0,F.h);e.act=null;
   if(p.b!=null){let i=nz(p.b,0,W[3].beds.length-1)|0;if(e.bed===i)return;if(e.sit)standEnt(e);if(e.bed!=null)W[3].beds[e.bed].who=null;e.path=[];e.want=null;e.mov=false;i=freeBed(e,i);if(i!=null)putBed(e,i);return}
   if(e.bed!=null){W[3].beds[e.bed].who=null;e.bed=null;e.floor=0}
   const s=p.s!=null?(F.sits||[])[nz(p.s,0,999)|0]:null;if(e.sit){if(s===e.sit)return;standEnt(e)}e.want=null;
@@ -2693,8 +2763,8 @@ function rxMove(e,p){const f=nz(p.f,1,6)|0,F=W[f],x=nz(p.x,0,F.w),y=nz(p.y,0,F.h
   if(s)e.path.length?e.want=s:sitEnt(e,s)}
 const RX={mv:rxMove,
   act(e,p){if(!ACTS.some(a=>a[0]===p.a)||!lim(e,'a',400))return;e.path=[];e.mov=false;act(e,p.a,p.a==='dance'?20:4);if(visible(e)){if(p.a==='heart')burst('💗',e.x,e.y-130,8);if(p.a==='toast')burst('✨',e.x,e.y-140,4);if(p.a==='clap'&&e.floor===1&&Math.hypot(e.x-1516,e.y-760)<700&&stageBow<=0)stageBow=3.4}},
-  chat(e,p){if(!lim(e,'c',700)||muted.has(e.id))return;const t=tx(p.t,60).trim();if(!t)return;p.g?log(nz(p.f,1,6)|0,e.name,'👻 '+censor(t)):chatIn(e,t);if(visible(e))Snd.play('msg')},
-  ann(e,p){if(!lim(e,'n',4000))return;const t=censor(tx(p.t,60));if(e.role!=='founder'&&!t.includes(e.name))return;marquee(t,e.role==='founder');[1,2,3,4,5,6].forEach(f=>log(f,null,t))},
+  chat(e,p){if(!lim(e,'c',700)||muted.has(e.id))return;const t=tx(p.t,60).trim();if(!t)return;p.g?log(nz(p.f,1,7)|0,e.name,'👻 '+censor(t)):chatIn(e,t);if(visible(e))Snd.play('msg')},
+  ann(e,p){if(!lim(e,'n',4000))return;const t=censor(tx(p.t,60));if(e.role!=='founder'&&!t.includes(e.name))return;marquee(t,e.role==='founder');[1,2,3,4,5,6,7].forEach(f=>log(f,null,t))},
   cheer(e,p){if(!lim(e,'h',8000))return;const n=nz(p.n,0,50,0)|0;Snd.play('cheers');act(e,'toast',4);if(n&&me.bed==null&&!me.ghost){addSta(n);act(me,'toast',3);toast(`${e.name} 請全場，體力 +${n}`)}},
   party(e,p){if(!lim(e,'y',20000))return;Snd.play('champagne');partyUntil=Date.now()+18e4;partyBy={name:e.name,look:e.look,big:!!p.b};if(floor===1)burst('gold',cam.x,cam.y,90)},
   treat(e,p){if(!lim(e,'r',900))return;const to=p.to===NID?me:NET.peers.get(p.to);if(!to)return;const m=censor(tx(p.n,14)),sh=p.h===1,n=nz(p.s,0,60,0)|0,nm=to===me?S.profile.name:to.name;act(e,'toast',3.5);if(to.bed==null)act(to,'toast',3.5);log(chanOf(e),null,`🥂 ${e.name} 請 ${nm} 喝${sh?'一杯 Shot':'「'+m+'」'}`);
@@ -2743,7 +2813,7 @@ function simShow(){for(const e of BOTS){if(e.real)continue;if(!S.set.sim&&!remov
     else if(S.set.sim&&simOff.has(e.id)){simOff.delete(e.id);removed.delete(e.id);if(e.bed!=null){const b=W[3].beds[e.bed],n=b.who?W[3].beds.find(x=>!x.who):b;if(n)putBed(e,n.i)}else if(e.sim0&&!e.sit&&seatFree(e.floor,e.sim0))sitEnt(e,e.sim0);e.sim0=null}}
   /* 虛擬玩家開的包廂也跟著收起來，變成空包廂 */
   for(const r of W[4].rooms){if(r.st&&simOff.has(r.st.host)){r.sim0=r.st;r.st=null}else if(r.sim0&&S.set.sim){if(!r.st)r.st=r.sim0;r.sim0=null}}roomGrid();hud()}
-function realCard(e){const b=sheet('小名片',`<div class="avp">${av(e.look,{head:1})}<div><b class="nm2">${esc(e.name)}</b><span class="tag ok">真人</span><span class="tag">Lv.${e.lv} ${lvTitle(e.lv)}</span>${e.title?`<span class="tag">👑 ${esc(e.title)}</span>`:''}${e.look.badge?`<span class="tag">💭 ${esc(e.look.badge)}</span>`:''}<p class="mut">${e.bed!=null?'在 3F 睡覺中':'在 '+FLOORS[e.floor].tag}</p></div></div>
+function realCard(e){const b=sheet('小名片',`<div class="avp">${av(e.look,{head:1})}<div><b class="nm2">${esc(e.name)}</b><span class="tag ok">真人</span><span class="tag">Lv.${e.lv} ${lvTitle(e.lv)}</span>${e.wife?`<span class="tag">💍 老婆是${esc(npcOf(e.wife).name)}${e.wifeRing?`・${esc(M('ring_'+e.wifeRing).name)}`:''}</span>`:''}${e.title?`<span class="tag">👑 ${esc(e.title)}</span>`:''}${e.look.badge?`<span class="tag">💭 ${esc(e.look.badge)}</span>`:''}<p class="mut">${e.bed!=null?'在 3F 睡覺中':'在 '+FLOORS[e.floor].tag}</p></div></div>
    ${e.floor!==floor?'<button class="b o w" data-find>去找她</button>':''}<button class="b g w" data-treat>🥂 請她喝一杯<small class="sub">Shot ${fmt(M('gift').price)} 幣起，也可以選調酒</small></button><button class="b o s" data-mute>${muted.has(e.id)?'解除靜音':'靜音她（她不會知道）'}</button><p class="mut">照片、社群帳號和私訊，等帳號功能開放後才會出現。</p>`,{cls:'sweet',head:`<button class="b o s" data-rp>${ic('flag')}檢舉 / 封鎖</button>`});
   on(b.parentElement,'[data-rp]',()=>report(e));on(b,'[data-treat]',()=>BOTS.includes(e)?treat(e):toast('她剛剛離開了'));on(b,'[data-mute]',()=>{muteT(e);closeSheet()});on(b,'[data-find]',()=>{closeSheet();if(me.bed!=null||me.ghost)return toast('先起床再去找她');goFloor(e.floor,e.bed!=null?bedside(W[3].beds[e.bed]):[e.x+50,e.y+30])})}
 $('#hOn').onclick=()=>{Snd.play('tap');whoSheet()};
@@ -2778,7 +2848,7 @@ function cloudSheet(){const b=sheet('帳號與存檔',`<p>已登入 ${esc(cMail(
   on(b,'[data-del]',async x=>{if(x.dataset.y==null){x.dataset.y=1;x.textContent='確定刪除？月光幣、好感和進度都救不回來';return}x.disabled=true;x.textContent='刪除中';try{const c=await sbClient(),{error}=await c.rpc('delete_my_account');if(error)throw error;try{await c.auth.signOut({scope:'local'})}catch(e){}cWipe()}catch(e){console.warn('cloud',e.message||e);x.disabled=false;delete x.dataset.y;x.textContent='沒有刪成功，再試一次'}})}
 function cWipe(){CL.user=null;const set=S.set;for(const k in S)delete S[k];S.set=set;cReload()}
 /* ---------- 同步 ---------- */
-const cReload=()=>{clearTimeout(saveT);running=false;Store.save(S);location.replace(location.origin+location.pathname)};
+const cReload=()=>{clearTimeout(saveT);saveT=1;running=false;Store.save(S);location.replace(location.origin+location.pathname)};
 const cMark=(rev,t)=>{S.uid=CL.user.id;S.crev=rev;S.csum=csum(t);S.cd=0;save()};
 /* S.cd＝上次存檔後，這台裝置有真的進店玩過（只是開頁、換日的變動不算），兩邊不同時才需要問玩家 */
 const cPlay=()=>{if(running&&CL.user&&!S.cd&&cDirty()){S.cd=1;save()}};setInterval(cPlay,3000);
@@ -2860,6 +2930,84 @@ async function pOpen(uid){let p;try{p=(await rpc('admin_players',{p_uid:uid}))[0
   const run=async(x,f,a,msg)=>{x.disabled=true;try{await rpc(f,a);Snd.play('claim');toast(msg);if(me_)cTick();pOpen(uid)}catch(e){x.disabled=false;toast(bErr(e))}};
   on(b,'[data-gr]',x=>{const n=+$('#bn').value.replace(/,/g,'');if(!Number.isInteger(n)||n<1||n>10000)return toast('數量要在 1 到 10,000 之間');if(x.dataset.y!==String(n)){x.dataset.y=n;x.textContent=`確定補發 ${fmt(n)} 幣？再按一次`;return}run(x,'admin_grant',{p_uid:uid,p_coins:n,p_note:$('#bw').value.trim()},'已補發，她進店時會收到')});
   on(b,'[data-bn]',x=>{if(!x.dataset.y){x.dataset.y=1;x.textContent='確定停權？再按一次';return}run(x,'admin_ban',{p_uid:uid,p_days:d||null,p_reason:$('#br').value.trim()},'已停權，一分鐘內生效')});on(b,'[data-un]',x=>run(x,'admin_unban',{p_uid:uid},'已解除停權'))}
+
+/* ============================================================
+   18. 結婚：好感 100＋完成四段主線才能求婚，一次只能一位
+   戒指在 4F 珠寶店買，放在 S.rings；fav＝她最想要的戒指，favT＝送對時的反應
+   S.wed={id,at,out,ring}：out＝她正跟在身後；S.cold[id]＝離婚後還在生氣，好感回到 25 才會原諒
+   別的玩家看得到：連線資料 w（老婆是誰）、wo（有沒有帶出來），跟隨動作由各自的畫面計算，不佔流量
+   改數值改 WEDC，改台詞改 WED
+   ============================================================ */
+const WEDC={need:100,gift:520,div:-30,back:25};   // gift＝送對她最想要的戒指時，她回送的嫁妝
+const WED={
+  barista:{fav:'silver',favT:'這只……剛好是我會自己挑的那一只。簡單，洗杯子也不用拿下來。',ask:['……這是戒指？','妳先等我一下，我把手擦乾。'],yes:['我調過很多杯酒給很多人，沒有一杯敢說永遠。','可是妳，我想每天都調。','好，我們結婚。那杯沒有名字的酒，今天可以取名字了。'],
+    say:['老婆，今天想喝什麼？……算了，我知道。','下班一起回家。這句話我練習了好幾次。','戒指洗杯子的時候會拿下來，擦乾第一件事就是戴回去。'],div:'……我知道了。杯子我自己收，妳先走吧。',cold:['要點什麼？……點完就好。','我在忙。'],coldG:'放著吧。我現在不想喝。',other:'我今天請假，陪我老婆出來走走。'},
+  reader:{fav:'night',favT:'……深藍色的。妳怎麼知道，我看過最喜歡的那本書，封面就是這個顏色。',ask:['……妳、妳夾在書裡的這個是什麼。','不要在我看到最後一頁的時候做這種事啦。'],yes:['我看過很多結局，都覺得寫得太假。','現在才知道，真的發生的時候，腦袋會一片空白。','……好。我願意。妳不准笑我哭。'],
+    say:['笨蛋，頭髮亂了。過來，我幫妳弄。','今天這本給妳唸，我想靠著妳聽。','我把書籤換成我們的合照了。……不准說出去。'],div:'……原來也有我猜不到的結局。',cold:['這個位子有人。……沒有人，但是妳不能坐。','我在看書，不要跟我講話。'],coldG:'不要用吃的來賄賂我。……放下，然後走開。',other:'看什麼？我陪我老婆散步而已。'},
+  clerk:{fav:'rose',favT:'兩個月亮靠在一起！這個就是我每天在櫥窗外面偷看的那個！',ask:['等等等等，這顆扭蛋怎麼那麼重……','裡面是戒指？！是真的戒指？！'],yes:['我願意我願意我願意！！','我在這裡幫大家配對那麼久，每天都偷偷許願。','原來我的那一顆，早就被妳拿走了！'],
+    say:['老婆～～！叫一百次都不會膩！','我跟每一顆扭蛋都介紹過妳了！','今天也超喜歡妳。報告完畢！'],div:'嗚……我以為隱藏款是不能退貨的……',cold:['哼。我今天不想跟妳說話。','妳的扭蛋我不幫妳搖了。'],coldG:'……我收下，可是我還在生氣喔。真的喔。',other:'嗨嗨～這位是我老婆，很好看對不對！'},
+  sleeper:{fav:'silver',favT:'輕輕的……戴著睡覺也不會卡到……妳有想過耶……',ask:['唔……手指上涼涼的……這是什麼……','……戒指？我是不是還在作夢……妳捏我一下……'],yes:['……會痛。所以是真的……','我以前睡覺，是因為醒著沒有想見的人……','好……我們結婚……以後妳要睡我旁邊……每天喔……'],
+    say:['老婆……抱……','我跟出來了……可是妳要牽好……我會走到睡著……','今天也夢到妳……醒來妳還在……賺到了……'],div:'唔……原來是惡夢……那我再睡一下……',cold:['……被子不分妳了。','我睡著了……不要叫我……'],coldG:'……不餓。',other:'呼……我在陪老婆散步……不是夢遊喔……'},
+  coco:{fav:'ruby',favT:'紅寶石！夠嗆、夠亮，完全是我的菜。妳眼光越來越好了嘛。',ask:['妳幹嘛突然單膝跪下，鞋帶掉了喔？','……欸。欸？！等一下，我今天沒有化全妝耶！'],yes:['妳知道我剪過多少新娘頭嗎？每次都笑她們哭得太誇張。','結果輪到我，眼線全花了。妳看啦！','好，嫁妳。全世界只有妳可以弄亂我的頭髮。'],
+    say:['老婆，站好，瀏海我幫妳撥一下。','今天的穿搭是照妳的顏色配的，有沒有發現？','別人問我戒指哪買的，我說非賣品。'],div:'……行。妳走吧，我把鏡子轉過去，不想看到自己現在的臉。',cold:['今天預約滿了。明天也滿了。','妳的頭髮？自己剪。'],coldG:'一份吃的就想和好？妳把姊想得太便宜了。',other:'我老婆的造型我弄的，好看吧？不外借。'},
+  nina:{fav:'gold',favT:'手工敲的紋路……做衣服的人，最懂手作的心意。妳選得真好。',ask:['這個盒子的尺寸……不會是配件吧。','妳連我的戒圍都知道。什麼時候量的？'],yes:['我替很多人挑過婚紗，總會多看鏡子一眼。','想著，哪天站在裡面的會不會是我。','我願意。婚紗我親手縫，兩件都是。'],
+    say:['領子歪了，過來。……沒有歪，我只是想靠近妳。','回家想吃什麼？今天我可以不優雅，穿圍裙。','每天早上幫妳選衣服，是我最喜歡的工作。'],div:'我明白了。謝謝妳告訴我。……請讓我一個人把燈關掉。',cold:['歡迎光臨。需要什麼請自己看。','妳的尺寸，我已經忘記了。'],coldG:'謝謝，心意我就不收了。',other:'妳好，我陪我太太出來走走。'},
+  dj:{fav:'night',favT:'要靠近才看得到光。……跟我一樣，對吧。妳挑這只，是故意的。',ask:['妳把音樂關掉幹嘛。……妳手上拿什麼。','慢著，讓我把耳機拿下來。這句我要用兩隻耳朵聽。'],yes:['我放過幾百首婚禮的歌，從來沒想過哪一首是我的。','現在知道了。不用放，妳剛剛那句就是。','好。以後妳走到哪，我的節拍就到哪。'],
+    say:['老婆。……沒事，試一下這兩個字的音準。','今天不放歌，跟著妳走就好。','耳機兩邊都空著，專門留給妳講話。'],div:'……嗯。那首歌，我刪了。',cold:['現在不接受點歌。','音樂太大聲，聽不到妳說什麼。'],coldG:'放旁邊。不要碰我的推桿。',other:'今天不上班。我在陪我老婆，點歌找別人。'},
+  sera:{fav:'star',favT:'好亮。比舞台的燈還亮。……這樣燈全暗的時候，妳也找得到我了。',ask:['……妳站到舞台上來做什麼。','我練過所有的走位。這一段，沒有人教過我。'],yes:['隊長要冷靜，不能在台上哭。所以妳先擋住我。','我一直都在數拍子，怕慢一步就掉隊。','現在我不數了。我願意，剩下的每一拍都跟妳走。'],
+    say:['老婆，牽著。我帶妳走，不會撞到人。','今天沒有排練。有的話，我也會說沒有。','我以前只看鏡子。現在出門前，先看妳。'],div:'……知道了。隊長不會在妳面前哭，妳走吧。',cold:['舞台前面請不要逗留。','我在排練。不看觀眾。'],coldG:'不需要。我的水瓶旁邊沒有位子了。',other:'今天沒有演出。我是陪太太來的。'},
+  vanessa:{fav:'ruby',favT:'紅得這麼大方，連燈光都吃不掉它。妳還記得口紅那件事呀。',ask:['哎呀，妳躲在扇子後面藏什麼？','……這不是道具對不對。妳的手在抖，我的也是。'],yes:['我唱了那麼多首情歌，都是替別人唱的。','今天終於有一首，主角是我。','我願意。妳要負責聽我唱一輩子喔。'],
+    say:['老婆～今天的口紅，是準備給妳弄花的。','走慢一點嘛，我想多挽妳一下。','和聲、主唱我都不要了，我要當妳的老婆。'],div:'……好。最後這一句，就讓我清唱完吧。',cold:['唉呀，這位客人，我們認識嗎？','我今天嗓子不舒服，不方便說話。'],coldG:'扇子擋著呢，看不到妳送什麼。',other:'噓，別要簽名，我現在是別人的老婆。'},
+  claire:{fav:'gold',favT:'是金的！真的金的！我不是愛錢喔，我是覺得，它不會褪色，很像妳對我。',ask:['妳、妳幹嘛突然那麼正經……我會怕啦！','等一下，這個不是粉絲禮物吧？這是那個吧？！'],yes:['我練過一百種笑，結果現在一種都用不出來！','嗚……好醜，不要看！……不對，妳看，這個才是真的。','我願意！從今天開始，我只對妳營業！'],
+    say:['老婆！那邊有吃的！快走！','誰剛剛偷看妳？我瞪回去了，放心。','不用比愛心了吧？我整個人都給妳了欸。'],div:'……沒關係，我最會笑了。妳看，我笑得出來……',cold:['您好～歡迎光臨～（面無表情）','不要叫我克萊爾，跟妳不熟。'],coldG:'謝謝您的支持～（放到旁邊）',other:'嗨嗨～今天是私人行程喔！這是我老婆！'}};
+S.cold=S.cold||{};if(S.wed&&!WED[S.wed.id])S.wed=null;
+const wedIs=id=>!!S.wed&&S.wed.id===id, wedT=id=>npcOf(id).name+'的老婆', isCold=id=>!!S.cold[id]&&loveV(id)<WEDC.back;
+function away(id){return!!(S.wed&&S.wed.out&&S.wed.id===id)}   // 有分身跟著我；本人一直留在原本的位子工作
+/* 我現在是不是站在本人旁邊（在的話，愛心、對話都算在本人身上） */
+function byHer(e){if(e.floor!==floor)return false;const p=e.bed!=null?W[3].beds[e.bed].head:[e.x,e.y];return Math.hypot(p[0]-me.x,p[1]-me.y)<170}
+const wedCan=id=>loveV(id)>=WEDC.need&&QUESTS.filter(q=>q.npc===id&&!q.bonus).every(q=>S.q.done[q.id]);
+/* 對話裡多出來的選項 */
+function wedOps(e){const id=e.id;if(wedIs(id))return[{t:'💍 我們的事',f:()=>wedTalk(e)}];if(!wedCan(id))return loveV(id)>=WEDC.need?[{t:'💍 求婚',f:()=>affTalk(e,['（妳想起來，她還有故事沒有說完。\n先完成她的四段主線，再來求婚吧。）'])}]:[];return[{t:'💍 求婚',c:'g',q:'wed',f:()=>wedAsk(e)}]}
+const wTalk=(e,L,ops,o={})=>talk(e,L.map(loveT),ops,{aff:1,noq:1,mood:'blush',...o});
+function wedAsk(e){if(S.wed){const w=npcOf(S.wed.id).name;return wTalk(e,[`……妳的手上，已經有${w}的戒指了。`,`（一次只能和一位結婚。要先和${w}離婚，才能向她求婚。）`],[{t:'我知道了'}],{mood:''})}
+  const R=ringOwn();if(!R.length)return wTalk(e,['（妳手上還沒有戒指。\n到 4F 珠寶金飾店挑一只，再回來找她。）'],[{t:'💍 去 4F 挑戒指',c:'g',f:()=>floor===7?ringShop():rideLift(7)},{t:'我再想想'}],{mood:''});
+  wTalk(e,[...WED[e.id].ask,'（要為她戴上哪一只？）'],[...R.map(k=>({t:M('ring_'+k).name,c:'g',f:()=>wedGive(e,k)})),{t:'我再想想'}])}
+const ringOwn=()=>Object.keys(RING).filter(k=>(S.rings||{})[k]>0);
+function wedGive(e,k){if(!((S.rings||{})[k]>0)||S.wed)return;const w=WED[e.id],hit=w.fav===k;if(!--S.rings[k])delete S.rings[k];save();Snd.play('reveal');wTalk(e,[...(hit?[w.favT]:[]),...w.yes,...(hit?[`（她塞給妳一個小紅包。）\n這是我的嫁妝，不准不收。\n\n🧧 收到 ${WEDC.gift} 月光幣`]:[])],[{t:'💗 以後請多指教',c:'g',f(){if(hit)earn(WEDC.gift);wedDo(e,k)}}],{lock:1})}
+function wedDo(e,k){S.wed={id:e.id,at:Date.now(),out:true,ring:k};const t=wedT(e.id);if(!S.qTitle.includes(t))S.qTitle.push(t);save();wedSync();Snd.play('levelup');burst('💗',me.x,me.y-110,16);burst('gold',me.x,me.y-60,70);announce(`💍 ${S.profile.name} 用「${M('ring_'+k).name}」娶到 ${e.name}，恭喜！`);toast(`${e.name}會跟在妳身邊。得到稱號「${t}」`)}
+function wedTalk(e){const o=S.wed.out,d=Math.max(1,Math.floor((Date.now()-S.wed.at)/864e5)+1);wTalk(e,[pick(WED[e.id].say)+`\n\n（結婚第 ${d} 天${S.wed.ring?'，手上戴著'+M('ring_'+S.wed.ring).name:''}）`],[{t:o?'妳先回去忙吧':'陪我一起逛',c:'g',f(){S.wed.out=!o;save();wedSync();toast(o?`${e.name}先回去忙了`:`${e.name}跟上來了`)}},{t:'離婚',f:()=>wedOff(e)},{t:'沒事，想叫妳而已'}])}
+function wedOff(e){wTalk(e,[`（真的要和${e.name}離婚嗎？\n她會很難過，好感會變成 ${WEDC.div}，要從頭追回來。戒指也拿不回來。）`],[{t:'還是不要了',c:'g',f:()=>wedTalk(e)},{t:'確定離婚',f(){const id=e.id,t=wedT(id);S.wed=null;S.cold[id]=1;S.love[id]=WEDC.div;S.loveChat[id]=dayKey();S.qTitle=S.qTitle.filter(x=>x!==t);if(S.title===t)S.title=me.title='';save();wedSync();Snd.play('tap');talk(e,[loveT(WED[id].div)],[{t:'……'}],{aff:1,noq:1})}}],{mood:''})}
+/* ---------- 跟在身後 ---------- */
+const comps=new Map();
+function wedSync(){const want=new Map();if(running&&S.wed&&S.wed.out&&!me.ghost)want.set('me',[me,S.wed.id]);for(const e of reals())if(e.wife&&e.wifeOut&&!removed.has(e.id)&&!S.blocked.some(b=>b.id===e.id))want.set(e.id,[e,e.wife]);
+  for(const[k,c]of comps)if(!want.has(k)||want.get(k)[1]!==c.npc){comps.delete(k);const i=ents.indexOf(c);if(i>=0)ents.splice(i,1);if(talkingTo===c)talkingTo=null}
+  for(const[k,[o,id]]of want)if(!comps.has(k)){const n=npcOf(id),c={id:'wed_'+k,kind:'comp',npc:id,own:k==='me',o,name:n.name,look:n.look,floor:0,x:o.x,y:o.y,dir:o.dir,path:[],t0:rnd(0,4),re:0,idle:rnd(15,30),big:1};comps.set(k,c);ents.push(c)}
+  for(const c of comps.values())c.sub=`♥ ${c.o.name}的老婆`}
+setInterval(wedSync,500);
+function wedMove(c,dt){const o=c.o,F=W[o.floor];if(!F)return;const f=(g)=>c.own?g():asBot(F,c,g);c.hide=o.bed!=null||!!o.ghost;if(c.hide){c.floor=0;return}
+  const k=o.sit?o.sit:o,tx=k.x-(o.dir||1)*(o.sit?74:60),ty=k.y+(o.sit?40:-5),d=Math.hypot(c.x-tx,c.y-ty);
+  if(c.floor!==o.floor||d>560){c.floor=o.floor;const p=f(()=>near(F,tx,ty));if(p)[c.x,c.y]=p;c.path=[];c.mov=false;return}
+  c.re-=dt;if(c.re<=0&&(d>44||o.mov&&d>26)){c.re=.3;const p=f(()=>findPath(F,c.x,c.y,tx,ty));c.path=p||[]}
+  if(c.path.length){c.run=d>150;moveAlong(c,d>150?350:Math.max(150,Math.min(d*3,o.run?320:185)),dt)}else{c.mov=c.back=c.run=false;if(!o.mov)c.dir=o.x>=c.x?1:-1}
+  if(!c.mov&&o.act&&!c.act&&['dance','toast','heart','clap','wave','spin'].includes(o.act))act(c,o.act,Math.max(.6,o.actT||2));
+  c.idle-=dt;if(c.idle<0){c.idle=rnd(35,70);if(c.mov||c.act)return;act(c,pick(['blush','heart','wave']),2.6);if(c.own&&!$('#talk')&&!sheetEl)say(c,loveT(pick(WED[c.npc].say)))}}
+function wedTap(c){if(c.own)return affTalk(npcOf(c.npc));const n=npcOf(c.npc);talk(n,[WED[c.npc].other],[{t:`看看${c.o.name}的名片`,c:'g',f:()=>BOTS.includes(c.o)?card(c.o):toast('她剛剛離開了')},{t:'不打擾妳們'}],{noq:1,mood:'blush'})}
+const wedXY=id=>{const c=away(id)&&!byHer(npcOf(id))&&comps.get('me');return c&&c.floor===floor?[c.x,c.y-120*K]:null};
+
+/* ---------- 4F 珠寶金飾店 ---------- */
+let ringSel='rose';
+function ringShop(k){if(noGhost())return;if(typeof k==='string')ringSel=k;const m=M('ring_'+ringSel),n=(S.rings||{})[ringSel]||0,b=sheet('珠寶金飾店',`<div class="rgb"><i>${ringSVG(ringSel)}</i><div><b>${esc(m.name)}</b><small>${esc(m.d)}</small>${n?`<small style="color:var(--gold)">妳有 ${n} 只，在背包裡</small>`:''}<button class="b g s" data-buy>${fmt(m.price)} 幣買下</button></div></div>
+   <div class="goods">${Object.keys(RING).map(k=>{const m=M('ring_'+k);return`<button data-r="${k}" class="${k===ringSel?'on':''}">${ringSVG(k,'width:74px;height:74px')}<b>${esc(m.name)}</b><small>${fmt(m.price)} 幣</small></button>`}).join('')}</div>
+   <p class="mut">手上有 ${fmt(S.coins)} 月光幣。好感 100 並完成四段主線，就能帶著戒指去求婚。聽說每個人都有最想要的那一只，猜不到就問問阿玥。</p>${S.boss?'<button class="b o w" data-ed>✏️ 修改戒指價格</button>':''}`);
+  on(b,'[data-r]',x=>{Snd.play('tap');const y=b.scrollTop;ringShop(x.dataset.r);$('.sheet .body').scrollTop=y});on(b,'[data-ed]',editMenu);
+  on(b,'[data-buy]',()=>{{const w=bagNo(S.rings,ringSel);if(w)return bagFull(w)}if(!pay(m.price))return;S.rings={...(S.rings||{}),[ringSel]:n+1};save();Snd.play('buy');burst('✨',me.x,me.y-110,10);log(floor,null,`${S.profile.name} 買了「${m.name}」`);toast(`「${m.name}」包好了，祝妳成功`);ringShop(ringSel)})}
+const YUE={barista:'Mina 來看過戒指。她說做吧台的，越簡單越好，不然洗杯子要一直拿下來。',reader:'茉莉嘴上說只是路過，結果在深藍色那只前面站了十分鐘。',clerk:'小喬每天下班都貼在櫥窗上，看那只有兩個月亮的。',sleeper:'桃子試戴過一次，她說不要會卡到棉被的。最輕的是素圈喔。',coco:'Coco 跟我說，要戴就戴最嗆的顏色。妳猜是紅的還是藍的？',nina:'Nina 拿放大鏡看過古法金的紋路，還問我是不是一鎚一鎚敲的。',dj:'Luna 不喜歡太閃的，她說要靠近才看得到的才算數。',sera:'賽拉問過我，哪一只在燈全暗的時候還會亮。',vanessa:'凡妮莎怕舞台燈把顏色吃掉，所以只看紅寶石。',claire:'克萊爾一進門就問：「有沒有真的金的！」'};
+function yueTalk(e,L){talk(e,L||[pick(['歡迎光臨，我是阿玥。這裡每一只戒指，都在等一個不敢開口的人。','慢慢看，不用急。挑戒指跟挑人一樣，第一眼就知道了。','金子不會變，人會。所以要挑一個妳想一直對她好的人。'])],[{t:'💍 看戒指',c:'g',f:()=>ringShop()},{t:'💬 她會喜歡哪一只？',f:()=>yueHint(e)},{t:'🥂 請她喝一杯',f:()=>treat(e)},{t:'先逛逛'}])}
+function yueHint(e){const l=Object.keys(YUE).filter(k=>!wedIs(k)).sort((a,b)=>loveV(b)-loveV(a)),b=sheet('想問哪一位？',`<p class="mut">誰在哪一只前面站了多久，阿玥都記得。</p><div class="goods">${l.map(k=>`<button data-h="${k}">${av(npcOf(k).look,{head:1})}<b>${esc(npcOf(k).name)}</b><small>❤️ ${loveV(k)}</small></button>`).join('')}</div>`);on(b,'[data-h]',x=>{Snd.play('tap');closeSheet();yueTalk(e,[YUE[x.dataset.h]])})}
+/* 琉璃：試戴模特兒，把戒指戴給玩家看 */
+const LIU={silver:'素圈。越簡單的東西，越藏不住心意。妳看，是不是很安靜？',rose:'兩個月亮，剛好把手指圈起來。戴上的時候，會有一種被抱住的感覺。',gold:'這只有點重量。答應一輩子的事，本來就不該太輕。',night:'妳再靠近一點……對，現在看到光了嗎？它只給願意靠近的人看。',ruby:'紅寶石要大大方方地戴。喜歡一個人，沒有什麼好躲的。',star:'整間店的燈都在它身上了。……還是妳其實在看我？'};
+function liuTalk(e,L){talk(e,L||[pick(['歡迎光臨，我是琉璃。想看哪一只，我戴給妳看。','常有人說來看戒指，最後都在看我。沒關係，我不收費。','寶石會發光，是因為有人願意看它。人也是一樣的。'])],[{t:'✨ 戴給我看',c:'g',f:()=>liuTry(e)},{t:'💍 看戒指',f:()=>ringShop()},{t:'🥂 請她喝一杯',f:()=>treat(e)},{t:'我只是看看妳'}])}
+let liuLast='';function liuTry(e,k=pick(Object.keys(RING).filter(k=>k!==liuLast))){liuLast=k;const m=M('ring_'+k);act(e,'blush',4);talk(e,[`（她抬起手，指尖上是「${m.name}」。）\n${LIU[k]}`],[{t:`看這只（${fmt(m.price)} 幣）`,c:'g',f:()=>ringShop(k)},{t:'換一只看看',f:()=>liuTry(e)},{t:'我再想想'}],{mood:'blush'})}
 
 </script>
 </body>
