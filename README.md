@@ -6,6 +6,7 @@
 3. 等 1～3 分鐘，網址是 https://你的帳號.github.io/repo名稱/
 
 更新版本時，把新的 index.html、sw.js 和 img 資料夾一起蓋掉舊的。
+換圖、補圖和更新版本號的做法，看 ASSETS_MANIFEST.md。
 
 ## 加到手機主畫面
 - iPhone：Safari 開網址 → 分享 → 加入主畫面
