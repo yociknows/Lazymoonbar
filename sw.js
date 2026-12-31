@@ -1,6 +1,8 @@
-// 有網路時永遠拿最新版，離線時才用快取
-const C='lazymoon-1230c',F=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+// 頁面：有網路時永遠拿最新版，離線才用快取。圖片：網址帶版本號，抓過一次就直接用快取
+const C='lazymoon-1231d',F=['./','index.html','manifest.json','icon-192.png','icon-512.png','img/bg.webp?v=1231d','img/talk_barista.webp?v=1231d','img/talk_clerk.webp?v=1231d','img/talk_coco.webp?v=1231d','img/talk_dj.webp?v=1231d','img/talk_momo.webp?v=1231d','img/talk_nina.webp?v=1231d','img/talk_reader.webp?v=1231d','img/talk_sleeper.webp?v=1231d','img/talk_tetsu.webp?v=1231d','img/talk_xixi.webp?v=1231d'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('lazymoon-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
-  e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,k)))}return r}).catch(()=>caches.match(e.request).then(m=>m||caches.match('index.html'))))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
+  const net=()=>fetch(e.request).then(r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,k)))}return r});
+  if(u.pathname.includes('/img/')){e.respondWith(caches.match(e.request).then(m=>m||net()));return}
+  e.respondWith(net().catch(()=>caches.match(e.request).then(m=>m||(e.request.mode==='navigate'?caches.match('index.html'):Response.error()))))});
