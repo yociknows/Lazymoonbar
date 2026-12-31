@@ -324,6 +324,7 @@ button.pill{color:inherit;font:inherit;font-size:13px;cursor:pointer;min-height:
 
 .qh{margin:20px 0 8px;font-size:17px;color:#F4C97A}
 #talk .pt.tri{width:min(168px,40vw,26dvh)}#talk .pt.t0{left:-2%}#talk .pt.t1{left:50%;transform:translateX(-50%);z-index:-2}#talk .pt.t2{left:auto;right:-2%}
+#talk .ops.side .b{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -341,10 +342,10 @@ button.pill{color:inherit;font:inherit;font-size:13px;cursor:pointer;min-height:
 <script>
 "use strict";
 /* 1F 場景底圖（base64，很長，請略過這一行） */
-const BG_DATA="img/bg.webp?v=1231m";
-const SB_LIB="lib/supabase.js?v=1231m";
+const BG_DATA="img/bg.webp?v=1231n";
+const SB_LIB="lib/supabase.js?v=1231n";
 /* 替換用圖檔（assets/ 內嵌） */
-const ART={"talk_barista": "img/talk_barista.webp?v=1231m", "talk_claire": "img/talk_claire.webp?v=1231m", "talk_clerk": "img/talk_clerk.webp?v=1231m", "talk_coco": "img/talk_coco.webp?v=1231m", "talk_dj": "img/talk_dj.webp?v=1231m", "talk_drunk": "img/talk_drunk.webp?v=1231m", "talk_momo": "img/talk_momo.webp?v=1231m", "talk_nina": "img/talk_nina.webp?v=1231m", "talk_reader": "img/talk_reader.webp?v=1231m", "talk_sera": "img/talk_sera.webp?v=1231m", "talk_sleeper": "img/talk_sleeper.webp?v=1231m", "talk_tetsu": "img/talk_tetsu.webp?v=1231m", "talk_vanessa": "img/talk_vanessa.webp?v=1231m", "talk_xixi": "img/talk_xixi.webp?v=1231m"};
+const ART={"talk_barista": "img/talk_barista.webp?v=1231n", "talk_claire": "img/talk_claire.webp?v=1231n", "talk_clerk": "img/talk_clerk.webp?v=1231n", "talk_coco": "img/talk_coco.webp?v=1231n", "talk_dj": "img/talk_dj.webp?v=1231n", "talk_drunk": "img/talk_drunk.webp?v=1231n", "talk_momo": "img/talk_momo.webp?v=1231n", "talk_nina": "img/talk_nina.webp?v=1231n", "talk_reader": "img/talk_reader.webp?v=1231n", "talk_sera": "img/talk_sera.webp?v=1231n", "talk_sleeper": "img/talk_sleeper.webp?v=1231n", "talk_tetsu": "img/talk_tetsu.webp?v=1231n", "talk_vanessa": "img/talk_vanessa.webp?v=1231n", "talk_xixi": "img/talk_xixi.webp?v=1231n"};
 /* ============================================================
    1. 設定區：最常需要改的東西都在這裡
    ============================================================ */
@@ -1649,6 +1650,7 @@ function talk(e,pages,ops,o={}){ // pages: 字串陣列；ops: 最後一頁的�
   d.onclick=x=>{if(x.target===d&&!o.lock&&performance.now()-t0>350){Snd.play(e.id==='sleeper'?'sleep':'tap');end()}};
   const draw=()=>{const last=i===pages.length-1,pg=pages[i],t=typeof pg==='string'?pg:pg.t;if(pg.f){pg.f();pg.f=null}const E=pg.w&&pg.w!=='all'?npcOf(pg.w):e,all=pg.w==='all'
     d.innerHTML=`<div class="in${o.aff?' lv':''}" role="dialog" aria-label="${esc(all?GROUP.name:E.name)}"><i class="av" data-av="${esc(JSON.stringify([E.look,{pose:i%2&&!o.aff?'toast':'idle',mood:pg.m||o.mood||''}]))}"></i><span class="nm">${all?`${GROUP.name}<small>三人一起</small>`:esc(E.full||E.name)+(E.sub?`<small>${esc(E.sub)}</small>`:'')}</span>${o.aff&&!all?affHeart(E)+affBar(E):''}<p>${esc(t)}</p><div class="ops${last?(ops||[]).some(o=>o.t[0]==='「')?' col':(ops||[]).length>2?' side':'':''}">${last?(ops||[{t:'下次聊'}]).map((o,k)=>`<button class="b s ${(ops||[]).length>2&&!o.q?'o':o.c||'o'}" data-k="${k}">${esc(/^[❗❓]/u.test(o.t)?o.t:o.t.replace(/^[^\p{L}\p{N}「（]+/u,''))}</button>`).join(''):`<button class="b s g" data-nx>繼續（${i+1}/${pages.length}）</button>`}</div></div>`;{const m=pg.m||o.mood,u=ART['talk_'+E.id+'_'+m]?ART['talk_'+E.id+'_'+m]:ART['talk_'+E.id];if(all){const I=$('.in',d);$('i.av',I).remove();GROUP.ids.slice().reverse().forEach((k,n)=>{const im=new Image();im.className='pt tri t'+(2-n);im.alt='';im.src=ART['talk_'+k];I.prepend(im)});I.classList.add('has')}else if(u){const im=new Image();im.className='pt'+(shown?'':' in0');im.alt='';im.src=u;const I=$('.in',d);$('i.av',I).remove();I.prepend(im);I.classList.add('has');shown=1}}hydrate(d);if((pg.m||o.mood)==='sleepy'&&tick-wakeAt<2&&!art('npc_sleeper')&&!ART.talk_sleeper){const v=$('.av',d);mountAv(v,e.look,{mood:'closed'});const h=document.createElement('u');h.className='rub';h.style.setProperty('--c',e.look.oc);d.querySelector('.in').append(h);setTimeout(()=>{h.remove();if(v.isConnected)mountAv(v,e.look,{mood:'sleepy'})},2000)}
+    $$('.ops.side .b',d).forEach(b=>{for(let z=15;b.scrollWidth>b.clientWidth&&z>11;z-=.5)b.style.fontSize=z+'px'});   // 選項一律一行，太長就縮小字
     on(d,'[data-nx]',()=>{Snd.play('tap');i++;draw()});if(o.aff&&!last)$('p',d).onclick=()=>$('[data-nx]',d)?.click();on(d,'[data-k]',b=>{Snd.play('tap');end();const o=(ops||[{}])[+b.dataset.k];o.f&&o.f()})};draw()}
 const mq=[];let mqBusy=false;
 function marquee(t,boss){mq.push([t,boss]);if(!mqBusy)nextMq()}
@@ -2421,7 +2423,7 @@ const AFF={
     r:{love:['哇——！欸不是，謝謝妳喔～♡（小聲）太讚了吧。','{n} 妳超懂！我現在就要！','全世界送我這個的只有妳，妳要負責。','跟妳一起吃這個，比站 C 位還開心。'],like:['謝謝妳～好貼心喔～♡','喔！有吃的！','妳送的我都會吃光光。','我們一人一半，大的那一半給妳。'],hate:['嗚，這個名字好難過喔……','{n}，我又沒有前任可以哭！','妳是不是想看我哭？才不要。','我現在這麼幸福，喝不下這杯啦。']},
     g:['鏘鏘～粉絲福利時間！二選一喔～♡','{n}，不要那樣看我，妝會融化……這張給妳啦，快去睡！','紅包給妳！不准說太多！{n}，營業用的笑給大家，真的那個，只給妳。'],tip:'跟妳講一個祕密，凡妮莎上台前沒吃到月亮蝦餅，就會緊張到一直補口紅。'},
 };
-const AFFX={dj:()=>[{t:'🎵 點歌・調音量',c:'g',f:djPanel}],sera:()=>[{t:'👏 為 Mirror 鼓掌',f:()=>clapNow()}],vanessa:()=>[{t:'👏 為 Mirror 鼓掌',f:()=>clapNow()}],claire:()=>[{t:'👏 為 Mirror 鼓掌',f:()=>clapNow()}],barista:()=>[{t:'🍸 點酒・點餐',c:'g',f:()=>openMenu()}],clerk:()=>[{t:S.capsule?'看我的扭蛋':'投入自介',f:()=>putCapsule()},{t:'抽盲盒',f:()=>gacha()}],coco:()=>[{t:'看髮型',f:()=>shop('hair')},{t:'特殊髮色',f:()=>shop('hc')}],nina:()=>[{t:'服裝',f:()=>shop('outfit')},{t:'褲裙',f:()=>shop('bot')},{t:'配件',f:()=>shop('acc')}]};
+const AFFX={dj:()=>[{t:'🎵 點歌・調音量',c:'g',f:djPanel}],barista:()=>[{t:'🍸 點酒・點餐',c:'g',f:()=>openMenu()}],clerk:()=>[{t:S.capsule?'看我的扭蛋':'投入自介',f:()=>putCapsule()},{t:'抽盲盒',f:()=>gacha()}],coco:()=>[{t:'看髮型',f:()=>shop('hair')},{t:'特殊髮色',f:()=>shop('hc')}],nina:()=>[{t:'服裝',f:()=>shop('outfit')},{t:'褲裙',f:()=>shop('bot')},{t:'配件',f:()=>shop('acc')}]};
 /* love 好感 0～100；loveGift 今天已送幾次；loveChat 今天是否已加過聊天／陪伴；loveReward 已領的回禮；loveKnow 送過才知道的喜好 */
 for(const k of['love','loveGift','loveChat','loveReward','loveKnow'])S[k]=S[k]||{};
 const dayKey=()=>tw().toISOString().slice(0,10);          // 午夜 00:00 換日（簽到等其他每晚項目是中午換日 nightKey）
@@ -2593,10 +2595,10 @@ const bindTitle=b=>on(b,'[data-ti]',x=>{qWearT(x.dataset.ti);$$('[data-ti]',b).f
 /* 這位 NPC 現在能對她做的委託動作，會加在對話按鈕最前面 */
 function qOps(e){if(me.ghost||!S.profile||!S.tutorial&&!S.boss)return[];const A=[],B=[],C=[],G=[];
   for(const q of Object.values(QALL)){const st=qStat(q);if(st==='off'||st==='done'||st==='lock')continue;
-    if(qMine(q,e.id)){if(st==='open'){C.push({t:'❗ '+q.title,c:'g',f:()=>qIntro(q),q:q.id,m:'!'});continue}if(st==='ready'){A.push({t:'❓ 完成委託：'+q.title,c:'g',f:()=>qDone(q),q:q.id,m:'?'});continue}
+    if(qMine(q,e.id)){if(st==='open'){C.push({t:'❗ '+q.title,c:'g',f:()=>qIntro(q),q:q.id,m:'!'});continue}if(st==='ready'){A.push({t:'❓ '+q.title,c:'g',f:()=>qDone(q),q:q.id,m:'?'});continue}
       const s=qSt(q);let n=0;q.steps.forEach((p,i)=>{if(s[i]||!qOpenStep(q,p,s))return;
-        if(p.t==='pick'){n=A.push({t:'💬 '+p.name,c:'g',f:()=>qAsk(q,i),q:q.id,m:'?'})}else if(p.t==='toast'){n=A.push({t:q.grp?'🥂 和她們碰杯':'🥂 和她碰杯',c:'g',f:()=>qToast(q),q:q.id,m:'?'})}else if(p.t==='give'){const h=qHas(p);n=(h?A:B).push({t:(h?'📦 交給她：':'📦 她在等：')+p.items.map(k=>foodM(k).name).join('、'),c:h?'g':'',f:()=>qGive(q,i),q:q.id,m:h?'?':'…'})}});
-      if(!n)B.push({t:'… 進行中：'+q.title,c:'',f:()=>qSheet(q.daily?'d':'s'),q:q.id,m:'…'})}
+        if(p.t==='pick'){n=A.push({t:'💬 '+p.name,c:'g',f:()=>qAsk(q,i),q:q.id,m:'?'})}else if(p.t==='toast'){n=A.push({t:q.grp?'🥂 和她們碰杯':'🥂 和她碰杯',c:'g',f:()=>qToast(q),q:q.id,m:'?'})}else if(p.t==='give'){const h=qHas(p);n=(h?A:B).push({t:(h?'📦 交給她':'📦 她在等')+(p.items.length>1?` ${p.items.length} 樣東西`:'：'+foodM(p.items[0]).name),c:h?'g':'',f:()=>qGive(q,i),q:q.id,m:h?'?':'…'})}});
+      if(!n)B.push({t:'… '+q.title,c:'g',f:()=>qSheet(q.daily?'d':'s'),q:q.id,m:'…'})}
     if(st==='doing')q.steps.forEach((p,i)=>{const s=qSt(q);if(s[i]||!qOpenStep(q,p,s))return;if(p.t==='go'&&p.npc===e.id)A.push({t:'📌 '+p.ask,c:'g',f:()=>qRun(q,i),q:q.id,m:'?'});
       if(p.t==='game'&&e.id==='momo'){if(p.k.includes('liar')&&!G.liar)G.push(G.liar={t:'🎲 和她玩吹牛骰',c:'g',f:()=>liar([e]),q:q.id,m:'?'});if(p.k.includes('bomb')&&!G.bomb)G.push(G.bomb={t:'💣 和她玩終極密碼',c:'g',f:()=>bomb([e]),q:q.id,m:'?'})}})}
   return[...A,...G,...C,...B]}
