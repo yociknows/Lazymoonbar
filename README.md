@@ -3,7 +3,7 @@
 ## 放上 GitHub Pages
 1. 解壓縮，把資料夾裡面的檔案全部拖進 repo 最外層（index.html 要在最外層，img 資料夾也要整個一起放）。
 2. Settings → Pages → Source 選 Deploy from a branch → Branch 選 main、/(root) → Save。
-3. 等 1～3 分鐘，網址是 https://你的帳號.github.io/repo名稱/
+3. 等 1～3 分鐘，網址是 https://yociknows.github.io/Lazymoonbar/
 
 更新版本時，把新的 index.html、sw.js 和 img 資料夾一起蓋掉舊的。
 換圖、補圖和更新版本號的做法，看 ASSETS_MANIFEST.md。
