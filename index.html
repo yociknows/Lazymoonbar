@@ -15,6 +15,8 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
+/* --sb：下方安全距離；--gap：iPhone 主畫面版少給的高度（4world.js 的 gapPx 量） */
+:root{--sb:env(safe-area-inset-bottom);--gap:0px}:root.gap{--sb:0px}
 :root{--face:radial-gradient(circle at 50% 36%,#ffdcea,#d9a3cb 82%);--night:#1B1E2B;--plum:#4B1D3F;--velvet:#7A2352;--pink:#FF4DA6;--lilac:#C86DD7;--gold:#F4C97A;--cream:#F5F0E6;--line:rgba(244,201,122,.32);--panel:rgba(30,20,38,.94);--soft:rgba(245,240,230,.72)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#13121a;color:var(--cream);font:15px/1.6 "Chiron GoRound TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-text-size-adjust:100%}
@@ -51,10 +53,10 @@ i.av{display:inline-block;flex:none}i.av canvas{width:100%;height:100%;display:b
 #marq.boss span{font-size:18px;left:50%;transform:translateX(-50%);animation:bs 6s ease both}
 @keyframes mq{to{transform:translateX(calc(-100vw - 100%))}}
 @keyframes bs{0%{opacity:0;letter-spacing:.5em}14%,88%{opacity:1;letter-spacing:.04em}100%{opacity:0}}
-#dock{position:absolute;left:0;right:0;bottom:0;padding:0 10px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;max-width:620px;margin:auto;pointer-events:none}
+#dock{position:absolute;left:0;right:0;bottom:0;padding:0 10px calc(10px + var(--sb));display:flex;flex-direction:column;gap:8px;max-width:620px;margin:auto;pointer-events:none}
 #dock>*{pointer-events:auto}
 #log{align-self:stretch;min-width:0;max-height:46px;overflow:hidden;font-size:13px;line-height:20px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;pointer-events:auto;padding:3px 14px;border-radius:14px;background:rgba(19,16,26,.72)}
-#log.open{position:absolute;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));max-height:38vh;overflow:auto;display:block;width:auto;z-index:2;background:rgba(19,16,26,.95);border:1px solid var(--line);padding:8px 14px}
+#log.open{position:absolute;left:10px;right:10px;bottom:calc(64px + var(--sb));max-height:38vh;overflow:auto;display:block;width:auto;z-index:2;background:rgba(19,16,26,.95);border:1px solid var(--line);padding:8px 14px}
 #log:empty{display:none}
 #log p{overflow-wrap:anywhere}#log b{color:var(--gold);font-weight:600}#log .sys{color:#eba6d2}#log .me b{color:#ff8cc6}
 #say{display:flex;gap:7px}
@@ -77,7 +79,7 @@ i.av{display:inline-block;flex:none}i.av canvas{width:100%;height:100%;display:b
 .sheet header{display:flex;align-items:center;gap:8px;padding:14px 12px 8px 20px}
 .sheet h2{font-size:18px;line-height:1.35;flex:1;color:#ffe7b8}
 .x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--soft)}
-.body{overflow:auto;padding:4px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:13px;overscroll-behavior:contain}
+.body{overflow:auto;padding:4px 20px calc(20px + var(--sb));display:flex;flex-direction:column;gap:13px;overscroll-behavior:contain}
 .body>*{flex:none}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .tabs button,.chip{border:1px solid rgba(245,240,230,.22);border-radius:18px;padding:6px 13px;font-size:14px;white-space:nowrap;min-height:36px}
@@ -120,7 +122,7 @@ input[type=range]{padding:0;height:30px;accent-color:var(--pink);background:none
 .tag{display:inline-block;border-radius:10px;padding:1px 9px;font-size:13px;background:rgba(245,240,230,.12);margin:0 5px 5px 0}.tag.ok{background:#2f6b57;color:#d8ffee}.tag.p{background:var(--velvet)}
 /* dialog */
 #talk{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(transparent 40%,rgba(10,7,16,.72))}
-#talk .in{width:100%;max-width:640px;position:relative;margin:0 10px calc(14px + env(safe-area-inset-bottom));background:var(--panel);border:1px solid var(--gold);border-radius:22px;padding:22px 20px 16px}
+#talk .in{width:100%;max-width:640px;position:relative;margin:0 10px calc(14px + var(--sb));background:var(--panel);border:1px solid var(--gold);border-radius:22px;padding:22px 20px 16px}
 #talk i.av{position:absolute;width:210px;height:210px;left:0;bottom:calc(100% - 26px);z-index:-1}
 #talk .nm{position:absolute;top:-16px;left:22px;background:var(--gold);color:#33200a;font-weight:700;border-radius:12px;padding:2px 14px;font-size:14px}
 #talk p{min-height:76px;white-space:pre-wrap;overflow-wrap:anywhere}#talk .ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#talk .ops .b{flex:1 1 auto}
@@ -129,13 +131,13 @@ input[type=range]{padding:0;height:30px;accent-color:var(--pink);background:none
 /* full screens */
 .full{position:fixed;inset:0;z-index:38;overflow:auto;display:flex;flex-direction:column;align-items:center;background:#15121c center/cover}
 .full:before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(20,16,28,.55),rgba(20,14,28,.93) 58%)}
-.full>div{position:relative;width:100%;max-width:430px;padding:calc(26px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));margin:auto;display:flex;flex-direction:column;gap:14px;text-align:center}
+.full>div{position:relative;width:100%;max-width:430px;padding:calc(26px + env(safe-area-inset-top)) 24px calc(24px + var(--sb));margin:auto;display:flex;flex-direction:column;gap:14px;text-align:center}
 .logo{width:186px;margin:0 auto 4px;overflow:visible;filter:drop-shadow(0 0 9px #ff2fa0) drop-shadow(0 0 30px #9a00b8)}
 .logo .wm{filter:drop-shadow(0 0 9px #8a4dff)}
 .logo.off{filter:none;opacity:.6}.logo.off .wm{filter:none}
 .count{font-size:58px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--gold);font-weight:300}
 .full h1{font-size:26px;line-height:1.4}.left{text-align:left}
-.full .moon{position:fixed;right:calc(8px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom))}.moon{align-self:center;color:rgba(245,240,230,.28);padding:8px 20px;font-size:18px}
+.full .moon{position:fixed;right:calc(8px + env(safe-area-inset-right));bottom:calc(8px + var(--sb))}.moon{align-self:center;color:rgba(245,240,230,.28);padding:8px 20px;font-size:18px}
 #toast{position:fixed;z-index:90;left:50%;top:26%;transform:translateX(-50%);display:flex;flex-direction:column;gap:7px;align-items:center;pointer-events:none;width:92%}
 #toast p{background:rgba(28,18,34,.95);border:1px solid var(--gold);border-radius:16px;padding:9px 18px;text-align:center;animation:ts 2.9s both}
 @keyframes ts{0%{opacity:0;transform:translateY(10px)}8%,86%{opacity:1;transform:none}100%{opacity:0}}
@@ -213,7 +215,7 @@ svg.die{display:inline-block;width:19px;height:20px;vertical-align:middle;filter
 .addt{display:flex;gap:8px;margin-top:9px}.addt input{flex:1;min-width:0}.addt .b{flex:none}.chip.own::after{content:' ×';font-weight:700}
 /* 頻道標籤與私訊 */
 #chat{display:flex;flex-direction:column;gap:4px}#chTabs{display:flex;gap:6px}#chTabs button{display:flex;align-items:center;gap:5px;height:30px;padding:0 13px;border-radius:15px;background:rgba(24,18,32,.82);border:1px solid var(--line);font-size:13px;color:var(--soft)}#chTabs .on{background:var(--gold);border-color:var(--gold);color:#33200a;font-weight:700}#chTabs small{font-size:11px;opacity:.85}#chTabs em,.dms em{font-style:normal;min-width:18px;height:18px;border-radius:9px;background:var(--pink);color:#2a0b1e;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
-#log[hidden],#dm[hidden]{display:none!important}#chat.big{position:absolute;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:3;background:rgba(19,16,26,.96);border:1px solid var(--line);border-radius:18px;padding:9px}#chat.big #log.open{position:static;background:none;border:0;padding:2px 6px;max-height:38vh;height:38vh}
+#log[hidden],#dm[hidden]{display:none!important}#chat.big{position:absolute;left:10px;right:10px;bottom:calc(64px + var(--sb));z-index:3;background:rgba(19,16,26,.96);border:1px solid var(--line);border-radius:18px;padding:9px}#chat.big #log.open{position:static;background:none;border:0;padding:2px 6px;max-height:38vh;height:38vh}
 #dm{display:flex;flex-direction:column}#dm .dms{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px 0 6px}.dms button{position:relative;flex:0 0 58px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--soft)}.dms span{max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dms i.av{width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid rgba(245,240,230,.25);background:var(--face)}.dms i.plus{display:grid;place-items:center;font-style:normal;font-size:20px;color:var(--gold);border-style:dashed}.dms .on{color:var(--gold);font-weight:700}.dms .on i.av{border-color:var(--gold)}.dms em{position:absolute;top:-2px;right:3px}
 #dm header{display:flex;align-items:center;padding:3px 4px 5px;border-top:1px solid rgba(245,240,230,.12);gap:7px}#dm header b{flex:none}#dm header small{flex:1;color:var(--soft);font-size:12px}#dm header .b{min-height:34px;padding:4px 10px;font-size:12px}#dm .ms{height:26vh;overflow:auto;padding:4px;display:flex;flex-direction:column;gap:6px;font-size:14px}#dm .ms p.sys{background:none;align-self:center;text-align:center;color:var(--soft);font-size:13px;max-width:95%}
 #hD{margin-left:6px;opacity:0;font-size:12px;transition:opacity .3s}#hD.up{opacity:1;color:#7dffb0}#hD.dn{opacity:1;color:#ff9d8a}.b .sub{display:block;font-size:12px;font-weight:500;opacity:.85;line-height:1.3}
@@ -247,7 +249,7 @@ svg.die{display:inline-block;width:19px;height:20px;vertical-align:middle;filter
 /* 對話大立繪：ART 裡有 talk_<id>（或 talk_<id>_<心情>）就用，沒有就維持小人 */
 #talk{--pw:min(215px,29dvh)}#talk .pt{position:absolute;left:4px;bottom:calc(100% - 3px);width:var(--pw);z-index:-1;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55));clip-path:inset(-40px -40px 3px -40px);pointer-events:none}#talk .pt.in0{animation:pt .28s ease}#talk .has .lh{width:calc(var(--pw)*.15);height:calc(var(--pw)*.1375);left:calc(4px + var(--pw)*(var(--hx) - .075));bottom:calc(100% - 3px + var(--pw)*(1.133*(1 - var(--hy)) - .069));filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}#talk .has .nm{left:auto;right:18px}@keyframes pt{from{opacity:0;transform:translateX(-18px)}}
 /* 載入進度 */
-#ldg{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:210px;z-index:39;text-align:center;font-size:12px;color:var(--soft);pointer-events:none}#ldg i{display:block;height:5px;margin-top:5px;border-radius:3px;background:rgba(245,240,230,.18);overflow:hidden}#ldg b{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--lilac),var(--pink));transition:width .25s}
+#ldg{position:fixed;left:50%;bottom:calc(18px + var(--sb));transform:translateX(-50%);width:210px;z-index:39;text-align:center;font-size:12px;color:var(--soft);pointer-events:none}#ldg i{display:block;height:5px;margin-top:5px;border-radius:3px;background:rgba(245,240,230,.18);overflow:hidden}#ldg b{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--lilac),var(--pink));transition:width .25s}
 /* 手機鍵盤打開時：私訊與紀錄縮短，不會頂到上方資訊（--vv＝看得到的高度） */
 body.kb #dm .ms{height:max(64px,calc(var(--vv) - 372px))}body.kb #chat.big #log.open{height:max(64px,calc(var(--vv) - 250px));max-height:none}
 /* 微醺暈染 */
@@ -271,7 +273,7 @@ body.kb #dm .ms{height:max(64px,calc(var(--vv) - 372px))}body.kb #chat.big #log.
 .qfin{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.qfin span{width:92px;height:92px;border-radius:50%;overflow:hidden;background:var(--face);border:2px solid var(--gold)}.qfin i.av{width:100%;height:100%}.qfin b{font-size:20px;margin-top:6px}.qfin small{color:#cfc3d6}
 
 /* 衣櫃：確定換上、單一造型刪除 */
-.wdbar{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));margin-bottom:-20px;z-index:3;display:flex;gap:10px;padding:14px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#1d1526 22%)}.wdbar .b{flex:1}.wdbar .g{flex:1.5}
+.wdbar{position:sticky;bottom:calc(-20px - var(--sb));margin-bottom:-20px;z-index:3;display:flex;gap:10px;padding:14px 0 calc(16px + var(--sb));background:linear-gradient(transparent,#1d1526 22%)}.wdbar .b{flex:1}.wdbar .g{flex:1.5}
 .setc{display:flex;flex-direction:column;gap:6px}.setc>[data-set]{width:100%;flex:1}
 .goods .sdel{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;font-size:13px;line-height:34px;border-radius:12px;color:#d8cfe0;border:1px solid rgba(245,240,230,.2)}.goods .sdel.sure{background:#a3264a;border-color:#a3264a;color:#fff;font-weight:700}.goods .sdel:focus-visible{outline:2px solid var(--gold)}
 
@@ -335,18 +337,41 @@ button.pill{color:inherit;font:inherit;font-size:13px;cursor:pointer;min-height:
 .bagc{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}.bagc span{flex:1}.bagc b{color:var(--gold)}
 
 /* iOS 主畫面版：系統會把狀態列下緣那一條變模糊，資訊列往下讓一點 */
-@supports(-webkit-touch-callout:none){@media(display-mode:standalone) and (orientation:portrait){.tl,.tr{margin-top:18px}#marq{margin-top:18px}}}
+@supports(-webkit-touch-callout:none){@media(display-mode:standalone) and (orientation:portrait){.tl,.tr{margin-top:14px}#marq{margin-top:14px}}}
 
 /* 跟在身後的老婆：整個對話框換成玫瑰粉，和原地上班的本人（金框深紫）分開 */
 #talk.wife .in{background:rgba(74,18,48,.97);border-color:#ff8fbf}#talk.wife .nm{background:#ff8fbf;color:#3d0a24}
 #talk.wife .ops .b.o,#talk.wife .ops.side .b.o{background:rgba(112,28,72,.96);border-color:rgba(255,160,203,.65);color:#fff0f6}#talk.wife .ops .b.g,#talk.wife .ops.side .b.g{background:#ff8fbf;border-color:#ffd9ea;color:#3d0a24}
+
+/* ---------- 主畫面：上方兩張卡、下方一張聊天卡 ---------- */
+.tl,.tr .pill,.tr .ib,.qb{background:rgba(22,15,30,.9);border-color:rgba(244,201,122,.32);box-shadow:0 3px 12px rgba(0,0,0,.35)}
+.tl{gap:10px;padding:5px 16px 5px 5px;border-radius:32px}.tl i.av{width:52px;height:52px}
+.tl>span{display:flex;flex-direction:column;gap:2px;width:118px}.tl b{display:flex;align-items:center;gap:6px;font-size:14px;max-width:none}#hName{min-width:0;overflow:hidden;text-overflow:ellipsis}.tl b em{flex:none;margin:0;font-size:11px;line-height:16px}
+.tl .coin{font-size:14px}#bTop,#bTop svg{width:15px;height:15px}#bTop{margin-left:-2px}
+.tl .bar{position:relative;display:block;width:100%;height:16px;margin:1px 0 0;border-radius:8px;background:rgba(255,255,255,.13)}.tl .bar span{border-radius:8px}#hSta{position:absolute;inset:0;padding-left:8px;font-style:normal;font-size:11px;font-weight:700;line-height:16px;color:#fff;text-shadow:0 1px 2px rgba(40,6,34,.85)}
+#hD{position:absolute;right:12px;bottom:-19px;margin:0;padding:0 7px;border-radius:9px;background:rgba(22,15,30,.9);line-height:18px;font-variant-numeric:tabular-nums}
+.tr{gap:8px}.tr .btns{gap:8px}button.pill{min-height:40px;border-radius:20px;padding:0 14px;font-size:13px;font-weight:700}.tr .ib{width:40px;height:40px}.qb{min-height:36px;padding:0 14px}
+#marq{top:calc(104px + env(safe-area-inset-top))}
+#chat:not(.big){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:20px;background:rgba(22,15,30,.86);border:1px solid var(--line);pointer-events:auto}
+#chat:not(.big) #chTabs{flex-direction:column;gap:3px;padding-right:8px;border-right:1px solid rgba(245,240,230,.14)}#chat:not(.big) #chTabs button{height:28px;padding:0 10px;border:0;border-radius:14px;background:none;justify-content:flex-start}#chat:not(.big) #chTabs .on{background:rgba(244,201,122,.2);color:var(--gold)}
+#chat:not(.big) #log{align-self:center;padding:0;background:none;border-radius:0;max-height:44px;line-height:22px}
+#dock{gap:8px}#mask{bottom:calc(var(--gap)*-1)}.gap .body{padding-bottom:calc(20px + var(--gap))}#talk{bottom:calc(var(--gap)*-1);padding-bottom:var(--gap)}#fade{bottom:calc(var(--gap)*-1)}
+@media(min-width:760px){#chat:not(.big){align-self:center;width:100%}.gap .body{padding-bottom:20px}}
+/* 最新一則可以折成兩行，前一則只留一行 */
+#log:not(.open) p:last-child{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;flex:none}#log:not(.open) p{flex:none}
+@media(max-width:359px){.tl{gap:7px;padding-right:10px}.tl i.av{width:44px;height:44px}.tl>span{width:92px}.tl .coin{font-size:12px}button.pill{padding:0 10px;font-size:12px}.tr .btns{gap:5px}#say input{padding-left:12px}}
+
+/* 旅館：房型卡片 */
+.htc{display:flex;align-items:center;gap:12px;width:100%;padding:8px;border:1.5px solid rgba(244,201,122,.35);border-radius:16px;background:rgba(245,240,230,.05);text-align:left}.htc img{flex:none;width:118px;height:84px;border-radius:11px;object-fit:cover;background:#1a1226}.htc span{flex:1;min-width:0}.htc b{display:block;font-size:16px;color:var(--gold)}.htc small{display:block;font-size:12.5px;line-height:1.45;color:var(--soft)}.htc em{flex:none;font-style:normal;font-weight:700;font-size:14px;padding:7px 10px;border-radius:12px;background:var(--gold);color:#33200a;white-space:nowrap}.htc:disabled{opacity:.6}
+@media(max-width:380px){.htc{flex-wrap:wrap}.htc span{flex:1 1 55%}.htc em{margin-left:auto}}
+#cz{position:fixed;inset:0 0 calc(var(--gap)*-1);z-index:60;display:grid;place-content:center;gap:10px;text-align:center;background:#07060f;color:#efe6ff;font-size:17px;line-height:1.9;opacity:0;transition:opacity 1.2s}#cz.on{opacity:1}#cz i{font-style:normal;font-size:44px}
 </style>
 </head>
 <body>
 <canvas id="cv" aria-label="Lazy Moon 酒吧場景"></canvas>
 <div id="hud" hidden>
-  <div class="tl" id="me" role="button" tabindex="0" aria-label="我的小名片"><i class="av" id="hAv"></i><span><b><em id="hLv"></em><span id="hName"></span></b><span class="row"><span class="coin" id="hCoin"></span><button id="bTop" aria-label="儲值月光幣"><svg viewBox="0 0 13 13"><circle cx="6.500" cy="6.500" r="6.500" fill="#F4C97A"/><path d="M6.500 3.300v6.400M3.300 6.500h6.400" stroke="#33200a" stroke-width="1.700" stroke-linecap="round"/></svg></button></span><span class="bar" id="hBar" style="display:block"><span></span></span><span class="row"><span id="hSta"></span><b id="hD"></b></span></span></div>
-  <div class="tr"><span class="pill" id="hLoc"></span><div class="btns"><button type="button" class="pill" id="hOn"></button><button class="ib" id="bMus" aria-label="音樂開關"></button><button class="ib" id="bSet" aria-label="系統設定"></button></div><button id="bQ" class="qb">📜 委託</button></div>
+  <div class="tl" id="me" role="button" tabindex="0" aria-label="我的小名片"><i class="av" id="hAv"></i><span><b><span id="hName"></span><em id="hLv"></em></b><span class="row"><span class="coin" id="hCoin"></span><button id="bTop" aria-label="儲值月光幣"><svg viewBox="0 0 13 13"><circle cx="6.500" cy="6.500" r="6.500" fill="#F4C97A"/><path d="M6.500 3.300v6.400M3.300 6.500h6.400" stroke="#33200a" stroke-width="1.700" stroke-linecap="round"/></svg></button></span><span class="bar" id="hBar"><span></span><i id="hSta"></i></span><b id="hD"></b></span></div>
+  <div class="tr"><div class="btns"><button type="button" class="pill" id="hOn"><i class="nd"></i><span id="hLoc"></span></button><button class="ib" id="bSet" aria-label="系統設定"></button></div><button id="bQ" class="qb">📜 委託</button></div>
   <div id="marq" hidden></div>
   <div id="dock"><div class="mid"><div class="cx"><div id="sleepbar" hidden></div><div id="ctx" hidden></div></div></div>
     <div id="chat"><div id="chTabs"><button type="button" data-ch="pub"></button><button type="button" data-ch="dm"></button></div><div id="log" role="log"></div><div id="dm" hidden></div></div>
@@ -357,10 +382,10 @@ button.pill{color:inherit;font:inherit;font-size:13px;cursor:pointer;min-height:
 <script>
 "use strict";
 /* 1F 場景底圖（base64，很長，請略過這一行） */
-const BG_DATA="img/bg.webp?v=0101i";
-const SB_LIB="lib/supabase.js?v=0101i",BUILD_VER="0101i";
+const BG_DATA="img/bg.webp?v=0101n";
+const SB_LIB="lib/supabase.js?v=0101n",BUILD_VER="0101n";
 /* 替換用圖檔（assets/ 內嵌） */
-const ART={"talk_barista": "img/talk_barista.webp?v=0101i", "talk_claire": "img/talk_claire.webp?v=0101i", "talk_clerk": "img/talk_clerk.webp?v=0101i", "talk_coco": "img/talk_coco.webp?v=0101i", "talk_dj": "img/talk_dj.webp?v=0101i", "talk_drunk": "img/talk_drunk.webp?v=0101i", "talk_liuli": "img/talk_liuli.webp?v=0101i", "talk_momo": "img/talk_momo.webp?v=0101i", "talk_nina": "img/talk_nina.webp?v=0101i", "talk_reader": "img/talk_reader.webp?v=0101i", "talk_sera": "img/talk_sera.webp?v=0101i", "talk_sleeper": "img/talk_sleeper.webp?v=0101i", "talk_tetsu": "img/talk_tetsu.webp?v=0101i", "talk_vanessa": "img/talk_vanessa.webp?v=0101i", "talk_xixi": "img/talk_xixi.webp?v=0101i", "talk_yue": "img/talk_yue.webp?v=0101i"};
+const ART={"talk_an": "img/talk_an.webp?v=0101n", "talk_barista": "img/talk_barista.webp?v=0101n", "talk_claire": "img/talk_claire.webp?v=0101n", "talk_clerk": "img/talk_clerk.webp?v=0101n", "talk_coco": "img/talk_coco.webp?v=0101n", "talk_dj": "img/talk_dj.webp?v=0101n", "talk_drunk": "img/talk_drunk.webp?v=0101n", "talk_liuli": "img/talk_liuli.webp?v=0101n", "talk_momo": "img/talk_momo.webp?v=0101n", "talk_nina": "img/talk_nina.webp?v=0101n", "talk_reader": "img/talk_reader.webp?v=0101n", "talk_sera": "img/talk_sera.webp?v=0101n", "talk_sleeper": "img/talk_sleeper.webp?v=0101n", "talk_tetsu": "img/talk_tetsu.webp?v=0101n", "talk_vanessa": "img/talk_vanessa.webp?v=0101n", "talk_xixi": "img/talk_xixi.webp?v=0101n", "talk_yue": "img/talk_yue.webp?v=0101n"};
 /* ============================================================
    1. 設定區：最常需要改的東西都在這裡
    ============================================================ */
@@ -453,7 +478,7 @@ const DEFAULT_LINES={
 /* 身分：目前用老闆密碼判定。串 Supabase 後改讀 profiles.role（只有後台能改），前端不可自行指定 */
 const ROLES={founder:{tag:'👑 老闆・創始人'}};
 const roleOf=e=>e.kind==='me'?(S.boss?'founder':''):(e.role||'');
-const FLOORS={1:{tag:'1F · 旗艦大廳',ch:'1F'},2:{tag:'2F · 心動盲盒交友',ch:'2F'},3:{tag:'3F · 星空大通鋪',ch:'3F'},4:{tag:'B1 · 包廂區',ch:'B1'},5:{tag:'B2 · 遊樂場',ch:'B2'},6:{tag:'B3 · 造型館',ch:'B3'},7:{tag:'4F · 珠寶金飾店',ch:'4F'}};
+const FLOORS={1:{tag:'1F · 旗艦大廳',ch:'1F'},2:{tag:'2F · 心動盲盒交友',ch:'2F'},3:{tag:'3F · 星空大通鋪',ch:'3F'},4:{tag:'B1 · 包廂區',ch:'B1'},5:{tag:'B2 · 遊樂場',ch:'B2'},6:{tag:'B3 · 造型館',ch:'B3'},7:{tag:'4F · 珠寶金飾店',ch:'4F'},8:{tag:'5F · 月光旅館',ch:'5F'},9:{tag:'旅館 · 客房',ch:'旅館'},10:{tag:'旅館 · 客房',ch:'旅館'},11:{tag:'旅館 · 客房',ch:'旅館'}};
 
 /* B2 遊樂場：每場體力、獎金、每晚領獎次數上限。免報名費、不下注，獎金固定由店家出 */
 const GAME={sta:10,cap:5,prize:{top:100,ride:80,dart:60},name:{top:'戰鬥陀螺',ride:'騎馬打仗',dart:'電子飛鏢'}};
@@ -828,17 +853,32 @@ function svgProp(k,p){return{
   capsule:`<g transform="translate(250,326)"><circle r="28" fill="#FF4DA6"/><path d="M-28 0a28 28 0 0 0 56 0z" fill="#fff4e4"/></g>`}[k]||''}
 
 const HEADX={slump:[24,14,24]};   // 姿勢 → 頭部旋轉、位移
+/* 親親用的側臉（面向右邊，左右相反時整個人翻面）：
+   原本正面的頭髮只留左半邊與頭頂，右邊讓出來給側臉；鼻子和嘟起來的嘴唇超出臉的輪廓 */
+const KCLIP='<clipPath id="kc"><path d="M-60-60H560V112H292V520H-60Z"/></clipPath>',kCut=s=>s?`<g clip-path="url(#kc)">${s}</g>`:'';
+/* 側臉時眼鏡改畫單邊鏡片，其餘髮飾、帽子、左耳環保留 */
+const gHat=L=>['glass','yue','shade'].includes(L.acc)||L.outfit==='n_reader'?'':svgAcc(L,false);
+function kissHead(L){const sk=SKINS[L.skin],h=L.hc,N=NL[L.outfit],lip=N?.lip||(L.boss?'#c2264f':'#e0567c'),gl=['glass','yue','shade'].includes(L.acc)||L.outfit==='n_reader';
+  const face=pa('M168 150Q168 76 252 74Q338 76 344 140Q345 156 340 168Q346 180 362 189Q364 197 349 200L352 224Q350 246 322 250Q276 258 228 246Q168 226 168 150Z',sk)
+    +`<ellipse cx="288" cy="212" rx="20" ry="11" fill="#ff7f9d" opacity=".85" stroke="none"/>`
+    +ln('M296 184Q309 196 325 185',LN,6.5,'stroke-linecap="round"')+ln('M318 190l6 7M325 185l8 4',LN,4.5,'stroke-linecap="round"')+ln('M298 156q14-8 28-1',shade(h,-.2),5,'stroke-linecap="round"')
+    +'<g transform="translate(348 213) scale(.86) translate(-347 -213)">'+pa('M346 203Q360 196 369 203Q374 209 364 213Q373 217 367 224Q357 231 346 224Q341 213 346 203Z',lip,'stroke-width="4"')+ln('M350 213h13',LN,3,'stroke-linecap="round"')+'</g>';
+  const side=pa('M246 70Q206 120 226 176Q240 218 218 252Q184 258 164 240Q142 170 166 108Q190 66 246 70Z',h)+ln('M214 104Q190 150 200 214',shade(h,-.25),4,'opacity=".7"');
+  const bang=pa('M196 84Q232 50 274 56Q350 62 351 142Q338 122 320 116Q322 130 312 143Q290 132 278 112Q250 128 216 128Q190 116 196 84Z',h)+ln('M212 88Q236 70 264 72',shade(h,.45),7,'stroke-linecap="round" opacity=".7"');
+  const g=gl?`<g fill="${L.acc==='shade'?'#2a2140':'rgba(255,255,255,.16)'}" stroke="${L.acc==='yue'?'#c08a2c':'#7a4a30'}" stroke-width="6"><ellipse cx="314" cy="186" rx="21" ry="26"/><path d="M293 182L214 174" fill="none"/></g>`:'';
+  return[face,side,bang,g]}
 function avatarSegments(L,pose,back,mood){
   const sitL=pose.startsWith('S-');if(sitL)pose=pose.slice(2);const up=pose==='bow'?[38,250,352]:null, hx=HEADX[pose], p=pose==='slump'?'sit':pose, seg=[], st=`stroke="${LN}" stroke-width="${LW}" stroke-linejoin="round"`;
   const add=(k,svg,t,tint)=>{if(k&&art(k))seg.push({im:art(k),t,tint});else if(svg)seg.push({svg,t})}; if(L.npc&&art('npc_'+L.npc)&&!back)return[{im:art('npc_'+L.npc)}];
   const F=L.fat||0,T=h=>({rot:up,head:h?hx:null,w:F?h?1+F*.32:1+F:0});   // fat：身形，0＝標準，0.36＝圓潤；身體加寬多、頭加寬少
    const headOnly=pose==='head';
-  const kg=KIGU[L.outfit];if(kg&&HATS.includes(L.acc))L={...L,acc:'none'};
-  if(!headOnly){ if(!back)kg?add('outfit_'+L.outfit+'_tail',kiguTail(L.outfit),T(0)):add('hair_'+L.hair+'_behind',svgHairBack(L),T(1),L.hc); add('',svgLegs(L,sitL?'sit':p),{w:F?1+F*.72:0}); const st2=sitL||p==='sit'||p==='book',ok_='outfit_'+L.outfit+(back?'_back':st2?'_sit':''); if(art(ok_)){const fr=FRONTP.includes(p)&&!back,A=svgBody(SLEEVE[L.outfit]?{...L,oc:SLEEVE[L.outfit],slv:SLEEVE[L.outfit]}:L,p,back,st2,'arms');if(!fr)add('',A,T(0));add(ok_,'',T(0));if(fr)add('',A,T(0))}else add('',svgBody(L,p,back,st2),T(0)); }
-  else if(!kg)add('hair_'+L.hair+'_behind',svgHairBack({...L,hair:['long','hime','wavy','half','n_sleeper'].includes(L.hair)?'bob':L.hair}),{},L.hc);
+  const kg=KIGU[L.outfit],ks=mood==='kiss'&&!kg&&!back;if(kg&&HATS.includes(L.acc))L={...L,acc:'none'};
+  if(!headOnly){ if(!back)kg?add('outfit_'+L.outfit+'_tail',kiguTail(L.outfit),T(0)):add('hair_'+L.hair+'_behind',ks?KCLIP+kCut(svgHairBack(L)):svgHairBack(L),T(1),L.hc); add('',svgLegs(L,sitL?'sit':p),{w:F?1+F*.72:0}); const st2=sitL||p==='sit'||p==='book',ok_='outfit_'+L.outfit+(back?'_back':st2?'_sit':''); if(art(ok_)){const fr=FRONTP.includes(p)&&!back,A=svgBody(SLEEVE[L.outfit]?{...L,oc:SLEEVE[L.outfit],slv:SLEEVE[L.outfit]}:L,p,back,st2,'arms');if(!fr)add('',A,T(0));add(ok_,'',T(0));if(fr)add('',A,T(0))}else add('',svgBody(L,p,back,st2),T(0)); }
+  else if(!kg){const B=svgHairBack({...L,hair:['long','hime','wavy','half','n_sleeper'].includes(L.hair)?'bob':L.hair});add('hair_'+L.hair+'_behind',ks?KCLIP+kCut(B):B,{},L.hc)}
+  if(ks){const[f,s,b,g]=kissHead(L);add('',f,T(1));add('',s+KCLIP+kCut(svgHairFront(L))+b+g+kCut(gHat(L)),T(1))}else{
   add('',svgHead(L),T(1));
-  if(back)kg?add('outfit_'+L.outfit+'_hood_back',kiguHood(L.outfit,1),T(1)):add('hair_'+L.hair+'_back',svgHairCap(L),T(1),L.hc); else {add('face_'+(mood==='blush'&&p==='toast'?'happy':mood||'normal'),(mood==='kiss'?`<clipPath id="kf"><ellipse cx="250" cy="165" rx="89" ry="82"/></clipPath><g clip-path="url(#kf)"><g transform="translate(44,3)">${svgFace(L,p,mood)}</g></g>`:svgFace(L,p,mood))+(F?ln('M232 243q18 9 36 0',shade(SKINS[L.skin],-.3),3.5,'stroke-linecap="round"'):''),T(1)); add('hair_'+L.hair+'_front',svgHairFront(L),T(1),L.hc);if(kg)add('outfit_'+L.outfit+'_hood',kiguHood(L.outfit),T(1));}
-  {const A=svgAcc(L,back);if(A)add('acc_'+L.acc+(back&&art('acc_'+L.acc+'_back')?'_back':''),A,T(1))}
+  if(back)kg?add('outfit_'+L.outfit+'_hood_back',kiguHood(L.outfit,1),T(1)):add('hair_'+L.hair+'_back',svgHairCap(L),T(1),L.hc); else {add('face_'+(mood==='blush'&&p==='toast'?'happy':mood||'normal'),(mood==='kiss'?`<clipPath id="kf"><ellipse cx="250" cy="165" rx="89" ry="82"/></clipPath><g clip-path="url(#kf)"><g transform="translate(44,3)">${svgFace(L,p,mood).replace(PUCK('#d9486f'),'').replace(PUCK('#c2264f'),'')}</g></g>`:svgFace(L,p,mood))+(F?ln('M232 243q18 9 36 0',shade(SKINS[L.skin],-.3),3.5,'stroke-linecap="round"'):''),T(1)); add('hair_'+L.hair+'_front',svgHairFront(L),T(1),L.hc);if(kg){add('outfit_'+L.outfit+'_hood',kiguHood(L.outfit),T(1));if(mood==='kiss')add('',pa('M344 203Q360 195 370 203Q375 209 365 213Q374 217 368 224Q358 231 346 224Q340 213 344 203Z','#e0567c','stroke-width="4"'),T(1))}}}
+  {const A=ks?'':svgAcc(L,back);if(A)add('acc_'+L.acc+(back&&art('acc_'+L.acc+'_back')?'_back':''),A,T(1))}
   if(!headOnly&&!back){const pr=pose==='toast'?(L.prop||'glass'):pose==='idle'||pose==='bow'||pose[0]==='w'&&pose!=='wave'?(L.prop==='flute'?'flute':''):L.prop==='book'?'book':''; if(pr)add('',svgProp(pr,pose),T(0));}
   const tf=t=>t?((t.w?`translate(${(250*(1-t.w)).toFixed(1)},0) scale(${t.w.toFixed(3)},1) `:'')+(t.rot?`rotate(${t.rot}) `:'')+(t.head?`translate(${t.head[1]},${t.head[2]}) rotate(${t.head[0]},250,250)`:'')):'';
   const out=[];for(const s of seg){ if(s.im)out.push(s); else{const g=`<g transform="${tf(s.t)}">${s.svg}</g>`,l=out[out.length-1];if(l&&l.svg)l.svg+=g;else out.push({svg:g})} }
@@ -1041,7 +1081,7 @@ if(WALKERS){let n=0;const C=[0,3,1,4,2,0,5,1,6,2,7,3],T={T:[['short','wolf','fad
   for(const[f,...L]of SIMS)for(const s of L){const[nm,t,...r]=s.split(' '),em=[...new Intl.Segmenter('en',{granularity:'grapheme'}).segment(r.pop())].map(x=>x.segment),[h,o,a]=T[t],i=n++;BOTS.push(mk('b'+(26+i),nm,f,lk(h[(i*3+f)%h.length],C[(i*5+f)%12],o[(i*2+f)%o.length],(i*3+1)%8,a[(i+f)%a.length],i%5===3?1:i%11===7?2:0,{badge:BADGES[i%7===2?8:i%7===4?9:i%9===1?10:i%6===5?4:0]}),t,r.join(' '),{pics:em,sim:1}))}}
 Object.entries({b20:16,b11:22,b6:19,b1:27}).forEach(([i,n])=>BOTS.find(b=>b.id===i).lv=n);
 /* NPC 頭銜：頭上小字、對話框名牌旁邊、好感度介面都會用到。full＝對話框裡的完整寫法 */
-const NPCT={drunk:'貓奴酒鬼',reader:'酷妹常客',clerk:'盲盒整理員',sleeper:'大通鋪睡神',dj:'駐店 DJ',coco:'髮型師',nina:'造型館店長',tetsu:'陀螺王',yue:'珠寶設計師',liuli:'試戴模特兒',momo:'遊樂場關主',barista:'首席調酒師',xixi:'老闆娘',sera:'Mirror 主舞',vanessa:'Mirror 副唱',claire:'Mirror 門面'},NPCF={tetsu:'阿澈（A-Che）'};
+const NPCT={drunk:'貓奴酒鬼',reader:'酷妹常客',clerk:'盲盒整理員',sleeper:'大通鋪睡神',dj:'駐店 DJ',coco:'髮型師',nina:'造型館店長',tetsu:'陀螺王',yue:'珠寶設計師',an:'旅館櫃檯',liuli:'試戴模特兒',momo:'遊樂場關主',barista:'首席調酒師',xixi:'老闆娘',sera:'Mirror 主舞',vanessa:'Mirror 副唱',claire:'Mirror 門面'},NPCF={tetsu:'阿澈（A-Che）'};
 const npc=(id,name,floor,look,x)=>({id,name,floor,look:look&&{...look,npc:id},kind:'npc',sub:NPCT[id]||'',full:NPCF[id]||'',...x});
 const NPCS=[
  npc('xixi','希希姊',1,BOSS_LOOK,{x:818,y:914,dir:1,title:'老闆娘',big:1.06,up:46}),
@@ -1053,6 +1093,7 @@ const NPCS=[
  npc('dj','Luna',1,npcLook('n_luna'),{x:1205,y:592,fix:1,dj:1}),
  npc('coco','Coco',6,npcLook('n_coco'),{fix:1}),npc('nina','Nina',6,npcLook('n_nina'),{fix:1}),
  npc('m1','',6,lk('bob',4,'gown','#2c2b6a','tiara'),{fix:1,man:'outfit_gown'}),npc('m2','',6,lk('short',1,'cheong','#a8324a'),{fix:1,man:'outfit_cheong'}),npc('m3','',6,lk('pony',0,'bomber','#7A2352','cap',0,{bot:'pleat'}),{fix:1,man:'outfit_bomber'}),npc('m4','',6,lk('wolf',5,'hoodie',0,'bunny',0,{bot:'leo'}),{fix:1,man:'bot_leo'}),
+ npc('an','安歌',8,lk('updo','#5a3a4a','suit','#33305f','none'),{fix:1}),
  npc('liuli','琉璃',7,lk('wavy','#dcd3ea','gown','#8fa9d8','tiara'),{fix:1}),
  npc('yue','阿玥',7,lk('updo','#2f2438','cheong','#155546','yue',0,{fat:.44}),{fix:1}),
  npc('tetsu','阿澈',5,npcLook('n_tetsu'),{fix:1}),
@@ -1431,7 +1472,7 @@ function initRooms(){const R=W[4].rooms,B=n=>BOTS.find(b=>b.id===n);
   [[1,'b14','free',['b15']],[3,'b16','pw',[]],[6,'b17','coin',['b18']]].forEach(([i,h,mode,gs])=>{R[i].st={host:h,hostName:B(h).name,mode,pw:'1234',fee:50};[h,...gs].forEach((id,n)=>{sitEnt(B(id),W[4].sits[i*10+1+n*2]);B(id).sitT=1e9})});
   if(S.myRoom&&S.myRoom.night===nightKey()&&!R[S.myRoom.i].st)R[S.myRoom.i].st=S.myRoom;else S.myRoom=null;roomGrid()}
 const roomOf=e=>{if(e.floor!==4)return null;return W[4].rooms.find(r=>inP(e.x,e.y-(e.sit?20:0),r.p))||null};
-const chanOf=e=>{const r=roomOf(e);return r?'r'+r.i:e.floor};
+const chanOf=e=>{if(e.floor>=9)return'h'+hrOf(e);const r=roomOf(e);return r?'r'+r.i:e.floor};
 
 /* ---------- 可走格與尋路 ---------- */
 const CELL=13;
@@ -1462,20 +1503,23 @@ let ents=[],parts=[],floor=1,ready=false,running=false,removed=new Set(),muted=n
 let cam={x:900,y:950,z:1,ox:0,oy:0},sway=0,partyUntil=0,partyBy=null,towerUntil=0,stageBow=0,portalLock=true,keys={},tick=0;
 /* ---------- 坐下 ---------- */
 const K=.78;                           // 人偶比例：數字越小，空間感越大
-const seatFree=(f,s)=>{const w=s.who&&ents.find(e=>e.id===s.who);return !w||w.sit!==s||removed.has(w.id)||S.blocked.some(b=>b.id===w.id)};
-const nearSeat=(f,x,y,d)=>{let b=null;for(const s of W[f].sits||[]){const k=Math.hypot(s.x-x,(s.y-y)*1.2);if(k<d&&seatFree(f,s)&&(s.room==null||allowed(s.room))){d=k;b=s}}return b};
+const seatFree=(f,s)=>{const w=s.who&&ents.find(e=>e.id===s.who);return !w||w.sit!==s||f>=9&&hrOf(w)!==me.hr||removed.has(w.id)||S.blocked.some(b=>b.id===w.id)};
+const nearSeat=(f,x,y,d)=>{let b=null;for(const s of W[f].sits||[]){const k=Math.hypot(s.x-x,(s.y-y)*1.2);if(k<d&&!s.lie&&!s.bath&&seatFree(f,s)&&(s.room==null||allowed(s.room))){d=k;b=s}}return b};
 function sitEnt(e,s){if(!seatFree(e.floor,s))return false;s.who=e.id;e.sit=s;e.gl={x:e.x,y:e.y,t:e.floor===floor&&running?.38:0};e.path=[];e.mov=e.back=false;e.run=false;e.x=s.x;e.y=s.y+(s.stool?31:27);e.dir=s.dir;e.act=null;return true}
-function standEnt(e){if(!e.sit)return;const s=e.sit;s.who=null;e.sit=null;const p=asBot(W[e.floor],e,()=>near(W[e.floor],s.x,s.y+34));if(p)[e.x,e.y]=p}
-const visible=e=>e.floor===floor&&!S.blocked.some(b=>b.id===e.id)&&!removed.has(e.id);
+function standEnt(e){if(!e.sit)return;const s=e.sit;if(s.who===e.id)s.who=null;e.sit=null;const p=asBot(W[e.floor],e,()=>near(W[e.floor],s.x,s.y+34));if(p)[e.x,e.y]=p}
+const visible=e=>e.floor===floor&&(floor<9||hrOf(e)===me.hr)&&!S.blocked.some(b=>b.id===e.id)&&!removed.has(e.id);
 function initEnts(){
   ents=[me,...NPCS,...BOTS];let i={};
   for(const e of ents){e.dir=e.dir||1;e.path=[];e.t=rnd(1,7);
     if(e.bed!=null){putBed(e,e.bed)}else if(e.kind==='bot'){const s=W[e.floor].seats,k=i[e.floor]=(i[e.floor]||0)+1,p=e.sim?pick(W[e.floor].cells):near(W[e.floor],...s[k%s.length]);[e.x,e.y]=p}}
-  const c=NPCS.find(n=>n.id==='clerk');[c.x,c.y]=W[2].clerk;{const n=id=>NPCS.find(n=>n.id===id);['m1','m2','m3','m4'].forEach((k,i)=>[n(k).x,n(k).y]=W[6].man[i]);['coco','nina'].forEach((k,i)=>[n(k).x,n(k).y]=W[6].np[i]);[n('yue').x,n('yue').y]=W[7].np[0];[n('liuli').x,n('liuli').y]=W[7].np[1]}{const q=id=>NPCS.find(n=>n.id===id),m=q('momo'),A=q('pairA'),B=q('pairB');[m.x,m.y]=W[5].momo;{const k=q('tetsu');[k.x,k.y]=W[5].tet}[A.x,A.y]=W[5].ride[0];[B.x,B.y]=W[5].ride[1];sitEnt(BOTS.find(b=>b.id==='b22'),W[5].sits[0]);sitEnt(BOTS.find(b=>b.id==='b23'),W[5].sits[2])}for(const n of NPCS)if(n.sitAt)sitEnt(n,W[1].sits.find(s=>s.id===n.sitAt));sitEnt(BOTS[0],W[1].sits[1]);sitEnt(BOTS[3],W[1].sits[23]);sitEnt(BOTS[6],W[2].sits[2]);for(const b of BOTS)if(b.sit)b.sitT=rnd(20,50);initRooms()
+  const c=NPCS.find(n=>n.id==='clerk');[c.x,c.y]=W[2].clerk;{const n=id=>NPCS.find(n=>n.id===id);['m1','m2','m3','m4'].forEach((k,i)=>[n(k).x,n(k).y]=W[6].man[i]);['coco','nina'].forEach((k,i)=>[n(k).x,n(k).y]=W[6].np[i]);[n('yue').x,n('yue').y]=W[7].np[0];[n('liuli').x,n('liuli').y]=W[7].np[1];[n('an').x,n('an').y]=W[8].an}{const q=id=>NPCS.find(n=>n.id===id),m=q('momo'),A=q('pairA'),B=q('pairB');[m.x,m.y]=W[5].momo;{const k=q('tetsu');[k.x,k.y]=W[5].tet}[A.x,A.y]=W[5].ride[0];[B.x,B.y]=W[5].ride[1];sitEnt(BOTS.find(b=>b.id==='b22'),W[5].sits[0]);sitEnt(BOTS.find(b=>b.id==='b23'),W[5].sits[2])}for(const n of NPCS)if(n.sitAt)sitEnt(n,W[1].sits.find(s=>s.id===n.sitAt));sitEnt(BOTS[0],W[1].sits[1]);sitEnt(BOTS[3],W[1].sits[23]);sitEnt(BOTS[6],W[2].sits[2]);for(const b of BOTS)if(b.sit)b.sitT=rnd(20,50);initRooms()
 }
 function putBed(e,i){const b=W[3].beds[i];e.bed=i;e.floor=3;e.x=b.head[0];e.y=b.y;b.who=e.id}
-function resize(){DPR=Math.min(devicePixelRatio||1,2);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR}
-const zoom=()=>(VH>VW?VW/520:Math.max(VH/1000,VW/2000))*cam.z;
+/* iPhone 主畫面版：系統給網頁的高度會少掉狀態列那一截，畫面最下面就空一條。
+   量得到差距時，場景往下補滿，下方按鈕也往下移；一般瀏覽器差距是 0，不受影響 */
+const gapPx=()=>{const d=navigator.standalone===true&&innerHeight>innerWidth?screen.height-innerHeight:0;return d>=20&&d<=90?d:0};
+function resize(){DPR=Math.min(devicePixelRatio||1,2);const gp=gapPx(),R=document.documentElement;R.style.setProperty('--gap',gp+'px');R.classList.toggle('gap',gp>0);VW=innerWidth;VH=innerHeight+gp;cv.style.height=VH+'px';cv.width=VW*DPR;cv.height=VH*DPR}
+const zoom=()=>(floor>=9?Math.min(VW/690,VH/820):VH>VW?VW/520:Math.max(VH/1000,VW/2000))*cam.z;
 const toWorld=(x,y)=>{const z=zoom();return[(x-VW/2)/z+cam.x+cam.ox,(y-VH/2)/z+cam.y+cam.oy]};
 const say=(e,t)=>{e.bub=t;e.bubT=clamp(2.6+t.length*.12,3,7)};
 const act=(e,a,t=2.6)=>{e.act=a;e.actT=t};
@@ -1515,7 +1559,7 @@ function update(dt){
     const kx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),ky=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0),tired=S.sta<=0&&!me.ghost,run=(me.run||keys.Shift)&&S.sta>9||me.ghost;const sp=(tired?125:run?320:S.sta<=9?150:175);
     if(kx||ky){if(me.sit)standEnt(me);me.path=[];me.todo=null;const n=Math.hypot(kx,ky),dx=kx/n*sp*dt,dy=ky/n*sp*dt*.8;if(free(F,me.x+dx,me.y+dy)){me.x+=dx;me.y+=dy}else if(free(F,me.x+dx,me.y))me.x+=dx;else if(free(F,me.x,me.y+dy))me.y+=dy;if(Math.abs(kx)>.15)me.dir=kx>0?1:-1;me.back=ky<-.3;mv=me.mov=true;me.keyed=true}
     else{if(me.keyed){me.keyed=false;me.back=false;me.mov=false}const had=me.path.length;moveAlong(me,sp,dt);mv=me.mov;if(had&&!me.path.length){me.run=false;const t=me.todo;me.todo=null;if(t)t()}}
-    if(mv){me.act=null;cam.ox*=.9;cam.oy*=.9;if(!me.ghost)useSta(dt*(run?.55:.18))} else if(!me.ghost){if(me.act==='dance')useSta(dt*.9);else if((idleT+=dt)>=60){idleT-=60;useSta(1)}}   // 站著、坐著也會慢慢累，一分鐘 1 點；睡覺和夢遊不扣
+    if(mv){me.act=null;cam.ox*=.9;cam.oy*=.9;if(!me.ghost)useSta(dt*(run?.55:.18))} else if(!me.ghost&&!lying(me)&&!bathing(me)){if(me.act==='dance')useSta(dt*.9);else if((idleT+=dt)>=60){idleT-=60;useSta(1)}}   // 站著、坐著也會慢慢累，一分鐘 1 點；睡覺和夢遊不扣
     let on=false;for(const p of F.portals)if(((me.x-p.x)/54)**2+((me.y-p.y)/30)**2<1){on=true;if(!portalLock)goFloor(p.to)}if(!on)portalLock=false;
   }
   // 其他玩家
@@ -1549,12 +1593,12 @@ function drawEnt(g,e){
   let L=e.look,[pose,mood]=poseOf(e),x=e.x,y=e.y-(e.up||0),rot=0,flip=e.dir<0,back=e.back&&e.mov,big=e.big||(isBossL(L)?1.06:1),sy=1;
   let sx=1;if(e.stg!=null&&e.dn){const d=e.dn;if(stageBow>0){pose='bow';mood='closed'}else{pose=d.p;mood=pose==='heart'?'blush':'open';flip=d.f;y-=Math.abs(Math.sin(d.b*Math.PI))*7;rot=Math.sin(d.b*Math.PI)*.055;sy=1-.06*Math.exp(-d.fr*7);if(d.turn){sx=Math.cos(d.fr*6.283);back=sx<0;sx=Math.max(.12,Math.abs(sx))}}}
   if(e.dj){y-=Math.abs(Math.sin(tick*5))*5;rot=Math.sin(tick*2.5)*.05;pose=(tick*2.5|0)%4===3?'wave':'idle'}
-  if(e.bed!=null)return drawSleeper(g,e);
+  if(e.bed!=null)return drawSleeper(g,e);if(lying(e)||bathing(e))return drawLie(g,e);
   if(e.mov)y-=Math.abs(Math.sin(tick*(e.run?14:9)))*5;
   if(e.act==='dance'){y-=Math.abs(Math.sin(tick*7))*10;rot=Math.sin(tick*7)*.12;flip=(tick*1.7|0)%2>0}
   if(e.act==='spin'){flip=Math.sin(tick*9)<0;sy=1}
   if(!e.mov&&!e.act&&!e.pose&&e.stg==null)sy=1+Math.sin(tick*2.1+(e.t0||0))*.008;
-  {const D=duoOn(e);if(D){const q=duoDraw(D,e);flip=q.s<0;rot=q.rot;y-=q.up;sy=1}}
+  {const D=duoOn(e);if(D){const q=duoDraw(D,e);flip=q.s<0;rot=q.rot;y+=q.dy-q.up;x+=q.dx;sy=1}}
   const boss=roleOf(e)==='founder';
   g.save();g.translate(e.x,e.y);g.scale(K,K);g.translate(-e.x,-e.y);
   if(e.ghost)g.globalAlpha=.62+Math.sin(tick*3)*.1; else if(!e.bar&&!e.dj&&!e.sit){g.fillStyle='rgba(8,4,12,.42)';g.beginPath();g.ellipse(e.x,e.y,32*big,12*big,0,0,7);g.fill()}
@@ -1606,12 +1650,13 @@ function render(){
   if(F.lamps)F.lamps.forEach(([x,y],i)=>glow(g,x,y,60,'rgba(255,190,100,.5)',.5+Math.sin(tick*5+i*2)*.12));
   for(const p of F.portals){const k=(tick*.6)%1;g.save();g.lineWidth=5;g.strokeStyle='#F4C97A';g.shadowColor='#FF4DA6';g.shadowBlur=20;g.beginPath();g.ellipse(p.x,p.y,54,27,0,0,7);g.stroke();g.globalAlpha=1-k;g.strokeStyle='#FF8cc6';g.beginPath();g.ellipse(p.x,p.y-k*56,54-k*8,27-k*4,0,0,7);g.stroke();g.restore();glow(g,p.x,p.y,100,'rgba(255,120,190,.75)',.7,.5);g.save();g.globalCompositeOperation='lighter';const q=g.createLinearGradient(0,p.y+26,0,p.y-150);q.addColorStop(0,'rgba(255,170,215,.34)');q.addColorStop(1,'rgba(255,170,215,0)');g.fillStyle=q;g.beginPath();g.moveTo(p.x-52,p.y-150);g.lineTo(p.x-52,p.y);g.ellipse(p.x,p.y,52,26,0,Math.PI,0,true);g.lineTo(p.x+52,p.y-150);g.fill();g.restore()}
   if(me.path.length&&!me.keyed){const[x,y]=me.path[me.path.length-1];g.strokeStyle='rgba(255,231,176,.9)';g.lineWidth=3;g.beginPath();g.ellipse(x,y,16+Math.sin(tick*8)*4,8+Math.sin(tick*8)*2,0,0,7);g.stroke()}
-  if(!me.sit&&me.bed==null&&!me.ghost)for(const s of F.sits||[])if(Math.hypot(s.x-me.x,s.y-me.y)<170&&seatFree(floor,s)&&(s.room==null||allowed(s.room))){g.save();g.globalAlpha=.55+Math.sin(tick*4)*.25;g.strokeStyle='#ffe7b0';g.fillStyle='rgba(255,231,176,.25)';g.lineWidth=3;g.beginPath();g.ellipse(s.x,s.y,17,9,0,0,7);g.fill();g.stroke();g.restore()}
+  if(!me.sit&&me.bed==null&&!me.ghost)for(const s of F.sits||[])if(!s.lie&&!s.bath&&Math.hypot(s.x-me.x,s.y-me.y)<170&&seatFree(floor,s)&&(s.room==null||allowed(s.room))){g.save();g.globalAlpha=.55+Math.sin(tick*4)*.25;g.strokeStyle='#ffe7b0';g.fillStyle='rgba(255,231,176,.25)';g.lineWidth=3;g.beginPath();g.ellipse(s.x,s.y,17,9,0,0,7);g.fill();g.stroke();g.restore()}
   const list=ents.filter(visible);if(body&&floor===3)list.push(body);list.sort((a,b)=>a.y-b.y);
   for(const e of list)drawEnt(g,e);
   if(party){g.fillStyle='rgba(12,5,22,.52)';g.fillRect(-800,-800,F.w+1600,F.h+1600);drawScreen(g);glow(g,2165,525,420,'rgba(255,200,110,.5)');glow(g,902,798,300,'rgba(255,205,110,.8)');glow(g,1610,250,360,'rgba(255,77,166,.6)');glow(g,me.x,me.y-60,240,'rgba(255,190,220,.35)')}
   for(const p of parts){g.save();g.globalAlpha=Math.min(1,p.l*1.6);g.translate(p.x,p.y);if(p.k==='gold'){g.rotate(p.r+tick*3);g.scale(1,Math.sin(tick*5+p.r));g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66)}else if(p.k==='coin'){g.scale(Math.cos(tick*12+p.s),1);g.fillStyle='#F4C97A';g.strokeStyle='#8a5a1e';g.lineWidth=2;g.beginPath();g.arc(0,0,p.s,0,7);g.fill();g.stroke()}else if(p.k==='sta'){}else{g.font=p.s+'px sans-serif';g.textAlign='center';g.fillText(p.ch,0,0)}g.restore()}
   // 名牌與對話泡泡（以螢幕像素繪製，縮放時字級不變）
+  if(floor>=9)htLight(g);
   g.setTransform(DPR,0,0,DPR,0,0);const zz=zoom(),X=x=>(x-cam.x-cam.ox)*zz+VW/2,Y=y=>(y-cam.y-cam.oy)*zz+VH/2,FT='"PingFang TC","Noto Sans TC",sans-serif';
   const pillT=(t,x,y,bg,fg,fs=12,bd)=>{g.font=`600 ${fs}px ${FT}`;const w=g.measureText(t).width+14;g.fillStyle=bg;g.beginPath();g.roundRect(x-w/2,y-fs*.8-4,w,fs+9,9);g.fill();if(bd){g.strokeStyle=bd;g.lineWidth=1.2;g.stroke()}g.fillStyle=fg;g.fillText(t,x,y+1);return fs+12};
   // 創始人專屬名牌：雙層金框、流光、兩側星芒
@@ -1627,14 +1672,14 @@ function render(){
   if(floor===1){const y=Y(Math.min(...STARS.map(e=>e.y))-190*K)-(GROUP.ids.some(i=>qMark[i])?74:44);groupSign(g,X(1516),y>20?Math.max(y,96):y)}   // 不被上方資訊列蓋住
   if(floor===1)pillT('香檳塔 ▼',X(TOWER_TAG[0]),Y(TOWER_TAG[1])+Math.sin(tick*3)*3,'#F4C97A','#33200a',12,'#fff3d6');
   if(F.put)pillT(S.capsule?'我的自介扭蛋 ▼':'在這裡投入自介 ▼',X(F.put.x),Y(F.put.y)+Math.sin(tick*3)*4,'#F4C97A','#33200a',14,'#fff3d6');
-  pillT('電梯 ▼',X(F.lift.tag[0]),Y(F.lift.tag[1])+Math.sin(tick*3)*4,'#F4C97A','#33200a',14,'#fff3d6');
+  if(F.lift)pillT('電梯 ▼',X(F.lift.tag[0]),Y(F.lift.tag[1])+Math.sin(tick*3)*4,'#F4C97A','#33200a',14,'#fff3d6');
   for(const p of F.portals)pillT(p.t,X(p.x),Y(p.y+58),'rgba(122,35,82,.92)','#fff3d6',13,'#F4C97A');
   
   if(F.rooms)for(const r of F.rooms){const n=inRoom(r.i).length,s=r.st,my=S.myRoom?.i===r.i,t=!s?`空房 ${fmt(roomPrice())} 幣`:(my?'我的包廂':s.mode==='free'?'免費入場':s.mode==='pw'?'🔒 密碼':`入場 ${fmt(s.fee)} 幣`)+` ${n}/${ROOM_MAX}`;pillT(r.n+'｜'+t,X(r.tag[0]),Y(r.tag[1]),my?'#F4C97A':s?'rgba(122,35,82,.94)':'rgba(24,18,32,.86)',my?'#33200a':s?'#fff3d6':'#d8cfe0',12,my||s?'#F4C97A':'rgba(245,240,230,.3)')}
-  for(const e of list.slice().sort((a,b)=>(a.id==='xixi')-(b.id==='xixi'))){const bed=e.bed!=null,sx=(e.kind==='comp'?tagOff(e):0)+X(bed?W[3].beds[e.bed].head[0]:e.x),top=bed?W[3].beds[e.bed].head[1]-(awake(e)?122:76):e.y-(e.up||0)-(e.sit?172:182*(e.big||1))*K;let y=Y(top);if(sx<-120||sx>VW+120||y<-60||y>VH+200)continue;
+  for(const e of list.slice().sort((a,b)=>(a.id==='xixi')-(b.id==='xixi'))){const bed=e.bed!=null,sx=(e.kind==='comp'?tagOff(e):0)+X(bed?W[3].beds[e.bed].head[0]:e.x),top=bed?W[3].beds[e.bed].head[1]-(awake(e)?122:76):lying(e)||bathing(e)?e.sit.hy-(bathing(e)?84:66):e.y-(e.up||0)-(e.sit?172:182*(e.big||1))*K;let y=Y(top);if(sx<-120||sx>VW+120||y<-60||y>VH+200)continue;
     if((bed||e.zzz)&&!awake(e))zzz(g,sx+26*zz*1.4,y+20*zz,Math.max(.7,zz));
     if(e.pair)continue;if(e.man){const m=M(e.man);if(m)pillT(`${m.name}・${(S.own||[]).includes(m.id)?'已擁有':fmt(m.price)+' 幣'}`,sx,y,'rgba(24,18,32,.82)','#ffe7b8',11,'#F4C97A');continue}
-    if((!e.bar||e.bub)&&(e.bub||!duoOn(e))){const boss=roleOf(e)==='founder';if(boss&&isBossL(e.look))y-=hostPlate(g,e.name,'老闆娘',sx,y,FT);else if(boss){y-=plate(e.name,sx,y)}else if(e.id==='xixi')y-=hostPlate(g,e.name,e.title,sx,y,FT);else y-=pillT(e.name,sx,y,e===me?'rgba(255,77,166,.9)':e.kind==='comp'?'rgba(150,34,88,.92)':e.kind==='npc'?'rgba(60,36,20,.86)':e.real?'rgba(18,84,58,.92)':'rgba(24,18,32,.76)',e===me?'#2a0b1e':e.kind==='npc'?'#F4C97A':'#F5F0E6',12,e===me?lvFrame(myLv()):e.kind==='bot'?lvFrame(botLv(e)):null);if(!boss&&e.title&&e.id!=='xixi')y-=pillT(e.title,sx,y,'#F4C97A','#33200a',11);const bd=e.stg!=null?'':e.look?.badge||(e.title?'':e.sub);if(bd&&!e.bub){g.font=`600 10.5px ${FT}`;g.lineWidth=3;g.lineJoin='round';g.strokeStyle='rgba(16,8,22,.75)';g.strokeText(bd,sx,y+3);g.fillStyle='#fff';g.fillText(bd,sx,y+3);y-=15}}
+    if((!e.bar||e.bub)&&(e.bub||!duoOn(e)&&!lying(e)&&!bathing(e))){const boss=roleOf(e)==='founder';if(boss&&isBossL(e.look))y-=hostPlate(g,e.name,'老闆娘',sx,y,FT);else if(boss){y-=plate(e.name,sx,y)}else if(e.id==='xixi')y-=hostPlate(g,e.name,e.title,sx,y,FT);else y-=pillT(e.name,sx,y,e===me?'rgba(255,77,166,.9)':e.kind==='comp'?'rgba(150,34,88,.92)':e.kind==='npc'?'rgba(60,36,20,.86)':e.real?'rgba(18,84,58,.92)':'rgba(24,18,32,.76)',e===me?'#2a0b1e':e.kind==='npc'?'#F4C97A':'#F5F0E6',12,e===me?lvFrame(myLv()):e.kind==='bot'?lvFrame(botLv(e)):null);if(!boss&&e.title&&e.id!=='xixi')y-=pillT(e.title,sx,y,'#F4C97A','#33200a',11);const bd=e.stg!=null?'':e.look?.badge||(e.title?'':e.sub);if(bd&&!e.bub){g.font=`600 10.5px ${FT}`;g.lineWidth=3;g.lineJoin='round';g.strokeStyle='rgba(16,8,22,.75)';g.strokeText(bd,sx,y+3);g.fillStyle='#fff';g.fillText(bd,sx,y+3);y-=15}}
     if(!e.bub&&(e.kind==='npc'||e.own)&&qMark[e.npc||e.id])qDraw(g,e.npc||e.id,sx,e.bar?Y(e.y-172)-24:y+6,FT);
     const rm=e.bub&&e!==me&&roomOf(e),bub=rm&&rm!==roomOf(me)?'🔒 …':e.bub;
     if(e.bub){g.font=`500 13px ${FT}`;const ls=[];let l='';for(const c of bub){if(g.measureText(l+c).width>164){ls.push(l);l=''}l+=c}ls.push(l);const w=Math.max(...ls.map(t=>g.measureText(t).width))+22,h=ls.length*18+13,bx=clamp(sx-w/2,6,VW-w-6),by=y-h-3;g.fillStyle='#fff8ee';g.beginPath();g.roundRect(bx,by,w,h,12);g.fill();g.beginPath();g.moveTo(sx-6,by+h-1);g.lineTo(sx+6,by+h-1);g.lineTo(sx,by+h+7);g.fill();g.fillStyle='#3d2433';ls.forEach((t,i)=>g.fillText(t,bx+w/2,by+19+i*18))} }
@@ -1642,10 +1687,10 @@ function render(){
   for(const p of parts)if(p.k==='sta'){const x=X(p.x),y=Y(p.y);g.save();g.globalAlpha=Math.min(1,p.l*2);g.font=`800 17px ${FT}`;const w=g.measureText(p.ch).width+20;g.fillStyle='rgba(16,8,22,.86)';g.strokeStyle=p.c;g.lineWidth=1.6;g.beginPath();g.roundRect(x-w/2,y-18,w,26,13);g.fill();g.stroke();g.fillStyle=p.c;g.fillText(p.ch,x,y+1);g.restore()}
 }
 let lastT=0;function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;if(running){update(dt);render()}}   // 先排下一格，單一錯誤不會讓畫面停住
-async function loadWorld(){loadUI(.03);await loadArt();loadUI(.08);BGI=art('scene_1F')||await loadBG(p=>loadUI(.08+p*.72));loadUI(.84);const rest=()=>new Promise(r=>setTimeout(r,16));await rest();W[1]=build1();loadUI(.9);await rest();W[2]=build2();W[3]=build3();W[4]=build4();W[5]=build5();W[6]=build6();W[7]=build7();
-  for(const f of[2,3,4,5,6,7]){const s=art('scene_'+FLOORS[f].ch);if(s){const g=W[f].bg.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W[f].w,W[f].h);g.drawImage(s,0,0,W[f].w,W[f].h)}}
-  for(const[f,u,v]of[[2,1200,1440],[3,1110,1500],[4,5,985],[5,815,3],[6,420,950],[7,400,900]]){const F=W[f];putLift(F,F.bg.getContext('2d'),...F.P(u,v),FLOORS[f].ch)}putLift(W[1],W[1].bg.getContext('2d'),1518,1118,'1F');
-  for(const f of[1,2,3,4,5,6,7]){const F=W[f];mkGrid(F);for(const o of F.occ){let p=o.poly||o.p;if(o.rect){const[x,y,w,h]=o.rect;o.bb=[x,y,x+w,y+h]}else o.bb=[Math.min(...p.map(a=>a[0])),Math.min(...p.map(a=>a[1])),Math.max(...p.map(a=>a[0])),Math.max(...p.map(a=>a[1]))];const[x0,y0,x1,y1]=o.bb;
+async function loadWorld(){loadUI(.03);await loadArt();loadUI(.08);BGI=art('scene_1F')||await loadBG(p=>loadUI(.08+p*.72));loadUI(.84);const rest=()=>new Promise(r=>setTimeout(r,16));await rest();W[1]=build1();loadUI(.9);await rest();W[2]=build2();W[3]=build3();W[4]=build4();W[5]=build5();W[6]=build6();W[7]=build7();await rest();W[8]=build8();for(let t=0;t<3;t++)W[9+t]=buildRoom(t);
+  for(const f of[2,3,4,5,6,7,8]){const s=art('scene_'+FLOORS[f].ch);if(s){const g=W[f].bg.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W[f].w,W[f].h);g.drawImage(s,0,0,W[f].w,W[f].h)}}
+  for(const[f,u,v]of[[2,1200,1440],[3,1110,1500],[4,5,985],[5,815,3],[6,420,950],[7,400,900],[8,300,820]]){const F=W[f];putLift(F,F.bg.getContext('2d'),...F.P(u,v),FLOORS[f].ch)}putLift(W[1],W[1].bg.getContext('2d'),1518,1118,'1F');
+  for(const f of[1,2,3,4,5,6,7,8,9,10,11]){const F=W[f];mkGrid(F);for(const o of F.occ){let p=o.poly||o.p;if(o.rect){const[x,y,w,h]=o.rect;o.bb=[x,y,x+w,y+h]}else o.bb=[Math.min(...p.map(a=>a[0])),Math.min(...p.map(a=>a[1])),Math.max(...p.map(a=>a[0])),Math.max(...p.map(a=>a[1]))];const[x0,y0,x1,y1]=o.bb;
     if(o.img2)o.draw=g=>g.drawImage(o.img2,x0,y0);else{const[c,q]=mkCanvas(Math.ceil(x1-x0),Math.ceil(y1-y0));if(o.cutK){q.translate(-x0,-y0);cut(q,o.cutK,(x0+x1)/2,y1,o.s);if(f>1&&art('scene_'+FLOORS[f].ch)){q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-in';q.drawImage(F.bg,-x0,-y0)}}else{q.translate(-x0,-y0);path(q,p);q.clip();q.drawImage(F.bg,0,0)}o.draw=g=>g.drawImage(c,x0,y0)}}}
   [...BOTS,...NPCS,me].forEach(e=>e.t0=rnd(0,4));initEnts();ready=true;simShow();loadUI(1);loadTalk();if(LOAD.want){LOAD.want=false;enter()}}
 
@@ -1732,19 +1777,19 @@ const mq=[];let mqBusy=false;
 function marquee(t,boss){mq.push([t,boss]);if(!mqBusy)nextMq()}
 function nextMq(){const el=$('#marq'),n=mq.shift();if(!n){mqBusy=false;el.hidden=true;return}mqBusy=true;el.hidden=false;el.className=n[1]?'boss':'';const s=document.createElement('span');s.textContent=n[0];el.replaceChildren(s);setTimeout(nextMq,n[1]?5600:9000)}
 /* 公告事件跨樓層；聊天只在同樓層 */
-Net.on('local:announce',p=>{marquee(p.text,p.boss);new Set([1,2,3,4,5,6,7,...Object.keys(logs).map(k=>+k||k)]).forEach(f=>log(f,null,p.text))});
+Net.on('local:announce',p=>{marquee(p.text,p.boss);new Set([1,2,3,4,5,6,7,8,...Object.keys(logs).map(k=>+k||k)]).forEach(f=>log(f,null,p.text))});
 const announce=(text,boss)=>Net.send('announce',{text,boss});
 
 /* ---------- HUD ---------- */
-function hud(){if(!me.look)return;$('#hName').textContent=S.profile?.name||'';$('#hCoin').innerHTML=COIN+fmt(S.coins);const s=Math.ceil(S.sta);$('#hSta').textContent='體力 '+s+' / 100';$('#hBar span').style.width=s+'%';$('#hBar').className='bar'+(s<20?' low':'');
-  lvHud();$('#hLoc').textContent='📍 '+(roomOf(me)?`B1 · ${roomOf(me).n}包廂`:FLOORS[floor].tag);{const h=$('#hOn');h.innerHTML=`<i class="nd ${NET.st}"></i>`+(realOn()?'營業中':NET.st==='wait'||NET.st==='re'?'連線中':'未連線');h.setAttribute('aria-label',NETT[NET.st]+'，看在線名單')}}
-function hudIcons(){$('#bMus').innerHTML=ic('music');$('#bMus').classList.toggle('off',!S.set.music);$('#bMus').setAttribute('aria-pressed',S.set.music)}
+function hud(){if(!me.look)return;$('#hName').textContent=S.profile?.name||'';$('#hCoin').innerHTML=COIN+fmt(S.coins);const s=Math.ceil(S.sta);$('#hSta').textContent='體力 '+s;$('#hBar span').style.width=s+'%';$('#hBar').className='bar'+(s<20?' low':'');
+  lvHud();{const h=$('#hOn'),t=(roomOf(me)?`B1 · ${roomOf(me).n}包廂`:floor>=9?'旅館 · '+htName():FLOORS[floor].tag).replace(' · ',' ');$('#hLoc').textContent=t;$('.nd',h).className='nd '+NET.st;h.setAttribute('aria-label',t+'，'+NETT[NET.st]+'，看在店裡的人')}}
+function hudIcons(){}   // 音樂開關只在系統設定裡
 /* 頭像：S.profile.avatar 有圖用圖，沒有就用人偶。與自介的 3 張照片互相獨立 */
 function faceInto(el,P){if(P?.avatar){const i=new Image();i.alt='';i.src=P.avatar;el.replaceChildren(i)}else mountAv(el,S.look,{head:1})}
 function hudAv(){faceInto($('#hAv'),S.profile)}
 /* 體力低於 10 跳通知：每掉下去一次只跳一次，回到 15 以上才重新計算；正在看視窗、對話、打字、睡覺時先等一下 */
 let lowWarn=false;
-function lowCheck(){if(!running||!S.tutorial)return;if(S.sta>=15)lowWarn=false;if(lowWarn||S.sta>9||sheetEl||$('#talk')||warping||me.bed!=null||me.ghost||duoOn(me)||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||''))return;lowWarn=true;Snd.play('tap');
+function lowCheck(){if(!running||!S.tutorial)return;if(S.sta>=15)lowWarn=false;if(lowWarn||S.sta>9||sheetEl||$('#talk')||warping||lying(me)||bathing(me)||me.bed!=null||me.ghost||duoOn(me)||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||''))return;lowWarn=true;Snd.play('tap');
   const b=sheet('😮‍💨 體力不足',`<p style="font-size:18px">現在體力低於 10，走路大不如前了。</p><p class="mut">走路會變慢，也跑不動。吃點喝點，或睡一下就會恢復。${S.coins<200&&S.relief!==nightKey()?'<br>月光幣不夠的話，去櫃檯找希希姊，她今晚請妳吃毛豆。':''}</p><div class="row2"><button class="b" data-l="bar">🍸 去吧台</button><button class="b" data-l="bed">🛏️ 去睡一下</button></div><button class="b o w" data-x>晚點再說</button>`);
   on(b,'[data-l]',x=>{closeSheet();const bar=x.dataset.l==='bar',f=bar?1:3,go=()=>{if(floor!==f)return;if(bar){const h=W[1].hot.find(h=>h.id==='bar');walkDo(h.at,()=>openMenu('小點'),false)}else{const i=W[3].beds.findIndex(b=>!b.who);i<0?toast('大通鋪現在滿了，等一下再來'):bedAsk(i)}};if(floor===f)go();else{goFloor(f);setTimeout(go,800)}})}
 setInterval(lowCheck,1000);
@@ -1774,7 +1819,7 @@ const dmAt=e=>e.bed!=null?'睡覺中':removed.has(e.id)?'已離場':'在 '+FLOOR
 function setCh(c,id){ch=c;if(c==='dm'){dmId=id||(dmIds().includes(dmId)?dmId:dmIds()[0])||null;if(dmId&&S.dmN)S.dmN[dmId]=0;save()}$('#log').classList.remove('open');$('#log').hidden=c==='dm';$('#dm').hidden=c!=='dm';$('#chat').classList.toggle('big',c==='dm');chUI();c==='dm'?drawDm():drawLog()}
 /* 收起展開的聊天面板，避免蓋住場景按鈕 */
 function chFold(){if($('#chat').classList.contains('big'))setCh('pub')}
-function chUI(){const r=running&&roomOf(me),n=dmNew(),q=c=>$(`[data-ch=${c}]`);q('pub').innerHTML=`公頻<small>${r?r.n+'包廂':FLOORS[floor].ch}</small>`;q('dm').innerHTML=`私訊${n?`<em>${n>9?'9+':n}</em>`:''}`;for(const c of['pub','dm']){q(c).classList.toggle('on',c===ch);q(c).setAttribute('aria-pressed',c===ch)}
+function chUI(){const r=running&&roomOf(me),n=dmNew(),q=c=>$(`[data-ch=${c}]`);q('pub').innerHTML=`${floor>=9?'房間':'公頻'}<small>${r?r.n+'包廂':floor>=9?me.hr:FLOORS[floor].ch}</small>`;q('dm').innerHTML=`私訊${n?`<em>${n>9?'9+':n}</em>`:''}`;for(const c of['pub','dm']){q(c).classList.toggle('on',c===ch);q(c).setAttribute('aria-pressed',c===ch)}
   $('#msg').placeholder=ch==='dm'?(dmId?`私訊 ${dmWho(dmId).name}`:'先選一個人'):r?`只跟${r.n}包廂的人說`:'跟大家說點什麼'}
 $$('[data-ch]').forEach(x=>x.onclick=()=>{Snd.play('tap');const c=x.dataset.ch;c===ch?c==='pub'?logOpen(!$('#log').classList.contains('open')):setCh('pub'):setCh(c)});
 function drawDm(){const d=$('#dm'),ids=dmIds(),e=dmId&&dmWho(dmId),L=e&&S.dms[dmId]||[];d.dataset.id=dmId||'';d.innerHTML=`<div class="dms"><button data-add aria-label="找人私訊"><i class="av plus">＋</i><span>找人</span></button>${ids.map(i=>{const p=dmWho(i),n=(S.dmN||{})[i]||0;return`<button data-id="${i}" class="${i===dmId?'on':''}">${av(p.look,{head:1})}<span>${esc(p.name)}</span>${n?`<em>${n}</em>`:''}</button>`}).join('')}</div>
@@ -1791,7 +1836,7 @@ Net.on('local:chat',p=>{const t=(p.ghost?'👻 ':'')+p.text;say(me,t);log(p.floo
 
 /* ---------- 換樓層 ---------- */
 let warping=false;
-function goFloor(f,at){if(warping)return;warping=true;Snd.play('lift');me.path=[];me.todo=null;$('#fade').style.opacity=1;setTimeout(()=>{standEnt(me);const from=me.floor;floor=me.floor=f;const F=W[f],p=at||(F.arriveFrom[from]||F.tap);[me.x,me.y]=near(F,...p);portalLock=true;cam.x=me.x;cam.y=me.y-70;cam.ox=cam.oy=0;parts=[];me.back=me.mov=false;chFold();drawLog();chUI();hud();$('#fade').style.opacity=0;warping=false;const d=xpDay();if(!d.f.includes(f)){d.f.push(f);addXp('tour')}},280)}
+function goFloor(f,at){if(warping)return;warping=true;Snd.play('lift');me.path=[];me.todo=null;$('#fade').style.opacity=1;setTimeout(()=>{standEnt(me);const from=me.floor;floor=me.floor=f;if(f<9){me.hr=0;me.hh=null}const F=W[f],p=at||(F.arriveFrom[from]||F.tap);[me.x,me.y]=near(F,...p);portalLock=true;cam.x=me.x;cam.y=me.y-70;cam.ox=cam.oy=0;parts=[];me.back=me.mov=false;chFold();drawLog();chUI();hud();$('#fade').style.opacity=0;warping=false;const d=xpDay();if(!d.f.includes(f)){d.f.push(f);addXp('tour')}},280)}
 
 /* ============================================================
    9. 進場：打烊畫面、建檔、導覽、簽到
@@ -1870,7 +1915,7 @@ function cheer(n=0,sim){if(!sim)Net.send('cheer',{n});ents.filter(e=>e.kind==='b
 function champagne(big){const nm=S.profile.name;Snd.play('champagne');partyUntil=Date.now()+18e4;partyBy={name:nm,look:S.look,big};Net.send('party',{big});burst('gold',me.x,me.y,130);cheer(big?M('tycoon').sta:0);announce(big?`👑 全場大老闆 ${nm} 駕到，全場體力 +${M('tycoon').sta}！`:`🍾 ${nm} 豪開香檳，今晚的燈都為她暗下來`);
   const d=document.createElement('div');d.id='bigad';d.innerHTML=`<div>${av(S.look,{pose:'toast',mood:'blush'})}<h2>${esc(nm)}<br>${big?'全場大老闆':'派對開香檳'}</h2><p>${big&&board()[0].me?'貢獻榜 Top 1':'大螢幕特寫播放中'}</p></div>`;$('#bigad')?.remove();ui.append(d);hydrate(d);setTimeout(()=>d.remove(),5000)}
 /* 電梯：每層都有一台，直達任一樓 */
-const FLIST=[7,3,2,1,4,5,6];
+const FLIST=[8,7,3,2,1,4,5,6];
 function liftSheet(){if(me.bed!=null)return toast('先起床再搭電梯');const b=sheet('電梯',`<div class="lf">${FLIST.map(f=>{const[a,n]=FLOORS[f].tag.split(' · '),c=ents.filter(e=>e.kind==='bot'&&e.floor===f&&!removed.has(e.id)).length+(f===floor?1:0);return`<button data-f="${f}" ${f===floor?'disabled':''}><b>${a}</b><span>${n}<small>${f===floor?'你在這裡':c?'有人在這層':''}</small></span></button>`}).join('')}</div>`);on(b,'[data-f]',x=>{const f=+x.dataset.f;closeSheet();rideLift(f)})}
 function rideLift(f){if(warping||liftGo)return;Snd.play('ding');liftGo={t:0};me.path=[];setTimeout(()=>{liftGo=null;goFloor(f,W[f].lift.at);liftIn=1},620)}
 function stage(){const b=sheet(GROUP.name,`<p>1F 舞台的三人團體。跳舞的時候也聽得到妳說話，點一位聊聊吧。</p>${STARS.map(e=>`<button class="item" style="text-align:left;width:100%" data-c="${e.id}"><span class="avp s">${av(e.look,{head:1})}</span><div><b>${esc(e.name)}</b><small>${esc(e.sub.replace(GROUP.name+' ',''))}・${AFFN[loveLv(loveV(e.id))]} ❤️ ${loveV(e.id)}</small></div></button>`).join('')}<button class="b g w" data-clap>👏 為她們鼓掌</button>`);
@@ -1934,11 +1979,11 @@ setInterval(()=>{if(!running)return;if(me.bed!=null||me.ghost){addSta(4);if(S.st
    14. 小名片、私訊、檢舉封鎖
    ============================================================ */
 function tapEnt(e){if(e.kind==='npc')asWife=false;Snd.play('tap');if(e===me||e.kind==='body')return openProfile();if(e.kind==='comp')return wedTap(e);
-  if(e.id==='drunk'&&qTalk(e))return;if(e.id==='xixi')return walkDo([950,975],talkXixi);if(e.id==='sleeper')return me.ghost?noGhost():walkDo(bedside(W[3].beds[e.bed]),()=>affTalk(e));if(AFF[e.id])return affTalk(e);
+  if(e.id==='drunk'&&qTalk(e))return;if(e.id==='xixi')return walkDo([950,975],talkXixi);if(e.id==='sleeper')return me.ghost?noGhost():walkDo(bedside(W[3].beds[e.bed]),()=>affTalk(e));if(e.id==='liuli'&&!liuOpen())return liuCnt()>=LIUN?liuMeet(e):liuTalk(e);if(AFF[e.id])return affTalk(e);
   if(e.man)return shop(e.man.split('_')[0],e.man);
   if(e.pair)return walkDo(W[5].hot.find(h=>h.id==='ride').at,rideLobby);
   if(e.id==='tetsu')return talk(e,[pick(['我是阿澈，這裡的陀螺都是我調的。新貨到了，滿月女王，全店就這款最猛。','陀螺跟人一樣，合手最重要。','換個顏色也行，沒人規定紅的就要兇。'])],[{t:'看陀螺',c:'g',f:()=>topShop()},{t:'看我的背包',f:()=>bag('陀螺')},{t:'🥂 請她喝一杯',f:()=>treat(e)},{t:'先逛逛'}]);
-  if(e.id==='yue')return yueTalk(e);if(e.id==='liuli')return liuTalk(e);
+  if(e.id==='yue')return yueTalk(e);if(e.id==='an')return anTalk(e);if(e.id==='liuli')return liuTalk(e);
   if(e.id==='momo')return talk(e,['我是關主 Momo，歡迎來到 B2 遊樂場！這裡不用報名費，只要有體力。\n陀螺、騎馬、飛鏢贏了都由店家送月光幣。也可以幫貓咪加油，看誰先跨過紙箱和逗貓棒。'],[{t:'戰鬥陀螺',f:topLobby},{t:'騎馬打仗',c:'g',f:rideLobby},{t:'電子飛鏢',f:dartLobby},...(S.raceOff?[]:[{t:'貓咪障礙賽',f:raceSheet}]),{t:'🥂 請她喝一杯',f:()=>treat(e)},{t:'先看看'}]);
   if(e.kind==='npc'){const t=pick(e.lines);say(e,t);log(e.floor,e.name,t);return}
   card(e)}
@@ -2013,9 +2058,9 @@ function settings(){const b=sheet('系統設定',`<button class="sw ${S.set.musi
    ============================================================ */
 const OPEN={actions,profile:openProfile,menu:()=>openMenu()};
 [['wardrobe','bag','背包'],['actions','move','動作']].forEach(([k,i,t])=>{const b=$(`[data-open=${k}]`);b.innerHTML=`<span>${ic(i)}</span>${t}`;b.onclick=()=>{Snd.play('tap');OPEN[k]()}});
-$('#say .snd').innerHTML=ic('send');$('#bSet').innerHTML=ic('gear');$('#bSet').onclick=settings;$('#me').onclick=openProfile;$('#me').onkeydown=e=>{if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openProfile()}};$('#bMus').onclick=()=>{S.set.music=!S.set.music;Music.apply();save();toast(S.set.music?'音樂開啟':'音樂關閉')};
+$('#say .snd').innerHTML=ic('send');$('#bSet').innerHTML=ic('gear');$('#bSet').onclick=settings;$('#me').onclick=openProfile;$('#me').onkeydown=e=>{if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openProfile()}};
 function walkDo(at,f,run=true){if(me.bed!=null)return toast('你正在睡覺，先起床或靈魂夢遊');standEnt(me);const p=findPath(W[floor],me.x,me.y,...at);if(!p||Math.hypot(at[0]-me.x,at[1]-me.y)<60){me.path=[];return f&&f()}me.path=p;me.run=run;me.keyed=false;me.todo=f||null}
-const HOT={ring:()=>ringShop(),put:()=>noGhost()||putCapsule(),bar:()=>openMenu(),lift:()=>liftSheet(),tower(){const b=sheet('黃金香檳塔',boardHTML()+`<button class="b g w" data-k>去開酒</button>`);on(b,'[data-k]',()=>openMenu('開酒'))},stage,dj:djPanel,counter:talkXixi,screen(){sheet('店家大螢幕',`<p style="font-size:18px;white-space:pre-wrap">${esc(S.lines.notice)}</p><p class="mut">開香檳就能讓自己的人偶登上大螢幕 3 分鐘。</p>`)}};
+const HOT={ring:()=>ringShop(),desk:()=>anTalk(),hbed:()=>lying(me)?0:walkDo(W[floor].bedAt,()=>ctxUI()),hbath:()=>htBath(),put:()=>noGhost()||putCapsule(),bar:()=>openMenu(),lift:()=>liftSheet(),tower(){const b=sheet('黃金香檳塔',boardHTML()+`<button class="b g w" data-k>去開酒</button>`);on(b,'[data-k]',()=>openMenu('開酒'))},stage,dj:djPanel,counter:talkXixi,screen(){sheet('店家大螢幕',`<p style="font-size:18px;white-space:pre-wrap">${esc(S.lines.notice)}</p><p class="mut">開香檳就能讓自己的人偶登上大螢幕 3 分鐘。</p>`)}};
 function tapAt(x,y,dbl){const[wx,wy]=toWorld(x,y),F=W[floor],l=ents.filter(visible).sort((a,b)=>b.y-a.y);cam.ox*=.5;cam.oy*=.5;
   if(dbl){if(me.path.length){me.run=true;return}}
   /* 傳送門：光圈、光柱、文字標籤都能點，走到就換樓層；人站在上面也不影響 */
@@ -2065,8 +2110,8 @@ setInterval(()=>{const m=S.myRoom;if(!running||!m||m.mode==='pw'||m.fee>200||inR
 
 /* ---------- 情境按鈕（坐下、桌遊、包廂） ---------- */
 function sitMe(s){if(noGhost())return;if(!sitEnt(me,s))return toast('這個位子有人了，換一個');me.todo=null;Snd.play('sit');nearSit(s);ctxUI()}
-let ctxS='';function ctxUI(){const s=me.sit?'':me.bed==null&&!me.ghost&&!me.mov&&nearSeat(floor,me.x,me.y,105)?'sit':'',p=floor===2&&!me.ghost&&Math.hypot(me.x-W[2].put.x,(me.y-W[2].put.y-214)*1.6)<190?(S.capsule?'mine':'put'):'',rn=floor===4&&!me.ghost?(S.myRoom&&roomOf(me)?.i===S.myRoom.i?S.myRoom.i:W[4].rooms.find(r=>!allowed(r.i)&&Math.hypot(r.door[0]-me.x,(r.door[1]-me.y)*1.5)<120)?.i):null,tb=floor===4&&!me.ghost&&!!roomOf(me),k=tb+s+'|'+p+'|'+rn+'|'+(rn!=null&&!!W[4].rooms[rn].st);if(k===ctxS)return;ctxS=k;const c=$('#ctx');c.hidden=!s&&!p&&rn==null&&!tb;
-  c.innerHTML=(tb?'<button class="b s" data-gm>🎲 桌遊</button>':'')+(rn!=null?`<button class="b s" data-rm>${S.myRoom?.i===rn?'管理':W[4].rooms[rn].st?`進入${ROOMS[rn]}包廂`:`開${ROOMS[rn]}包廂`}</button>`:'')+(p?`<button class="b s" data-p>${ic('pen')}${p==='mine'?'我的自介扭蛋':'投入自介扭蛋'}</button>`:'')+(s?`<button class="b s g" data-s>${s==='up'?'站起來':'坐下'}</button>`:'');on(c,'[data-p]',putCapsule);on(c,'[data-rm]',()=>roomSheet(rn));on(c,'[data-gm]',roomGames);
+let ctxS='';function ctxUI(){const s=me.sit?'':me.bed==null&&!me.ghost&&!me.mov&&nearSeat(floor,me.x,me.y,105)?'sit':'',p=floor===2&&!me.ghost&&Math.hypot(me.x-W[2].put.x,(me.y-W[2].put.y-214)*1.6)<190?(S.capsule?'mine':'put'):'',hk=floor<9||me.ghost?'':lying(me)?'up':bathing(me)?'out':Math.hypot(W[floor].bedAt[0]-me.x,W[floor].bedAt[1]-me.y)<120&&!me.sit?'bed':W[floor].bathAt&&!me.hh&&!me.sit&&Math.hypot(W[floor].bathAt[0]-me.x,W[floor].bathAt[1]-me.y)<95?'bath':'-',rn=floor===4&&!me.ghost?(S.myRoom&&roomOf(me)?.i===S.myRoom.i?S.myRoom.i:W[4].rooms.find(r=>!allowed(r.i)&&Math.hypot(r.door[0]-me.x,(r.door[1]-me.y)*1.5)<120)?.i):null,tb=floor===4&&!me.ghost&&!!roomOf(me),k=tb+s+hk+me.hr+'|'+p+'|'+rn+'|'+(rn!=null&&!!W[4].rooms[rn].st);if(k===ctxS)return;ctxS=k;const c=$('#ctx');c.hidden=!s&&!p&&rn==null&&!tb&&!hk;
+  c.innerHTML=(hk?`<button class="b s" data-hc>🔑 ${me.hr} 號房</button>`+({up:'<button class="b s g" data-hu>起床</button>',out:'<button class="b s g" data-hu>泡好了</button>',bed:'<button class="b s g" data-hb>🛏️ 睡覺</button>',bath:'<button class="b s g" data-ht>🫧 泡泡浴</button>'}[hk]||''):'')+(tb?'<button class="b s" data-gm>🎲 桌遊</button>':'')+(rn!=null?`<button class="b s" data-rm>${S.myRoom?.i===rn?'管理':W[4].rooms[rn].st?`進入${ROOMS[rn]}包廂`:`開${ROOMS[rn]}包廂`}</button>`:'')+(p?`<button class="b s" data-p>${ic('pen')}${p==='mine'?'我的自介扭蛋':'投入自介扭蛋'}</button>`:'')+(s?`<button class="b s g" data-s>${s==='up'?'站起來':'坐下'}</button>`:'');on(c,'[data-hc]',htCard);on(c,'[data-hu]',htUp);on(c,'[data-hb]',htLie);on(c,'[data-ht]',htBath);on(c,'[data-p]',putCapsule);on(c,'[data-rm]',()=>roomSheet(rn));on(c,'[data-gm]',roomGames);
   on(c,'[data-s]',()=>{if(me.sit){standEnt(me);Snd.play('tap')}else{const q=nearSeat(floor,me.x,me.y,105);q&&sitMe(q)}ctxUI()})}
 let lastCh=null;function chanUI(){const c=chan();if(c===lastCh)return;const r=roomOf(me);lastCh=c;logOpen(false);chUI();hud();if(r)toast(`進入${r.n}包廂，聊天只有包廂裡看得到`)}
 setInterval(()=>{if(running&&!warping){ctxUI();chanUI()}},150);
@@ -2510,8 +2555,13 @@ const AFF={
     say:[['嗨嗨～我是克萊爾！Mirror 的門面擔當，請多多指教～♡','謝謝妳來看我們～妳今天也好可愛喔！','拍照嗎？我左邊臉比較上相喔～'],['啊，是 {n}。那我可以不用笑了，呼。','跟妳講，剛剛那個客人叫我歪頭歪了七次。七次！','妳等我一下，我把營業表情收起來。'],['只有 {n} 在的時候，我講話才會這麼大聲。','欸，剛剛有人跟妳搭話對不對。我在台上都看到了喔。','我不是在對大家比愛心，是對妳。大家只是剛好在旁邊。'],['{n}！抱一下！今天不管誰在看！','我最喜歡的不是舞台，是下台以後可以去找妳。','我很兇、很吵、又愛喝 Shot，妳還是最喜歡我對不對？對吧！']],
     r:{love:['哇——！欸不是，謝謝妳喔～♡（小聲）太讚了吧。','{n} 妳超懂！我現在就要！','全世界送我這個的只有妳，妳要負責。','跟妳一起吃這個，比站 C 位還開心。'],like:['謝謝妳～好貼心喔～♡','喔！有吃的！','妳送的我都會吃光光。','我們一人一半，大的那一半給妳。'],hate:['嗚，這個名字好難過喔……','{n}，我又沒有前任可以哭！','妳是不是想看我哭？才不要。','我現在這麼幸福，喝不下這杯啦。']},
     g:['鏘鏘～粉絲福利時間！二選一喔～♡','{n}，不要那樣看我，妝會融化……這張給妳啦，快去睡！','紅包給妳！不准說太多！{n}，營業用的笑給大家，真的那個，只給妳。'],tip:'跟妳講一個祕密，凡妮莎上台前沒吃到月亮蝦餅，就會緊張到一直補口紅。'},
+  /* 隱藏角色：五位好感滿 100 後，4F 的琉璃才會打開心房（liuOpen，18wed.js） */
+  liuli:{type:'P',tag:'清冷月光系',love:['moon','yuzu'],hate:['platter'],
+    say:[['妳今天看起來，比寶石還有精神。','慢慢看，我不急。有妳在的時候，這裡比較不像櫥窗。','別人問我哪只最美，妳卻問我今天好不好。……我記住了。'],['{n}，妳來了。我剛剛在想，今天會不會是妳先推開那扇門。','這只戒指借妳看。……其實是想讓妳靠近一點。','站久了，可以借我靠一下嗎？一下下就好。'],['今天有三個人說我美。我只想聽妳說。','妳看我的時候，我會忘記要擺姿勢。','{n}，妳的影子映在玻璃上，剛好和我的疊在一起。我看了很久。'],['整間店最亮的東西，是妳走進來的時候。','我不想只當妳看一眼就走的風景。……留下來好不好？','{n}，把手給我。不是要試戴，只是想牽。']],
+    r:{love:['……妳怎麼知道，我想喝這個。','是月亮的味道。謝謝妳記得，{n}。','妳每次都剛好知道我需要什麼。這樣很危險，我會越來越貪心。','杯子是空的了，可是心裡滿滿的。……妳要負責。'],like:['給我的？謝謝，很少有人帶東西給我，大家都是來拿走的。','我會慢慢吃，捨不得太快吃完。','只要是妳帶來的，我都喜歡。','我們一人一半。……妳的那一半，我餵妳。'],hate:['這個……吃了手指會油，客人會看到指紋。不過，謝謝妳。','{n}，妳是想看我狼狽的樣子嗎？','好吧，今天不當琉璃，當一個會吃炸物的普通人。','妳看，嘴角沾到了。……不幫我擦嗎？']},
+    g:['這是我自己的，不是店裡的。妳選一樣，當作認識我的紀念。','{n}，妳眼睛下面有一點青青的。這張券拿去，今晚換我看著妳睡。','紅包裡有一張紙條，寫著「非寶石，無價」。……那是我，也是我想給妳的。'],tip:'阿玥說，我其實喜歡最簡單的那一只素圈。她怎麼什麼都知道。'},
 };
-const AFFX={dj:()=>[{t:'🎵 點歌・調音量',c:'g',f:djPanel}],barista:()=>[{t:'🍸 點酒・點餐',c:'g',f:()=>openMenu()}],clerk:()=>[{t:S.capsule?'看我的扭蛋':'投入自介',f:()=>putCapsule()},{t:'抽盲盒',f:()=>gacha()}],coco:()=>[{t:'看髮型',f:()=>shop('hair')},{t:'特殊髮色',f:()=>shop('hc')}],nina:()=>[{t:'服裝',f:()=>shop('outfit')},{t:'褲裙',f:()=>shop('bot')},{t:'配件',f:()=>shop('acc')}]};
+const AFFX={dj:()=>[{t:'🎵 點歌・調音量',c:'g',f:djPanel}],barista:()=>[{t:'🍸 點酒・點餐',c:'g',f:()=>openMenu()}],clerk:()=>[{t:S.capsule?'看我的扭蛋':'投入自介',f:()=>putCapsule()},{t:'抽盲盒',f:()=>gacha()}],coco:()=>[{t:'看髮型',f:()=>shop('hair')},{t:'特殊髮色',f:()=>shop('hc')}],liuli:()=>[{t:'✨ 戴給我看',c:'g',f:()=>liuTry(npcOf('liuli'))},{t:'💍 看戒指',f:()=>ringShop()}],nina:()=>[{t:'服裝',f:()=>shop('outfit')},{t:'褲裙',f:()=>shop('bot')},{t:'配件',f:()=>shop('acc')}]};
 /* love 好感 0～100；loveGift 今天已送幾次；loveChat 今天是否已加過聊天／陪伴；loveReward 已領的回禮；loveKnow 送過才知道的喜好 */
 for(const k of['love','loveGift','loveChat','loveReward','loveKnow'])S[k]=S[k]||{};
 const dayKey=()=>tw().toISOString().slice(0,10);          // 午夜 00:00 換日（簽到等其他每晚項目是中午換日 nightKey）
@@ -2520,10 +2570,10 @@ const loveTier=(id,g)=>AFF[id].love.includes(g)?'love':AFF[id].hate.includes(g)?
 const loveDue=(id,at)=>loveV(id)>=at&&!S.loveReward[id+'_'+at];
 const affBar=e=>{const v=loveV(e.id),A=AFF[e.id];return`<div class="af"><b>${wedIs(e.id)?'💍 老婆':isCold(e.id)?v<0?'💔 討厭妳':'💔 還在生氣':'❤️ '+AFFN[loveLv(v)]}</b><span class="afb" role="img" aria-label="好感度 ${v}，滿分 100"><i style="width:${Math.max(0,v)}%"></i>${[30,60,100].map(r=>`<u class="${S.loveReward[e.id+'_'+r]?'ok':''}" style="left:${r}%">🎁</u>`).join('')}</span><small>${v} / ${LOVE.max}</small></div><div class="aft"><span class="tag p">${A.type==='H'?'不分':A.type}</span><span class="tag">${A.tag}</span></div>`};
 /* 胸口的愛心：顏色隨關係階段加深，越熟跳得越快。HP＝愛心中心在立繪上的位置（寬、高的百分比） */
-const HP={barista:[58,57],reader:[61,57],clerk:[53,58],sleeper:[43,53],coco:[61,57],nina:[59,58],dj:[57,53],sera:[58,55],vanessa:[60,57],claire:[60,57]};
+const HP={barista:[58,57],reader:[61,57],clerk:[53,58],sleeper:[43,53],coco:[61,57],nina:[59,58],dj:[57,53],sera:[58,55],vanessa:[60,57],claire:[60,57],liuli:[56,58]};
 const affHeart=e=>{const l=loveLv(loveV(e.id));return`<svg class="lh l${l}" style="--hx:${(HP[e.id]||[58,57])[0]/100};--hy:${(HP[e.id]||[58,57])[1]/100}" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 41C8 29 3 22 3 14A10.500 10.500 0 0 1 24 10.500 10.500 10.500 0 0 1 45 14C45 22 40 29 24 41Z"/><path d="M11 15a5 5 0 0 1 5-5" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".75"/></svg>`};
 let affLast='';
-const affLine=e=>loveT(affLast=pick((isCold(e.id)?WED[e.id].cold:wedIs(e.id)?[...WED[e.id].say,...AFF[e.id].say[3]]:AFF[e.id].say[loveLv(loveV(e.id))]).filter(t=>t!==affLast)));
+const affLine=e=>wifeNow(e)&&inHotel()&&ROOMX[e.id]?(bathing(me)?loveT(pick(ROOMX[e.id].ba)):pillow(e.id)):loveT(affLast=pick((isCold(e.id)?WED[e.id].cold:wedIs(e.id)?[...WED[e.id].say,...AFF[e.id].say[3]]:AFF[e.id].say[loveLv(loveV(e.id))]).filter(t=>t!==affLast)));
 const affXY=e=>{const w=wedXY(e.id);if(w)return w;const h=e.bed!=null&&W[3].beds[e.bed].head;return h?[h[0],h[1]-78]:[e.x,e.y-(e.up||0)-120*K]};
 function loveAdd(e,n){const b=loveV(e.id),v=S.love[e.id]=Math.min(LOVE.max,b+n),[x,y]=affXY(e);if(v>b)parts.push({k:'sta',ch:`好感 +${v-b}`,c:'#ff9ccc',x,y,vx:0,vy:-16,l:2.4});if(S.cold[e.id]&&v>=WEDC.back){delete S.cold[e.id];setTimeout(()=>toast(`${e.name}氣消了，願意再跟妳說話`),1200)}save();return v-b}
 /* 每天一次：首次聊天、睡在桃子旁邊、坐在茉莉旁邊，三種共用一次 */
@@ -2541,7 +2591,7 @@ function affTalk(e,pages,mood){if(noGhost())return;const A=AFF[e.id],id=e.id,wf=
   if(loveDue(id,60))pg.push({m:'blush',t:loveT(A.g[1])+'\n\n🎁 收到 3F 免費入睡券 ×1',f(){loveGot(e,60);S.tickets++;save()}});
   if(loveDue(id,100))pg.push({m:'blush',t:loveT(A.g[2])+`\n\n🧧 收到專屬好感紅包 ${LOVE.r100} 月光幣`,f(){loveGot(e,100);earn(LOVE.r100)}},{m:'blush',t:A.tip});
   const ex=(AFFX[id]||(()=>[]))(),left=loveLeft(id)>0;
-  if(wf)return talk(e,pg,[{t:'💋 親一口',c:'g',f:()=>wedDuo('kiss')},{t:'🤗 抱抱',c:'g',f:()=>wedDuo('hug')},{t:'💬 聊聊天',f:()=>affTalk(e)},{t:'🎁 送禮給她'+(left?'':'（今晚送過了）'),f:()=>affGift(e)},{t:'💍 我們的事',f:()=>wedTalk(e)},{t:'下次聊'}],o);   // 跟在身後的老婆不上班，工作選項只在本人那邊
+  if(wf)return talk(e,pg,[{t:'💋 親一口',c:'g',f:()=>wedDuo('kiss')},{t:'🤗 抱抱',c:'g',f:()=>wedDuo('hug')},...(inHotel()?[lying(me)?{t:'💞 溫存',c:'g',f:htCozy}:bathing(me)?{t:'🫧 幫她沖掉泡泡',f:()=>{burst('🫧',me.sit.hx+40,me.sit.hy-20,10);affTalk(e)}}:{t:'🛏️ 一起躺下',f:htLie}]:[{t:'💬 聊聊天',f:()=>affTalk(e)}]),{t:'🎁 送禮給她'+(left?'':'（今晚送過了）'),f:()=>affGift(e)},{t:'💍 我們的事',f:()=>wedTalk(e)},{t:'下次聊'}],o);   // 跟在身後的老婆不上班，工作選項只在本人那邊
   talk(e,pg,[...ex.filter(o=>o.c),{t:'💬 聊聊天',f:()=>affTalk(e)},{t:'🎁 送禮給她'+(left?'':'（今晚送過了）'),f:()=>affGift(e)},...ex.filter(o=>!o.c),...wedOps(e),{t:zz?'讓她睡':'下次聊',f(){if(zz)Snd.play('sleep')}}],o)}
 /* 只能送背包裡的吃喝 */
 function affGift(e){const id=e.id,back=()=>{closeSheet();affTalk(e)};if(loveLeft(id)<1){toast('今晚已經送過她了，過了午夜再來');return affTalk(e)}giftTo=e;const T={love:'💗 最愛',like:'🙂 普通',hate:'😶 不太喜歡'},K0=S.loveKnow[id]||[],L=Object.entries(S.food||{}).filter(([k,n])=>n>0&&foodM(k));
@@ -2598,6 +2648,10 @@ const QUESTS=[
   {"id":"claire_2","npc":"claire","title":"門面的消夜","min":25,"prev":"claire_1","hint":"外帶鹽酥毛豆和一杯 Shot 給克萊爾。","steps":[{"t":"give","items":["bean","shots"]}],"intro":["妳看，今天又收到三盒小蛋糕。","大家都覺得我只吃甜的。我知道她們是好意，可是……","我好想要毛豆，配一杯 Shot，一口乾那種。拜託妳，偷偷的！"],"done":["（一口乾）哈——！就是這個！","妳那什麼表情，沒看過門面剝毛豆剝這麼快嗎？","嘿嘿，全店只有妳看過。"],"rw":{"coins":180,"aff":15,"items":[["bean",2]]}},
   {"id":"claire_3","npc":"claire","title":"沒有笑的那張照片","min":50,"prev":"claire_2","hint":"回答克萊爾的問題，再換一張自己的心情牌。","steps":[{"t":"pick","ok":"笑的和不笑的，都是妳啊","no":["笑的比較可愛，選笑的","不笑比較酷，以後都別笑了"],"re":"嗯……妳也是選一個啊。可是我想問的不是哪個比較好看。再想一下下？","name":"回答克萊爾的問題","yes":"……欸，妳不要突然講這種話啦。那妳也換一張今天真正的心情牌，我們都不要裝。"},{"t":"mood","v":null,"need":0}],"intro":["今天拍團照，我不小心沒有笑。","攝影師說：「克萊爾，妳不笑就不像妳了。」","可是我看那張照片，覺得最像我。……妳喜歡哪一個我？"],"done":["原來妳今天是這個心情。早說嘛，我陪妳。","那張沒有笑的照片，我跟攝影師要來了。","背面寫了妳的名字，給妳保管。"],"rw":{"coins":260,"aff":15,"items":[["ticket",1]],"badge":"看過她不笑的人"}},
   {"id":"claire_4","npc":"claire","title":"鏡子的另一面","min":75,"prev":"claire_3","hint":"幫克萊爾問賽拉結尾動作，換一套自己喜歡的造型，再和她碰杯。","steps":[{"t":"go","npc":"sera","ask":"幫克萊爾問結尾動作","lines":["最後一個動作，克萊爾想自己決定？","……我等她開口等了很久。告訴她，想怎麼站就怎麼站。","我和凡妮莎會接住她。"]},{"t":"wear","need":0},{"t":"toast","need":1}],"intro":["每次表演最後，我都要比愛心、歪頭、眨眼。","今天我想用自己的樣子結束。可是我不敢跟賽拉講……妳幫我問好不好？","還有，妳也換成妳最喜歡的樣子來。我想要我們兩個都是真的。"],"done":["妳看到了嗎！最後我沒有歪頭，我就站著，看著妳！","我好像笑了。不是練習過的那種，是自己跑出來的。","鏡子裡面的我和外面的我，現在都喜歡妳。"],"rw":{"coins":450,"aff":20,"items":[["bean",1],["shots",2]],"title":"克萊爾的真心笑容"}},
+  {"id":"liuli_1","npc":"liuli","title":"戴過一千只戒指的手","min":0,"prev":null,"hint":"去問 4F 的阿玥，琉璃為什麼每天都最後一個離開。","steps":[{"t":"go","npc":"yue","ask":"問琉璃為什麼最晚走","lines":["她啊，每天打烊以後，都會把今天試戴過的戒指，一只一只擦乾淨。","擦完會看一下自己的手。空的那隻。","我問過她怎麼不買一只，她說「沒有人是為了我走進這間店的」。","……妳去吧。妳好像不是來看戒指的。"]},{"t":"pick","ok":"因為妳在等，有人是為了妳走進來","no":["因為妳很愛乾淨吧","應該是加班費很好？"],"re":"……嗯，也可以這樣想。（她把戒指放回絨布上）妳再想想看？","q":"阿玥跟妳說了什麼？……妳覺得，我為什麼每天都最後一個走？","need":0,"name":"回答琉璃","yes":"……（她的手停在半空中）沒有人這樣說過。妳好像，真的有在看我。"}],"intro":["妳身上，有很多人喜歡過妳的味道。","別誤會，我沒有不高興。只是覺得……能讓那麼多人安心的人，我也想認識看看。","這隻手戴過一千多只戒指，每一只，最後都戴到別人手上。","妳要不要猜猜看，我為什麼每天都最後一個走？"],"done":["從今天起，不用再叫我「試戴模特兒」了。","我叫琉璃。這次是認真的自我介紹。","……妳明天，還會上來嗎？"],"rw":{"coins":150,"aff":15,"items":[["moon",1]]}},
+  {"id":"liuli_2","npc":"liuli","title":"琉璃不是寶石","min":25,"prev":"liuli_1","hint":"帶一杯「Lazy Moon 特調」給琉璃，聽她說名字的事。","steps":[{"t":"give","items":["moon"]},{"t":"pick","ok":"光照進去會留下來的，就是寶石","no":["那改一個貴一點的名字好了","沒關係，反正別人看不出來"],"re":"……是嗎。（她笑了一下，眼睛沒有笑）沒關係，妳再陪我坐一下。","q":"妳知道琉璃是什麼嗎？是燒出來的玻璃。很漂亮，可是鑑定書上，永遠寫著「非寶石」。……這樣的我，算不算是假的？","need":0,"name":"回答琉璃的問題","yes":"……妳這句話，我可以偷偷留著嗎？比任何一張鑑定書都好。"}],"intro":["今天有位客人說，我美得不像真的。","她是在稱讚我，我知道。可是我一整天都在想那句話。","{n}，可以陪我喝一杯嗎？我想喝樓下那杯，有月亮的。"],"done":["這個名字是我自己取的。","因為小時候有人跟我說，玻璃很便宜，可是摔碎的時候，會像星星。","我一直不敢摔。……在妳面前，好像可以稍微裂開一點點。"],"rw":{"coins":220,"aff":15,"items":[["moon",1]]}},
+  {"id":"liuli_3","npc":"liuli","title":"把皇冠拿下來的晚上","min":50,"prev":"liuli_2","hint":"在公頻對她說一句「辛苦了」，再陪她碰一杯。","steps":[{"t":"say","kw":["辛苦了"],"pre":"琉璃，今天也辛苦了。"},{"t":"toast","need":0,"after":["（她把皇冠放在櫃檯上，揉了揉頭上的壓痕）","好重。戴久了，我都忘記它有重量。","……妳一直盯著我看。沒有皇冠，很普通對吧？","（妳搖頭。她的耳朵，慢慢紅了。）"]}],"intro":["大家走進來，都會先說「好美」。","沒有人問過我，站了一整天，累不累。","今天，可以有一個人問我嗎？……大聲一點也沒關係，我想讓整層樓都聽到。"],"done":["美是給別人看的。累，是給喜歡的人看的。","……我剛剛是不是說了「喜歡」？","算了，不收回了。反正妳也聽到了。"],"rw":{"coins":300,"aff":15,"items":[["ticket",1]],"badge":"看見琉璃的人"}},
+  {"id":"liuli_4","npc":"liuli","title":"空著的那一隻手","min":75,"prev":"liuli_3","hint":"替琉璃去問阿玥那只戒指的事，再回答她最後一個問題，陪她在 4F 跳一支舞。","steps":[{"t":"go","npc":"yue","ask":"問阿玥那只沒有標價的戒指","lines":["她終於肯問了啊。","那只是我照她的手做的，做了三年，一直沒有標價。","她以為是瑕疵品。其實我是在等，有人來告訴她，她值得戴自己的。","妳幫我轉告她：想戴上的那天，不用付錢。帶對的人來就好。"]},{"t":"pick","ok":"不用戴什麼，我牽著就好","no":["那快點戴上吧，一定很美","要不要先拍張照？"],"re":"……嗯。（她把手收回背後）妳說得對，可是我想聽的，好像是別的。","q":"原來那只戒指，一直是我的。……可是現在，我反而不急著戴了。妳看，這隻手今天什麼都沒有戴。妳覺得，它還缺什麼？","need":0,"name":"回答她最後一個問題","yes":"……（她把手放進妳的掌心）原來，被牽著的重量，是這樣的。"},{"t":"dance","f":7,"need":1}],"intro":["阿玥的抽屜裡，有一只沒有標價的戒指。","我偷偷試過一次，剛剛好，是我的尺寸。","我不敢問她為什麼。……{n}，妳可以幫我問嗎？妳在的話，我什麼答案都敢聽。"],"done":["跳完了。整間店的寶石都在發光，可是妳一眼都沒有看它們。","妳一直在看我。……不是看那個很美的琉璃，是看我。","我戴過一千個人的永遠。","如果有一天，妳也帶著一只戒指上來，不要給我看標價，也不要問我適不適合。","直接牽我的手就好。我會知道的。"],"rw":{"coins":520,"aff":20,"items":[["moon",2]],"title":"琉璃的月光"}},
   {"id":"luna_date","npc":"dj","title":"右邊那一耳","min":100,"prev":"luna_4","hint":"打烊後留下來，陪 Luna 聽她偷偷做的那首歌。","steps":[{"t":"sit","after":["（把左邊耳機輕輕戴到妳耳朵上）聽得出來嗎？","冰塊的聲音，門口的風鈴，還有……這裡，是妳在笑。","我偷偷錄了好幾個晚上，做成一首歌。只差一個名字。"]},{"t":"pick","ok":"不用取，我們知道是哪一首就好","no":["就叫 Lazy Moon 吧","妳取就好，我都可以"],"re":"……嗯，不難聽。可是聽起來像要放給大家的。這首我不打算放給別人。","name":"幫這首歌取名字","need":0,"q":"所以，妳覺得這首歌該叫什麼？","yes":"……妳每次都這樣，一句話就讓我忘記要接什麼。過來，最後一支舞陪我跳。"},{"t":"dance","f":1,"need":1}],"intro":["打烊了，大家都走了。……妳先別走。","平常這個時候，我會把音樂全部關掉，一個人收線。","今天不想一個人。過來坐，我有東西要給妳聽。"],"done":["我說過，左邊這一耳留給妳，右邊要工作。","（把右邊的耳機也拿下來）現在下班了。","兩邊都給妳。……靠近一點，我想聽妳的，不想聽歌了。","心跳好快。是妳的，還是我的？","算了，不用分。剛好同一拍。"],"rw":{"coins":500,"aff":0,"items":[["ticket",2]],"title":"Luna 的右耳"},"bonus":1},
   {"id":"sera_b","npc":"sera","title":"排練室的空拍","min":25,"prev":"sera_2","hint":"帶一杯「長島冰茶」去 1F 舞台邊給賽拉，坐下來陪她看走位影片。","steps":[{"t":"give","items":["long"],"thx":"……謝謝。有時候只有這杯能讓我冷靜下來想事情。"},{"t":"sit","need":0},{"t":"pick","ok":"把利弊講清楚，讓她們自己決定","no":["妳是隊長，直接幫她們推掉最省事","多賺一筆也不錯，先答應再說"],"re":"……以前我確實會這樣想。但今晚我不想再自己扛了，妳再幫我想一次？","name":"回答賽拉的問題","need":1,"q":"以前我只要算準拍子就能把隊撐起來，現在多了一個妳，我反而會怕自己算錯。……妳覺得我該直接擋掉，還是拿去問她們？","yes":"……對，這才是她們想要的隊長。我剛才差點又把責任全往自己身上攬了。"}],"intro":["妳來了？我剛好把今晚的燈光全關了，只有螢幕還亮著。","剛剛有間外面的場地來問，週末要不要加一場臨時商演。","她們兩個最近排練已經夠緊了，我一直在猶豫……要不要直接幫她們推掉。","可是不問過她們就說不要，好像又變成我在替別人做決定。"],"done":["……對，這才是她們想要的隊長。我剛才差點又把責任全往自己身上攬了。","我剛剛把邀約訊息轉進 Mirror 的群組裡了，也順便打了我想休息的念頭。","結果克萊爾第一個回我「那週末就放假去喝一杯」。……原來說出來沒有那麼難。","謝謝妳陪我看這幾分鐘的空拍，下次有煩惱，我第一個找妳商量。","……今晚先不數拍子了，陪妳坐著就好。"],"rw":{"coins":200,"aff":12,"items":[["long",1]]},"bonus":1},
   {"id":"vanessa_b","npc":"vanessa","title":"沒有和聲的耳返","min":25,"prev":"vanessa_2","hint":"陪凡妮莎聽耳返測試，在公頻給她一句回饋，再跟她碰杯。","steps":[{"t":"say","kw":["聽得到","很好聽"],"pre":"凡妮莎的和聲我聽得到，很好聽！"},{"t":"toast","need":0,"after":[{"w":"vanessa","t":"謝謝妳，這杯算我的。心裡突然踏實多了。"}]}],"intro":["{n}，耳朵借我一下好嗎？我剛才聽完新混音的試音帶。","我的和聲被調小了一點，音響師說是為了讓主旋律更乾淨。","我沒有生氣，只是突然在想……如果大家連這條聲音都聽不太到，那我站在這裡的意義是什麼。","妳幫我聽這一段，然後老實告訴我，妳聽得出我在哪裡嗎？"],"done":["副唱不是躲在後面，是妳聽見那句的時候，知道我在哪裡。","我剛剛自己去跟音響師說好了，不用整段拉大，只要把尾音留給我。","沒有吵架，也沒有忍著不講，感覺真好。","……下次妳來，我會記得那個尾音是要唱給妳聽的。"],"rw":{"coins":200,"aff":12,"items":[["shrimp",1]]},"bonus":1},
@@ -2638,7 +2692,7 @@ for(const D of[S.q,S.qd])if(D&&D.on)for(const id of Object.keys(D.on)){const q=Q
 var qMark={},qSitT={},qTab='s';
 const Q_GAME={top:'戰鬥陀螺',ride:'騎馬打仗',dart:'電子飛鏢',cat:'貓咪障礙賽應援',liar:'吹牛骰',bomb:'終極密碼'},Q_SIT={sera:420,vanessa:420,claire:420,barista:190,reader:175,nina:300,dj:230};
 /* 交東西時的回應（常駐角色＋其他人共用最後一句） */
-const Q_THX={barista:'謝謝，還熱著。妳先坐，我把手邊這杯收完。',reader:'……放這裡就好。謝謝。',clerk:'哇，妳真的帶來了！妳最好了！',sleeper:'唔…好香…妳真的帶來了…',coco:'救星來了！姊今天沒有白認識妳。',nina:'謝謝妳特地送來，辛苦了。',dj:'謝了。等我接完這首。',sera:'……正好。謝謝妳，沒讓她們看到吧？',vanessa:'妳真的帶來了。過來，讓我好好謝謝妳。',claire:'噓——快給我！太好了太好了！',_:'收到了，謝謝妳！'};
+const Q_THX={liuli:'（她用雙手接過去，捧了很久）……還是溫的。妳走得很急吧？',barista:'謝謝，還熱著。妳先坐，我把手邊這杯收完。',reader:'……放這裡就好。謝謝。',clerk:'哇，妳真的帶來了！妳最好了！',sleeper:'唔…好香…妳真的帶來了…',coco:'救星來了！姊今天沒有白認識妳。',nina:'謝謝妳特地送來，辛苦了。',dj:'謝了。等我接完這首。',sera:'……正好。謝謝妳，沒讓她們看到吧？',vanessa:'妳真的帶來了。過來，讓我好好謝謝妳。',claire:'噓——快給我！太好了太好了！',_:'收到了，謝謝妳！'};
 /* ---------- 今晚的委託：同一晚每個人抽到的都一樣，五個晚上內不重複 ---------- */
 const qNight=()=>tw(-19*36e5).toISOString().slice(0,10);
 function qRand(seed){let s=seed>>>0||1;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -2648,6 +2702,7 @@ function qDaily(){const k=qNight();if(S.qd.k!==k){const first=!S.qd.k;S.qd={k,id
 const qStore=q=>q.daily?qDaily():S.q, qSt=q=>qStore(q).on[q.id];
 const qOpenStep=(q,st,s)=>st.need==null||s[st.need];
 function qStat(q){const D=qStore(q);if(q.daily&&!D.ids.includes(q.id))return'off';if(D.done[q.id])return'done';const s=D.on[q.id];if(s)return s.every(Boolean)?'ready':'doing';
+  if(q.npc==='liuli'&&!S.liu)return'lock';
   return q.daily||(!q.prev||S.q.done[q.prev])&&(q.all||[]).every(k=>S.q.done[k])&&(q.grp||[q.npc]).every(k=>loveV(k)>=q.min)?'open':'lock'}
 const qHas=st=>st.items.every((k,i)=>((S.food||{})[k]||0)>=st.items.filter(x=>x===k).length);
 const qNm=id=>npcOf(id).name, qAct=()=>Object.values(QALL).filter(q=>qSt(q)&&!qStore(q).done[q.id]);
@@ -2715,14 +2770,14 @@ const qBar=st=>{const k=st.items.find(k=>!((S.food||{})[k]>0)),b=npcOf('barista'
 function qSeat(q){if(away(q.npc)){closeSheet();const s=(W[floor].sits||[]).filter(s=>s.room==null&&seatFree(floor,s)).sort((a,b)=>Math.hypot(a.x-me.x,a.y-me.y)-Math.hypot(b.x-me.x,b.y-me.y))[0];return s?walkDo([s.x,s.y+34],()=>sitMe(s)):toast('這層沒有空位，換一層找個位子坐')}const e=npcOf(q.npc),F=W[e.floor],D=s=>Math.hypot(s.x-e.x,s.y-e.y),L=F.sits.filter(s=>D(s)<=Q_SIT[q.npc]&&s.who!==e.id).sort((a,b)=>D(a)-D(b));qGo(e.floor,[L[0].x,L[0].y+50],()=>{if(me.sit&&D(me.sit)<=Q_SIT[q.npc])return;let s=L.find(s=>seatFree(e.floor,s));if(!s){s=L.find(s=>BOTS.some(b=>b.id===s.who&&!b.real));if(!s)return toast('旁邊的位子剛好都有人，等一下再來');const b=BOTS.find(b=>b.id===s.who);standEnt(b);say(b,'妳坐這裡吧，我去逛逛')}sitMe(s)})}
 function qStepGo(q,i){const p=q.steps[i];({go:()=>qMeet(p.npc),pick:()=>qMeet(q.npc),toast:()=>qMeet(q.npc),give:()=>qHas(p)?qMeet(q.npc):qBar(p),sit:()=>qSeat(q),sleep(){closeSheet();if(floor!==3)goFloor(3);toast('點一張空床就能睡，挑桃子旁邊的更好')},gacha(){const c=npcOf('clerk');qGo(2,[c.x-60,c.y+60],()=>gacha())},say(){closeSheet();setCh('pub');const m=$('#msg');m.value=p.pre;m.focus({preventScroll:true});toast('幫妳打好了，按送出就可以，也能改成自己的話')},wear:()=>wardrobe(),dance(){qGo(p.f,p.f===floor?[me.x,me.y]:W[p.f].tap,()=>actions())},clap(){qGo(1,[1470,850],()=>clapNow())},game:()=>qMeet('momo'),mood:()=>wardrobe('心情牌'),cheers(){qGo(p.f,p.f===floor?[me.x,me.y]:W[p.f].tap,()=>{actions();toast('按「乾杯」就可以')})}}[p.t])()}
 /* ---------- 委託清單 ---------- */
-const Q_NPC=['barista','reader','clerk','sleeper','coco','nina','dj',...GROUP.ids];
+const Q_NPC=['barista','reader','clerk','sleeper','coco','nina','dj',...GROUP.ids,'liuli'];
 const qSteps=q=>{const s=qSt(q);return`<ul class="qst">${q.steps.map((p,i)=>`<li class="${s[i]?'ok':qOpenStep(q,p,s)?'':'wait'}"><i>${s[i]?'✓':''}</i>${esc(qName(q,p))}</li>`).join('')}</ul>`};
 function qCard(q){const st=qStat(q),e=npcOf(q.npc),s=qSt(q),nx=s?q.steps.findIndex((p,i)=>!s[i]&&qOpenStep(q,p,s)):-1,ch=q.daily?0:+q.id.split('_')[1]||0,T={open:['可以接','o'],doing:['進行中','d'],ready:['可交付','r'],done:['完成','k'],lock:['未解鎖','l']}[st];
   return`<article class="qc ${T[1]}"><header><span class="qf">${av(e.look,{head:1})}</span><div><small>${q.grp?GROUP.name:esc(e.name)}・${FLOORS[e.floor].ch}${ch?`　第 ${ch} / 4 章`:q.bonus?'　特別篇':''}</small><b>${esc(q.title)}</b></div><em>${T[0]}</em></header>
    ${st==='lock'?`<p class="mut">${q.grp?`三人好感都到 ${q.min}，並完成她們各自的特別篇後解鎖。目前完成 ${q.all.filter(k=>S.q.done[k]).length} / ${q.all.length}。`:q.bonus?`好感 ${q.min}，並完成「${QALL[q.prev].title}」後解鎖。目前好感 ${loveV(q.npc)}。`:`好感 ${q.min} 解鎖，目前 ${loveV(q.npc)}。和她聊天、送她喜歡的東西會變熟。`}</p>`:st==='doing'||st==='ready'?qSteps(q):`<p>${esc(q.hint)}</p>`}${st==='done'?'':qRwH(q)}
    ${st==='open'?`<button class="b g s" data-m="${q.npc}">去找 ${esc(e.name)}</button>`:st==='ready'?`<button class="b s" data-m="${q.npc}">回去交付</button>`:nx>=0?`<button class="b g s" data-go="${q.id}|${nx}">${({say:'幫我打好句子',wear:'打開衣櫃',mood:'打開心情牌',give:qHas(q.steps[nx].t==='give'?q.steps[nx]:{items:[]})?'帶我去找她':'去吧台外帶',sit:'帶我去坐'})[q.steps[nx].t]||'帶我去'}</button>`:st==='lock'?`<button class="b o s" data-m="${q.npc}">去找 ${esc(e.name)}</button>`:''}</article>`}
 function qSheet(t=qTab){if(typeof t!=='string')t=qTab;qTab=t;qDaily();const rk={ready:0,doing:1,open:2,lock:3,done:4},cnt=L=>L.filter(q=>['ready','open'].includes(qStat(q))).length;let h='';
-  if(t==='s'){const L=Q_NPC.map(id=>QUESTS.filter(q=>q.npc===id&&!q.bonus)).map(l=>l.find(q=>qStat(q)!=='done')||l.at(-1)).sort((a,b)=>rk[qStat(a)]-rk[qStat(b)]);h=`<p class="mut">七位店員和 Mirror 三人的小故事，每位四章，已完成 ${QUESTS.filter(q=>S.q.done[q.id]).length} / ${QUESTS.length}（含特別篇）。</p>${L.map(qCard).join('')}<h3 class="qh">特別篇與約會</h3>${QUESTS.filter(q=>q.bonus).sort((a,b)=>rk[qStat(a)]-rk[qStat(b)]).map(qCard).join('')}`}
+  if(t==='s'){const SQ=QUESTS.filter(q=>S.liu||q.npc!=='liuli'),L=Q_NPC.filter(id=>S.liu||id!=='liuli').map(id=>QUESTS.filter(q=>q.npc===id&&!q.bonus)).map(l=>l.find(q=>qStat(q)!=='done')||l.at(-1)).sort((a,b)=>rk[qStat(a)]-rk[qStat(b)]);h=`<p class="mut">店員和 Mirror 三人的小故事，每位四章，已完成 ${SQ.filter(q=>S.q.done[q.id]).length} / ${SQ.length}（含特別篇）。</p>${L.map(qCard).join('')}${S.liu?'':`<article class="qc l"><header><span class="qf" style="display:grid;place-items:center;font-size:24px">🌙</span><div><small>？？？</small><b>隱藏故事</b></div><em>未解鎖</em></header><p class="mut">讓 ${LIUN} 位店員的好感滿 100，會有人注意到妳。目前 ${Math.min(LIUN,liuCnt())} / ${LIUN}。</p></article>`}<h3 class="qh">特別篇與約會</h3>${QUESTS.filter(q=>q.bonus).sort((a,b)=>rk[qStat(a)]-rk[qStat(b)]).map(qCard).join('')}`}
   else{const m=Math.max(0,Math.ceil((Date.parse(S.qd.k+'T19:00:00+08:00')+864e5-Date.now())/6e4));h=`<p class="mut">每晚 19:00 換新，${m>=60?`還有 ${m/60|0} 小時 ${m%60} 分`:`還有 ${m} 分`}。</p>${S.qd.ids.map(i=>QALL[i]).sort((a,b)=>rk[qStat(a)]-rk[qStat(b)]).map(qCard).join('')}`}
   const n=[cnt(QUESTS),cnt(DAILY_QUESTS)],b=sheet('今晚委託',`<div class="tabs two">${[['s','主線故事'],['d','每日委託']].map(([k,x],i)=>`<button data-t="${k}" class="${t===k?'on':''}">${x}${n[i]?` ${n[i]}`:''}</button>`).join('')}</div>${h}<p class="mut">獎勵都由店家發，月光幣只能在店裡用。</p>`);
   on(b,'[data-t]',x=>{Snd.play('tap');qSheet(x.dataset.t)});on(b,'[data-m]',x=>{Snd.play('tap');qMeet(x.dataset.m)});on(b,'[data-go]',x=>{Snd.play('tap');const[i,k]=x.dataset.go.split('|');qStepGo(QALL[i],+k)})}
@@ -2747,11 +2802,11 @@ const realOn=()=>NET.st==='on', reals=()=>BOTS.filter(e=>e.real), realPeople=()=
 const nz=(v,a,b,d=a)=>Number.isFinite(+v)?clamp(+v,a,b):d, tx=(v,n)=>String(v??'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').slice(0,n);
 const HEX=/^#[0-9a-f]{6}$/i, inL=(L,v,d)=>L.some(([k])=>k===v)?v:d;
 function okLook(L,founder){L=L&&typeof L==='object'?L:{};if(isBossL(L))return founder?{...BOSS_LOOK,badge:censor(tx(L.badge,12))}:okLook({...L,outfit:'suit',hair:'bob'});return{hair:inL(HAIRS,L.hair,'bob'),hc:HEX.test(L.hc)?L.hc:HAIRC[0],outfit:inL(OUTFITS,L.outfit,'suit'),oc:HEX.test(L.oc)?L.oc:CLOC[0],acc:inL(ACCS,L.acc,'none'),bot:inL(BOTS2,L.bot,'def'),skin:nz(L.skin,0,SKINS.length-1)|0,badge:censor(tx(L.badge,12))}}
-const myMeta=()=>{const{hair,hc,outfit,oc,acc,bot,skin,badge}=S.look;return{n:S.profile.name,l:{hair,hc,outfit,oc,acc,bot,skin,badge},v:myLv(),t:S.title||'',b:S.boss?1:0,u:CL.user?.id||'',w:S.wed?S.wed.id:'',wo:S.wed&&S.wed.out?1:0,wr:S.wed?.ring||''}};
+const myMeta=()=>{const{hair,hc,outfit,oc,acc,bot,skin,badge}=S.look;return{n:S.profile.name,l:{hair,hc,outfit,oc,acc,bot,skin,badge},v:myLv(),t:S.title||'',b:S.boss?1:0,u:CL.user?.id||'',w:S.wed?S.wed.id:'',wo:S.wed&&S.wed.out?1:0,wr:S.wed?.ring||'',h:htMine()?htMine().no:0,ho:htMine()?htMine().open:0,ht:htMine()?htMine().t:0}};
 /* ---------- 真人進場、更新、離場 ---------- */
 function setPeer(k,m){const id0='u'+k.split('.')[0],L=okLook(m.l,m.b===1);let e=NET.peers.get(k);const isNew=!e;
   if(isNew){const id=k.split('.')[0]===S.nid||BOTS.some(b=>b.id===id0)?'u'+k.replace('.','_'):id0,p=near(W[1],...W[1].spawn);e={id,key:k,kind:'bot',real:true,floor:1,x:p[0]+rnd(-40,40),y:p[1],dir:1,path:[],pics:[],type:'',bio:'',t:1e9,t0:rnd(0,4),sitT:1e9,cr:{}};NET.peers.set(k,e);BOTS.push(e);ents.push(e)}
-  e.name=censor(tx(m.n,10).trim())||'客人';e.look=L;e.lv=nz(m.v,1,LV_MAX,1)|0;e.title=censor(tx(m.t,12));e.role=m.b===1?'founder':'';e.uid=UID.test(m.u)?m.u:'';e.wife=typeof m.w==='string'&&Object.hasOwn(WED,m.w)?m.w:'';e.wifeOut=m.wo===1;e.wifeRing=typeof m.wr==='string'&&Object.hasOwn(RING,m.wr)?m.wr:'';return isNew?e:null}
+  e.name=censor(tx(m.n,10).trim())||'客人';e.look=L;e.lv=nz(m.v,1,LV_MAX,1)|0;e.title=censor(tx(m.t,12));e.role=m.b===1?'founder':'';e.uid=UID.test(m.u)?m.u:'';e.wife=typeof m.w==='string'&&Object.hasOwn(WED,m.w)?m.w:'';e.wifeOut=m.wo===1;e.wifeRing=typeof m.wr==='string'&&Object.hasOwn(RING,m.wr)?m.wr:'';e.hno=m.h>=600&&m.h<900?m.h|0:0;e.hopen=m.ho===1;e.ht=nz(m.ht,0,2)|0;return isNew?e:null}
 function dropPeer(k){const e=NET.peers.get(k);if(!e)return;NET.peers.delete(k);if(e.sit)e.sit.who=null;if(e.bed!=null&&W[3].beds[e.bed].who===e.id)W[3].beds[e.bed].who=null;BOTS.splice(BOTS.indexOf(e),1);const i=ents.indexOf(e);if(i>=0)ents.splice(i,1);if(running)log(1,null,`${e.name} 先離開了，下次再聊`);hud()}
 const goneT={};
 function onSync(){const s=NET.ch.presenceState(),keys=Object.keys(s).filter(k=>k!==NID&&/^[a-z0-9]{12}\.[a-z0-9]{4}$/.test(k)).slice(0,80);let nw=0;
@@ -2761,22 +2816,22 @@ function onSync(){const s=NET.ch.presenceState(),keys=Object.keys(s).filter(k=>k
 /* ---------- 我的狀態 → 大家：只在改變時送（免費版每秒 100 則，不逐格傳座標） ---------- */
 const tosend=(ev,p)=>{if(realOn()&&NET.peers.size)NET.ch.send({type:'broadcast',event:ev,payload:{k:NID,...p}})};
 function beat(){if(!realOn()||!running)return;const mt=JSON.stringify(myMeta());if(mt!==NET.meta&&Date.now()-(NET.metaAt||0)>1500){NET.meta=mt;NET.metaAt=Date.now();NET.ch.track(myMeta())}
-  const r=Math.round,o={f:floor,x:r(me.x),y:r(me.y),d:me.dir};let key,now=Date.now();const bed=me.bed??body?.bed;
+  const r=Math.round,o={f:floor,x:r(me.x),y:r(me.y),d:me.dir},fl=floor>=9?floor+'h'+me.hr:floor;if(floor>=9)o.h=me.hr;let key,now=Date.now();const bed=me.bed??body?.bed;
   if(bed!=null){o.f=3;o.b=bed;key='b'+bed}
-  else if(me.sit){o.s=W[floor].sits.indexOf(me.sit);key='s'+floor+'.'+o.s}
+  else if(me.sit){o.s=W[floor].sits.indexOf(me.sit);key='s'+fl+'.'+o.s}
   else if(me.keyed&&me.mov){if(now-NET.lastAt<350)return;o.r=me.run||keys.Shift?1:0;o.m=1;key='k'+now}
-  else if(me.path.length){const e=me.path.at(-1);o.p=[r(e[0]),r(e[1])];o.r=me.run?1:0;key='p'+floor+'.'+o.p}
-  else{key='p'+floor+'.'+[o.x,o.y];if(NET.at&&NET.at[0]===floor&&Math.hypot(NET.at[1]-o.x,NET.at[2]-o.y)<14&&'pk'.includes(NET.last[0]))key=NET.last}
-  if(key===NET.last)return;NET.last=key;NET.lastAt=now;NET.at=[floor,...(o.p||[o.x,o.y])];tosend('mv',o)}
+  else if(me.path.length){const e=me.path.at(-1);o.p=[r(e[0]),r(e[1])];o.r=me.run?1:0;key='p'+fl+'.'+o.p}
+  else{key='p'+fl+'.'+[o.x,o.y];if(NET.at&&NET.at[0]===fl&&Math.hypot(NET.at[1]-o.x,NET.at[2]-o.y)<14&&'pk'.includes(NET.last[0]))key=NET.last}
+  if(key===NET.last)return;NET.last=key;NET.lastAt=now;NET.at=[fl,...(o.p||[o.x,o.y])];tosend('mv',o)}
 setInterval(beat,120);
 /* ---------- 大家 → 我的畫面 ---------- */
 const lim=(e,k,ms)=>{const n=Date.now();if(n-(e.cr[k]||0)<ms)return false;e.cr[k]=n;return true};
 const freeBed=(e,i)=>{const b=W[3].beds[i];if(b.who&&b.who!==e.id){const o=ents.find(x=>x.id===b.who);if(o&&o.kind==='bot'&&!o.real){const n=W[3].beds.find(x=>!x.who&&x.i!==i);if(n)putBed(o,n.i)}else return W[3].beds.find(x=>!x.who)?.i}return i};
-function rxMove(e,p){const f=nz(p.f,1,7)|0,F=W[f],x=nz(p.x,0,F.w),y=nz(p.y,0,F.h);e.act=null;
+function rxMove(e,p){const f=nz(p.f,1,11)|0,F=W[f],hr=f>=9?nz(p.h,0,999)|0:0,mvR=hr!==(e.hr||0),x=nz(p.x,0,F.w),y=nz(p.y,0,F.h);e.act=null;
   if(p.b!=null){let i=nz(p.b,0,W[3].beds.length-1)|0;if(e.bed===i)return;if(e.sit)standEnt(e);if(e.bed!=null)W[3].beds[e.bed].who=null;e.path=[];e.want=null;e.mov=false;i=freeBed(e,i);if(i!=null)putBed(e,i);return}
   if(e.bed!=null){W[3].beds[e.bed].who=null;e.bed=null;e.floor=0}
-  const s=p.s!=null?(F.sits||[])[nz(p.s,0,999)|0]:null;if(e.sit){if(s===e.sit)return;standEnt(e)}e.want=null;
-  if(e.floor!==f||Math.hypot(e.x-x,e.y-y)>240||f!==floor||!running){e.floor=f;[e.x,e.y]=s||free(F,x,y)?[x,y]:near(F,x,y)||[x,y];e.path=[]}
+  let s=p.s!=null?(F.sits||[])[nz(p.s,0,999)|0]:null;if(s&&!htSitOk(e,s,hr))s=null;if(e.sit){if(s===e.sit&&!mvR)return;standEnt(e)}e.hr=hr;e.want=null;
+  if(e.floor!==f||mvR||Math.hypot(e.x-x,e.y-y)>240||f!==floor||!running){e.floor=f;[e.x,e.y]=s||free(F,x,y)?[x,y]:near(F,x,y)||[x,y];e.path=[]}
   e.run=p.r===1;e.keep=p.m===1?tick+.55:0;const go=s?[s.x,s.y+34]:Array.isArray(p.p)?[nz(p.p[0],0,F.w),nz(p.p[1],0,F.h)]:[x,y];
   if(s){const w=s.who&&ents.find(o=>o.id===s.who);if(w&&w!==e&&(w.kind==='bot'&&!w.real||w.kind==='comp'))standEnt(w)}
   if(s&&(f!==floor||Math.hypot(e.x-go[0],e.y-go[1])<150)){sitEnt(e,s);return}
@@ -2786,17 +2841,17 @@ const RX={mv:rxMove,
   duo(e,p){if(!DUOS[p.a]||!lim(e,'u',1500)||e.bed!=null)return;const c=comps.get(e.id);if(c)duoGo(e,c,p.a)},
   act(e,p){if(!ACTS.some(a=>a[0]===p.a)||!lim(e,'a',400))return;e.path=[];e.mov=false;act(e,p.a,p.a==='dance'?20:4);if(visible(e)){if(p.a==='heart')burst('💗',e.x,e.y-130,8);if(p.a==='toast')burst('✨',e.x,e.y-140,4);if(p.a==='clap'&&e.floor===1&&Math.hypot(e.x-1516,e.y-760)<700&&stageBow<=0)stageBow=3.4}},
   chat(e,p){if(!lim(e,'c',700)||muted.has(e.id))return;const t=tx(p.t,60).trim();if(!t)return;p.g?log(nz(p.f,1,7)|0,e.name,'👻 '+censor(t)):chatIn(e,t);if(visible(e))Snd.play('msg')},
-  ann(e,p){if(!lim(e,'n',4000))return;const t=censor(tx(p.t,60));if(e.role!=='founder'&&!t.includes(e.name))return;marquee(t,e.role==='founder');[1,2,3,4,5,6,7].forEach(f=>log(f,null,t))},
+  ann(e,p){if(!lim(e,'n',4000))return;const t=censor(tx(p.t,60));if(e.role!=='founder'&&!t.includes(e.name))return;marquee(t,e.role==='founder');[1,2,3,4,5,6,7,8].forEach(f=>log(f,null,t))},
   cheer(e,p){if(!lim(e,'h',8000))return;const n=nz(p.n,0,50,0)|0;Snd.play('cheers');act(e,'toast',4);if(n&&me.bed==null&&!me.ghost){addSta(n);act(me,'toast',3);toast(`${e.name} 請全場，體力 +${n}`)}},
   party(e,p){if(!lim(e,'y',20000))return;Snd.play('champagne');partyUntil=Date.now()+18e4;partyBy={name:e.name,look:e.look,big:!!p.b};if(floor===1)burst('gold',cam.x,cam.y,90)},
   treat(e,p){if(!lim(e,'r',900))return;const to=p.to===NID?me:NET.peers.get(p.to);if(!to)return;const m=censor(tx(p.n,14)),sh=p.h===1,n=nz(p.s,0,60,0)|0,nm=to===me?S.profile.name:to.name;act(e,'toast',3.5);if(to.bed==null)act(to,'toast',3.5);log(chanOf(e),null,`🥂 ${e.name} 請 ${nm} 喝${sh?'一杯 Shot':'「'+m+'」'}`);
     if(to===me){Snd.play('clink');if(!me.ghost)addSta(n);toast(`🥂 ${e.name} 請妳喝${sh?'一杯 Shot':'「'+m+'」'}${n?`，體力 +${n}`:''}`);if(visible(e))burst('🥂',e.x,e.y-130,5)}}};
-const rx=(ev,p)=>{const e=p&&NET.peers.get(p.k);if(!e||S.blocked.some(b=>b.id===e.id)||!running)return;const n=Date.now()/1000|0;if(e.cr.s!==n){e.cr.s=n;e.cr.q=0}if(++e.cr.q>12)return;try{RX[ev](e,p)}catch(x){console.warn('net',ev,x)}};   // 單一玩家每秒最多處理 12 則，洗頻的直接丟掉
+const rx=(ev,p)=>{const e=p&&NET.peers.get(p.k);if(!e||S.blocked.some(b=>b.id===e.id)||!running)return;if(ev==='chat'&&p.h&&(e.floor<9||!visible(e)))return;const n=Date.now()/1000|0;if(e.cr.s!==n){e.cr.s=n;e.cr.q=0}if(++e.cr.q>12)return;try{RX[ev](e,p)}catch(x){console.warn('net',ev,x)}};   // 單一玩家每秒最多處理 12 則，洗頻的直接丟掉
 /* ---------- 本機事件轉送 ---------- */
 let roomTip=0;
 Net.send=function(t,p){this.emit('local:'+t,p);if(!realOn())return;const to=p&&p.to&&BOTS.find(b=>b.id===p.to);
   if(t==='action')tosend('act',{a:p.a});
-  else if(t==='chat'){if(typeof p.floor==='number')tosend('chat',{t:p.text,f:p.floor,g:p.ghost?1:0});else if(!roomTip&&NET.peers.size){roomTip=1;toast('包廂聊天還沒連線，現在只有妳自己看得到')}}
+  else if(t==='chat'){if(floor>=9)tosend('chat',{t:p.text,f:floor,h:me.hr});else if(typeof p.floor==='number')tosend('chat',{t:p.text,f:p.floor,g:p.ghost?1:0});else if(!roomTip&&NET.peers.size){roomTip=1;toast('包廂聊天還沒連線，現在只有妳自己看得到')}}
   else if(t==='announce'){if(S.profile&&(p.text.includes(S.profile.name)||p.text.startsWith('👑 酒吧老闆'))&&!p.sim)tosend('ann',{t:p.text})}
   else if(t==='cheer')tosend('cheer',{n:p.n});else if(t==='party')tosend('party',{b:p.big?1:0});
   else if(t==='treat'&&to?.real)tosend('treat',{to:to.key,n:p.name,s:p.sta,h:p.shot?1:0})};
@@ -2835,9 +2890,9 @@ function simShow(){for(const e of BOTS){if(e.real)continue;if(!S.set.sim&&!remov
     else if(S.set.sim&&simOff.has(e.id)){simOff.delete(e.id);removed.delete(e.id);if(e.bed!=null){const b=W[3].beds[e.bed],n=b.who?W[3].beds.find(x=>!x.who):b;if(n)putBed(e,n.i)}else if(e.sim0&&!e.sit&&seatFree(e.floor,e.sim0))sitEnt(e,e.sim0);e.sim0=null}}
   /* 虛擬玩家開的包廂也跟著收起來，變成空包廂 */
   for(const r of W[4].rooms){if(r.st&&simOff.has(r.st.host)){r.sim0=r.st;r.st=null}else if(r.sim0&&S.set.sim){if(!r.st)r.st=r.sim0;r.sim0=null}}roomGrid();hud()}
-function realCard(e){const b=sheet('小名片',`<div class="avp">${av(e.look,{head:1})}<div><b class="nm2">${esc(e.name)}</b><span class="tag ok">真人</span><span class="tag">Lv.${e.lv} ${lvTitle(e.lv)}</span>${e.wife?`<span class="tag">💍 老婆是${esc(npcOf(e.wife).name)}${e.wifeRing?`・${esc(M('ring_'+e.wifeRing).name)}`:''}</span>`:''}${e.title?`<span class="tag">👑 ${esc(e.title)}</span>`:''}${e.look.badge?`<span class="tag">💭 ${esc(e.look.badge)}</span>`:''}<p class="mut">${e.bed!=null?'在 3F 睡覺中':'在 '+FLOORS[e.floor].tag}</p></div></div>
+function realCard(e){const b=sheet('小名片',`<div class="avp">${av(e.look,{head:1})}<div><b class="nm2">${esc(e.name)}</b><span class="tag ok">真人</span><span class="tag">Lv.${e.lv} ${lvTitle(e.lv)}</span>${e.wife?`<span class="tag">💍 老婆是${esc(npcOf(e.wife).name)}${e.wifeRing?`・${esc(M('ring_'+e.wifeRing).name)}`:''}</span>`:''}${e.title?`<span class="tag">👑 ${esc(e.title)}</span>`:''}${e.look.badge?`<span class="tag">💭 ${esc(e.look.badge)}</span>`:''}<p class="mut">${e.bed!=null?'在 3F 睡覺中':e.floor>=9?'在 5F 旅館休息':'在 '+FLOORS[e.floor].tag}</p></div></div>
    ${e.floor!==floor?'<button class="b o w" data-find>去找她</button>':''}<button class="b g w" data-treat>🥂 請她喝一杯<small class="sub">Shot ${fmt(M('gift').price)} 幣起，也可以選調酒</small></button><button class="b o s" data-mute>${muted.has(e.id)?'解除靜音':'靜音她（她不會知道）'}</button><p class="mut">照片、社群帳號和私訊，等帳號功能開放後才會出現。</p>`,{cls:'sweet',head:`<button class="b o s" data-rp>${ic('flag')}檢舉 / 封鎖</button>`});
-  on(b.parentElement,'[data-rp]',()=>report(e));on(b,'[data-treat]',()=>BOTS.includes(e)?treat(e):toast('她剛剛離開了'));on(b,'[data-mute]',()=>{muteT(e);closeSheet()});on(b,'[data-find]',()=>{closeSheet();if(me.bed!=null||me.ghost)return toast('先起床再去找她');goFloor(e.floor,e.bed!=null?bedside(W[3].beds[e.bed]):[e.x+50,e.y+30])})}
+  on(b.parentElement,'[data-rp]',()=>report(e));on(b,'[data-treat]',()=>BOTS.includes(e)?treat(e):toast('她剛剛離開了'));on(b,'[data-mute]',()=>{muteT(e);closeSheet()});on(b,'[data-find]',()=>{closeSheet();if(me.bed!=null||me.ghost)return toast('先起床再去找她');if(e.floor>=9){toast('她在旅館客房，先到 5F 櫃檯登記');return floor===8?0:goFloor(8)}goFloor(e.floor,e.bed!=null?bedside(W[3].beds[e.bed]):[e.x+50,e.y+30])})}
 $('#hOn').onclick=()=>{Snd.play('tap');whoSheet()};
 
 /* ============================================================
@@ -2981,7 +3036,9 @@ const WED={
   vanessa:{fav:'ruby',favT:'紅得這麼大方，連燈光都吃不掉它。妳還記得口紅那件事呀。',ask:['哎呀，妳躲在扇子後面藏什麼？','……這不是道具對不對。妳的手在抖，我的也是。'],yes:['我唱了那麼多首情歌，都是替別人唱的。','今天終於有一首，主角是我。','我願意。妳要負責聽我唱一輩子喔。'],
     say:['老婆～今天的口紅，是準備給妳弄花的。','走慢一點嘛，我想多挽妳一下。','和聲、主唱我都不要了，我要當妳的老婆。'],div:'……好。最後這一句，就讓我清唱完吧。',cold:['唉呀，這位客人，我們認識嗎？','我今天嗓子不舒服，不方便說話。'],coldG:'扇子擋著呢，看不到妳送什麼。',other:'噓，別要簽名，我現在是別人的老婆。'},
   claire:{fav:'gold',favT:'是金的！真的金的！我不是愛錢喔，我是覺得，它不會褪色，很像妳對我。',ask:['妳、妳幹嘛突然那麼正經……我會怕啦！','等一下，這個不是粉絲禮物吧？這是那個吧？！'],yes:['我練過一百種笑，結果現在一種都用不出來！','嗚……好醜，不要看！……不對，妳看，這個才是真的。','我願意！從今天開始，我只對妳營業！'],
-    say:['老婆！那邊有吃的！快走！','誰剛剛偷看妳？我瞪回去了，放心。','不用比愛心了吧？我整個人都給妳了欸。'],div:'……沒關係，我最會笑了。妳看，我笑得出來……',cold:['您好～歡迎光臨～（面無表情）','不要叫我克萊爾，跟妳不熟。'],coldG:'謝謝您的支持～（放到旁邊）',other:'嗨嗨～今天是私人行程喔！這是我老婆！'}};
+    say:['老婆！那邊有吃的！快走！','誰剛剛偷看妳？我瞪回去了，放心。','不用比愛心了吧？我整個人都給妳了欸。'],div:'……沒關係，我最會笑了。妳看，我笑得出來……',cold:['您好～歡迎光臨～（面無表情）','不要叫我克萊爾，跟妳不熟。'],coldG:'謝謝您的支持～（放到旁邊）',other:'嗨嗨～今天是私人行程喔！這是我老婆！'},
+  liuli:{fav:'silver',favT:'素圈。……妳沒有挑最貴的，也沒有挑最亮的。妳挑了會一直陪著我的那一種。',ask:['……妳沒有問我標價，也沒有問我適不適合。','妳只是牽著我的手。……所以，是那個意思嗎？'],yes:['我戴過一千多只戒指，每一只都美得像真的。','可是這一只戴上來的時候，我才知道，真的，是會掉眼淚的。','我願意。從今天起，這隻手不外借了。'],
+    say:['老婆。……原來這兩個字，含在嘴裡是甜的。','今天不用站在櫥窗裡，只要站在妳旁邊。','有人誇我美，我說，是因為有人好好愛著我。'],div:'……我知道了。請妳先轉過去，我碎掉的樣子，不想讓妳看到。',cold:['歡迎光臨。需要試戴的話，請找阿玥。','請不要碰展示櫃。……也不要碰我。'],coldG:'謝謝。我不缺漂亮的東西。',other:'今天不試戴。這隻手，有人牽了。'}};
 S.cold=S.cold||{};if(S.wed&&!WED[S.wed.id])S.wed=null;
 const wedIs=id=>!!S.wed&&S.wed.id===id, wedT=id=>npcOf(id).name+'的老婆', isCold=id=>!!S.cold[id]&&loveV(id)<WEDC.back;
 function away(id){return!!(S.wed&&S.wed.out&&S.wed.id===id)}   // 有分身跟著我；本人一直留在原本的位子工作
@@ -3003,7 +3060,7 @@ function wedTalk(e){const o=S.wed.out,d=Math.max(1,Math.floor((Date.now()-S.wed.
 function wedOff(e){wTalk(e,[`（真的要和${e.name}離婚嗎？\n她會很難過，好感會變成 ${WEDC.div}，要從頭追回來。戒指也拿不回來。）`],[{t:'還是不要了',c:'g',f:()=>wedTalk(e)},{t:'確定離婚',f(){const id=e.id,t=wedT(id);S.wed=null;S.cold[id]=1;S.love[id]=WEDC.div;S.loveChat[id]=dayKey();S.qTitle=S.qTitle.filter(x=>x!==t);if(S.title===t)S.title=me.title='';save();wedSync();Snd.play('tap');talk(e,[loveT(WED[id].div)],[{t:'……'}],{aff:1,noq:1})}}],{mood:''})}
 /* ---------- 親一口、抱抱：兩隻小人面對面靠過去 ----------
    DUOS：T＝總秒數，gap＝兩人站多近，lean＝身體往前傾多少，at＝碰到的那一刻；別的玩家也看得到（廣播 duo） */
-const DUOS={kiss:{T:3.7,gap:86,lean:.13,at:1.05,to:2.5},hug:{T:4.2,gap:54,lean:.07,at:.8,to:3.4}};
+const DUOS={kiss:{T:3.7,gap:110,lean:.13,at:1.05,to:2.5},hug:{T:4.2,gap:54,lean:.07,at:.8,to:3.4}};
 const WEDX={
   barista:{kiss:['……客人還在看呢。……再一下就好。','比我調過的都甜。配方不外傳。'],hug:'圍裙上有檸檬味，不要嫌棄喔。'},
   reader:{kiss:['妳、妳要親之前先說一聲啦……！','……這一頁，我要折起來。'],hug:'……再抱緊一點。我沒有說話，妳聽錯了。'},
@@ -3014,7 +3071,8 @@ const WEDX={
   dj:{kiss:['……節拍亂了。妳要負責。','再一次。剛剛那下我沒有錄到。'],hug:'別動。我在聽妳的心跳，現在 128。'},
   sera:{kiss:['……隊長的表情管理，剛剛失敗了。','燈關掉再親。……不關也可以。'],hug:'站穩了。妳可以整個人靠過來。'},
   vanessa:{kiss:['哎呀，口紅真的被妳弄花了。……好開心。','這一段副歌，我想再唱一次。'],hug:'抱久一點嘛，安可不用錢的。'},
-  claire:{kiss:['嗚哇！心臟停了一下！真的！','現在這個臉紅不是營業的喔！'],hug:'嘿嘿，抓到妳了，今天不放了！'}};
+  claire:{kiss:['嗚哇！心臟停了一下！真的！','現在這個臉紅不是營業的喔！'],hug:'嘿嘿，抓到妳了，今天不放了！'},
+  liuli:{kiss:['……玻璃遇到熱，會起霧的。妳看，我現在什麼都看不清楚了。','比戴上任何一只戒指，都要亮。'],hug:'抱緊一點沒關係。我不會碎的，在妳懷裡不會。'}};
 const duoOn=e=>e.duo&&tick<e.duo.t0+DUOS[e.duo.k].T?e.duo:null, duoEnd=c=>{c.duo=c.o.duo=null;c.re=0};
 const ez=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
 /* 靠近的程度 0～1；ez＝慢慢開始、慢慢停 */
@@ -3022,21 +3080,20 @@ const duoK=(d,t=tick-d.t0)=>{const D=DUOS[d.k];return ez(D.at-.42,D.at,t)*(1-ez(
 function duoGo(o,c,k){const F=W[o.floor],D=DUOS[k].gap*K;if(!F||!c)return false;const both=o.sit&&c.sit;if(!both)wedUp(c);let s=c.floor===o.floor&&Math.hypot(c.x-o.x,c.y-o.y)<300?(c.x>=o.x?1:-1):-(o.dir||1);if(!both&&!free(F,o.x+s*D,o.y)&&free(F,o.x-s*D,o.y))s=-s;
   if(c.floor!==o.floor||Math.hypot(c.x-o.x,c.y-o.y)>300){c.floor=o.floor;c.x=o.x+s*D*1.7;c.y=o.y+1}c.path=[];c.mov=c.back=c.run=false;c.act=o.act=null;c.bub=null;o.back=false;o.dir=s;c.dir=-s;o.duo=c.duo={k,t0:tick,s,x:c.x,y:c.y,o,hit:0};return true}
 function duoStep(c,o){const d=c.duo,D=DUOS[d.k],t=tick-d.t0,q=ez(0,.55,t);if(!c.sit){c.x=d.x+(o.x+d.s*D.gap*K-d.x)*q;c.y=d.y+(o.y+1-d.y)*q}c.dir=-d.s;o.dir=d.s;
-  if(t>=D.at&&!d.hit){d.hit=1;if(visible(o)){burst('💗',(o.x+c.x)/2,o.y-150*K,d.k==='kiss'?9:6);if(c.own)Snd.play(d.k==='kiss'?'reveal':'claim')}}
+  if(t>=D.at&&!d.hit){d.hit=1;if(visible(o)){const mx=(o.x+c.x)/2,my=(o.y+c.y)/2;if(d.k==='kiss'){parts.push({k:'txt',ch:'💋',x:mx,y:my-128*K,vx:0,vy:-34,l:1.5,s:40});for(const[a,v,s]of[[-46,-62,34],[44,-70,38],[-20,-96,26],[22,-104,30],[-70,-40,22],[68,-44,22]])parts.push({k:'txt',ch:'💗',x:mx+a*.25,y:my-118*K,vx:a,vy:v,l:1.7,s})}else burst('💗',mx,my-150*K,6);if(c.own)Snd.play(d.k==='kiss'?'reveal':'claim')}}
   if(t>=D.to+.3&&d.hit<2){d.hit=2;if(c.own){const L=WEDX[c.npc][d.k];say(c,loveT(Array.isArray(L)?pick(L.filter(x=>x!==duoLast)):L));duoLast=c.bub}}}
 let duoLast='';
 const duoPose=d=>{const t=tick-d.t0,D=DUOS[d.k];return duoK(d,t)>.35?[d.k,d.k]:t<.5?['idle','']:['idle','blush']};
-const duoDraw=(d,e)=>{const s=e===d.o?d.s:-d.s,k=duoK(d);return{s,rot:s*DUOS[d.k].lean*k+(d.k==='hug'?Math.sin(tick*3)*.022*k:0),up:d.k==='kiss'?Math.abs(Math.sin(k*3.14))*3:0}};
+const duoDraw=(d,e)=>{const s=e===d.o?d.s:-d.s,k=duoK(d);const o=d.o,c=o===e?comps.get(o===me?'me':o.id):e,sit=c&&c.sit&&o.sit;return{s,dx:sit?-s*Math.max(0,DUOS[d.k].gap*K-Math.abs(o.x-c.x))/2*k:0,dy:sit?((o.y+c.y)/2-e.y)*k:0,rot:s*DUOS[d.k].lean*k+(d.k==='hug'?Math.sin(tick*3)*.022*k:0),up:d.k==='kiss'?Math.abs(Math.sin(k*3.14))*3:0}};
 /* 我和老婆（沒跟在身邊就先叫過來） */
 function wedDuo(k){if(!S.wed)return;if(me.bed!=null||me.ghost)return toast('先起床再說');if(me.duo&&duoOn(me))return;{const c=comps.get('me');if(me.sit&&!(c&&c.sit))standEnt(me)}me.path=[];me.todo=null;me.mov=false;if(!S.wed.out){S.wed.out=true;save();toast(`${npcOf(S.wed.id).name}過來了`)}wedSync();const c=comps.get('me');if(!duoGo(me,c,k))return;setTimeout(()=>duoOn(me)&&tosend('duo',{a:k}),350)}   // 等位置先同步出去，別人才會看到同一個畫面
 /* 名牌往外側讓開，不和主人的名牌疊在一起 */
-const tagOff=c=>{const dx=c.x-c.o.x;return c.floor!==c.o.floor||Math.abs(c.y-c.o.y)>70||Math.abs(dx)>110?0:(dx<0?-1:1)*(roleOf(c.o)==='founder'?44:18)};
+const tagOff=c=>{const dx=c.x-c.o.x;return c.floor!==c.o.floor||Math.abs(c.y-c.o.y)>70||Math.abs(dx)>110?0:(dx<0?-1:1)*(roleOf(c.o)==='founder'?26:10)};
 /* ---------- 跟在身後 ---------- */
 const comps=new Map();
 function wedSync(){const want=new Map();if(running&&S.wed&&S.wed.out&&!me.ghost)want.set('me',[me,S.wed.id]);for(const e of reals())if(e.wife&&e.wifeOut&&!removed.has(e.id)&&!S.blocked.some(b=>b.id===e.id))want.set(e.id,[e,e.wife]);
   for(const[k,c]of comps)if(!want.has(k)||want.get(k)[1]!==c.npc){comps.delete(k);wedUp(c);const i=ents.indexOf(c);if(i>=0)ents.splice(i,1);if(talkingTo===c)talkingTo=null}
-  for(const[k,[o,id]]of want)if(!comps.has(k)){const n=npcOf(id),c={id:'wed_'+k,kind:'comp',npc:id,own:k==='me',o,name:n.name,look:n.look,floor:0,x:o.x,y:o.y,dir:o.dir,path:[],t0:rnd(0,4),re:0,idle:rnd(15,30),big:1};comps.set(k,c);ents.push(c)}
-  for(const c of comps.values())c.sub=`♥ ${c.o.name}的老婆`}
+  for(const[k,[o,id]]of want)if(!comps.has(k)){const n=npcOf(id),c={id:'wed_'+k,kind:'comp',npc:id,own:k==='me',o,name:n.name,look:n.look,floor:0,x:o.x,y:o.y,dir:o.dir,path:[],t0:rnd(0,4),re:0,idle:rnd(15,30),big:1};comps.set(k,c);ents.push(c)}}   // 頭上只寫名字，不寫是誰的老婆
 setInterval(wedSync,500);
 function wedMove(c,dt){const o=c.o,F=W[o.floor];if(!F)return;const f=(g)=>c.own?g():asBot(F,c,g);c.hide=o.bed!=null||!!o.ghost;if(c.hide){wedUp(c);c.floor=0;return}
   const k=o.sit?o.sit:o,tx=k.x-(o.dir||1)*(o.sit?74:60),ty=k.y+(o.sit?40:-5),d=Math.hypot(c.x-tx,c.y-ty);
@@ -3051,11 +3108,11 @@ function wedMove(c,dt){const o=c.o,F=W[o.floor];if(!F)return;const f=(g)=>c.own?
 /* 我坐下時，旁邊有空位她就一起坐；我站起來她也站起來 */
 function wedUp(c){if(c.sit){c.sit.who=null;c.sit=null;c.gl=null}}
 function wedSit(c,o,F){const s=o.sit;if(c.sit){if(s&&c.floor===o.floor&&c.by===s&&c.sit.who===c.id)return true;const n=c.floor===o.floor;if(n)standEnt(c);else wedUp(c);return false}
-  if(!s||c.floor!==o.floor||(o.gl&&o.gl.t>0)||Math.hypot(c.x-s.x,c.y-s.y)>190)return false;let b=null,bd=115;for(const q of F.sits)if(q!==s&&q.room===s.room){const k=Math.hypot(q.x-s.x,(q.y-s.y)*1.2);if(k<bd&&seatFree(o.floor,q)){bd=k;b=q}}
+  if(!s||c.floor!==o.floor||(o.gl&&o.gl.t>0)||Math.hypot(c.x-s.x,c.y-s.y)>(s.lie||s.bath?330:190))return false;let b=null,bd=115;for(const q of F.sits)if(q!==s&&q.room===s.room&&!!q.lie===!!s.lie&&!!q.bath===!!s.bath){const k=Math.hypot(q.x-s.x,(q.y-s.y)*1.2);if(k<bd&&seatFree(o.floor,q)){bd=k;b=q}}
   if(!b||!sitEnt(c,b))return false;c.by=s;return true}
-function wedIdle(c,o,dt){
+function wedIdle(c,o,dt){if(c.sit&&(c.sit.lie||c.sit.bath))return;   // 床上、浴缸裡的台詞由 19hotel.js 說
   if(!c.mov&&o.act&&!c.act&&['dance','toast','heart','clap','wave','spin'].includes(o.act))act(c,o.act,Math.max(.6,o.actT||2));
-  c.idle-=dt;if(c.idle<0){c.idle=rnd(35,70);if(c.mov||c.act)return;act(c,pick(['blush','heart','wave']),2.6);if(c.own&&!$('#talk')&&!sheetEl)say(c,loveT(pick(WED[c.npc].say)))}}
+  c.idle-=dt;if(c.idle<0){c.idle=rnd(35,70);if(c.mov||c.act)return;act(c,pick(['blush','heart','wave']),2.6);if(c.own&&!$('#talk')&&!sheetEl)say(c,inHotel()?pillow(c.npc):loveT(pick(WED[c.npc].say)))}}
 function wedTap(c){if(c.own){asWife=true;return affTalk(npcOf(c.npc))}const n=npcOf(c.npc);talk(n,[WED[c.npc].other],[{t:`看看${c.o.name}的名片`,c:'g',f:()=>BOTS.includes(c.o)?card(c.o):toast('她剛剛離開了')},{t:'不打擾妳們'}],{noq:1,mood:'blush'})}
 const wedXY=id=>{const c=away(id)&&(wifeNow(npcOf(id))||!byHer(npcOf(id)))&&comps.get('me');return c&&c.floor===floor?[c.x,c.y-120*K]:null};
 
@@ -3066,13 +3123,182 @@ function ringShop(k){if(noGhost())return;if(typeof k==='string')ringSel=k;const 
    <p class="mut">手上有 ${fmt(S.coins)} 月光幣。好感 100 並完成四段主線，就能帶著戒指去求婚。聽說每個人都有最想要的那一只，猜不到就問問阿玥。</p>${S.boss?'<button class="b o w" data-ed>✏️ 修改戒指價格</button>':''}`);
   on(b,'[data-r]',x=>{Snd.play('tap');const y=b.scrollTop;ringShop(x.dataset.r);$('.sheet .body').scrollTop=y});on(b,'[data-ed]',editMenu);
   on(b,'[data-buy]',()=>{{const w=bagNo(S.rings,ringSel);if(w)return bagFull(w)}if(!pay(m.price))return;S.rings={...(S.rings||{}),[ringSel]:n+1};save();Snd.play('buy');burst('✨',me.x,me.y-110,10);log(floor,null,`${S.profile.name} 買了「${m.name}」`);toast(`「${m.name}」包好了，祝妳成功`);ringShop(ringSel)})}
-const YUE={barista:'Mina 來看過戒指。她說做吧台的，越簡單越好，不然洗杯子要一直拿下來。',reader:'茉莉嘴上說只是路過，結果在深藍色那只前面站了十分鐘。',clerk:'小喬每天下班都貼在櫥窗上，看那只有兩個月亮的。',sleeper:'桃子試戴過一次，她說不要會卡到棉被的。最輕的是素圈喔。',coco:'Coco 跟我說，要戴就戴最嗆的顏色。妳猜是紅的還是藍的？',nina:'Nina 拿放大鏡看過古法金的紋路，還問我是不是一鎚一鎚敲的。',dj:'Luna 不喜歡太閃的，她說要靠近才看得到的才算數。',sera:'賽拉問過我，哪一只在燈全暗的時候還會亮。',vanessa:'凡妮莎怕舞台燈把顏色吃掉，所以只看紅寶石。',claire:'克萊爾一進門就問：「有沒有真的金的！」'};
+const YUE={liuli:'琉璃？她把最貴的都戴過一輪了。可是每天下班前，會偷偷多看那只最簡單的素圈一眼。',barista:'Mina 來看過戒指。她說做吧台的，越簡單越好，不然洗杯子要一直拿下來。',reader:'茉莉嘴上說只是路過，結果在深藍色那只前面站了十分鐘。',clerk:'小喬每天下班都貼在櫥窗上，看那只有兩個月亮的。',sleeper:'桃子試戴過一次，她說不要會卡到棉被的。最輕的是素圈喔。',coco:'Coco 跟我說，要戴就戴最嗆的顏色。妳猜是紅的還是藍的？',nina:'Nina 拿放大鏡看過古法金的紋路，還問我是不是一鎚一鎚敲的。',dj:'Luna 不喜歡太閃的，她說要靠近才看得到的才算數。',sera:'賽拉問過我，哪一只在燈全暗的時候還會亮。',vanessa:'凡妮莎怕舞台燈把顏色吃掉，所以只看紅寶石。',claire:'克萊爾一進門就問：「有沒有真的金的！」'};
 function yueTalk(e,L){talk(e,L||[pick(['歡迎光臨，我是阿玥。這裡每一只戒指，都在等一個不敢開口的人。','慢慢看，不用急。挑戒指跟挑人一樣，第一眼就知道了。','金子不會變，人會。所以要挑一個妳想一直對她好的人。'])],[{t:'💍 看戒指',c:'g',f:()=>ringShop()},{t:'💬 她會喜歡哪一只？',f:()=>yueHint(e)},{t:'🥂 請她喝一杯',f:()=>treat(e)},{t:'先逛逛'}])}
-function yueHint(e){const l=Object.keys(YUE).filter(k=>!wedIs(k)).sort((a,b)=>loveV(b)-loveV(a)),b=sheet('想問哪一位？',`<p class="mut">誰在哪一只前面站了多久，阿玥都記得。</p><div class="goods">${l.map(k=>`<button data-h="${k}">${av(npcOf(k).look,{head:1})}<b>${esc(npcOf(k).name)}</b><small>❤️ ${loveV(k)}</small></button>`).join('')}</div>`);on(b,'[data-h]',x=>{Snd.play('tap');closeSheet();yueTalk(e,[YUE[x.dataset.h]])})}
+function yueHint(e){const l=Object.keys(YUE).filter(k=>!wedIs(k)&&(k!=='liuli'||liuOpen())).sort((a,b)=>loveV(b)-loveV(a)),b=sheet('想問哪一位？',`<p class="mut">誰在哪一只前面站了多久，阿玥都記得。</p><div class="goods">${l.map(k=>`<button data-h="${k}">${av(npcOf(k).look,{head:1})}<b>${esc(npcOf(k).name)}</b><small>❤️ ${loveV(k)}</small></button>`).join('')}</div>`);on(b,'[data-h]',x=>{Snd.play('tap');closeSheet();yueTalk(e,[YUE[x.dataset.h]])})}
+/* ---------- 琉璃的隱藏故事：五位好感滿 100 才打開，打開過就一直開著（S.liu） ---------- */
+const LIUN=5, liuCnt=()=>Object.keys(AFF).filter(k=>k!=='liuli'&&(loveV(k)>=100||S.loveReward[k+'_100'])).length, liuOpen=()=>!!S.liu;
+function liuMeet(e){talk(e,['（平常總是先看戒指的她，今天先看了妳。）','……等一下，先不要走。','我在這裡看過很多人。有人來挑永遠，有人來挑面子。','可是妳每次上來，身上都帶著一種……被很多人好好喜歡著的光。','我一直在想，能讓五個人都把心交出去的人，會是什麼樣子。',{t:'今天，可以不看戒指嗎？\n我想讓妳，看看我。',m:'blush'}],[{t:'🌙 好，我想認識妳',c:'g',f(){S.liu=1;save();Snd.play('levelup');burst('💗',me.x,me.y-110,10);burst('gold',e.x,e.y-60,40);toast('🔓 隱藏故事開啟：琉璃');qTick();setTimeout(()=>affTalk(e),900)}},{t:'我先看看戒指',f:()=>liuTalk(e)}],{mood:'blush',noq:1})}
+setInterval(()=>{if(running&&!S.liu&&!S.liuN&&S.tutorial&&!sheetEl&&!$('#talk')&&liuCnt()>=LIUN){S.liuN=1;save();Snd.play('reveal');toast('🌙 4F 的琉璃，好像一直在看妳……')}},5000);
 /* 琉璃：試戴模特兒，把戒指戴給玩家看 */
 const LIU={silver:'素圈。越簡單的東西，越藏不住心意。妳看，是不是很安靜？',rose:'兩個月亮，剛好把手指圈起來。戴上的時候，會有一種被抱住的感覺。',gold:'這只有點重量。答應一輩子的事，本來就不該太輕。',night:'妳再靠近一點……對，現在看到光了嗎？它只給願意靠近的人看。',ruby:'紅寶石要大大方方地戴。喜歡一個人，沒有什麼好躲的。',star:'整間店的燈都在它身上了。……還是妳其實在看我？'};
 function liuTalk(e,L){talk(e,L||[pick(['歡迎光臨，我是琉璃。想看哪一只，我戴給妳看。','常有人說來看戒指，最後都在看我。沒關係，我不收費。','寶石會發光，是因為有人願意看它。人也是一樣的。'])],[{t:'✨ 戴給我看',c:'g',f:()=>liuTry(e)},{t:'💍 看戒指',f:()=>ringShop()},{t:'🥂 請她喝一杯',f:()=>treat(e)},{t:'我只是看看妳'}])}
 let liuLast='';function liuTry(e,k=pick(Object.keys(RING).filter(k=>k!==liuLast))){liuLast=k;const m=M('ring_'+k);act(e,'blush',4);talk(e,[`（她抬起手，指尖上是「${m.name}」。）\n${LIU[k]}`],[{t:`看這只（${fmt(m.price)} 幣）`,c:'g',f:()=>ringShop(k)},{t:'換一只看看',f:()=>liuTry(e)},{t:'我再想想'}],{mood:'blush'})}
+
+/* ============================================================
+   19. 月光旅館：5F 大廳（樓層代號 8）＋三種房型（代號 9、10、11）
+   房號＝6xx／7xx／8xx。同一種房型共用一張場景，用 hr（房號）分開，不同房號的人互相看不到、聽不到
+   S.hotel={no,t,key,open,lamp}：key＝哪一晚（中午 12 點退房）、open＝1 歡迎來訪（預設 0 請勿打擾）、lamp＝燈光 0 亮／1 微暗／2 夜燈
+   雙人床是兩個特別的座位（lie:1），所以老婆會自己躺到旁邊，連線也沿用「坐下」的同步；泡泡浴也是兩個座位（bath:1），只有房主和老婆能用
+   改房價改 HT；改老婆在房間裡的台詞改 ROOMX
+   ============================================================ */
+const HT=[
+  {k:9,n:'月色雅致房',p:500,f:6,sta:5,d:'一張雙人床，一扇看得到月亮的窗。',h:'睡覺回體力快一點'},
+  {k:10,n:'玫瑰套房',p:1200,f:7,sta:8,d:'酒紅色大床、雙人沙發，床頭有新鮮玫瑰。',h:'有泡泡浴，睡覺回體力很快'},
+  {k:11,n:'星空頂樓房',p:3000,f:8,sta:12,d:'躺著就看得到星星，窗邊有花瓣浴缸和香檳。',h:'有泡泡浴，睡覺回體力最快'}];
+const HLAMP=['明亮','微暗','夜燈'], htOf=f=>HT.find(h=>h.k===f);
+const ROOMX={
+  barista:{in:'原來房間長這樣。……今天我不用幫任何人倒酒，只陪妳。',pil:['平常都是我聽客人說話。今晚換我說，說到妳睡著。','手給我。……洗了一整天杯子，妳的手比熱水還暖。','妳身上有我調的酒的味道。我很喜歡。','燈關小一點，我臉紅的時候才不會被妳看到。','再靠過來一點。……對，這個距離，我才睡得著。'],gn:'晚安，老婆。明天第一杯，也是我泡給妳。',gm:'早。我先醒的，看了妳一下子……好啦，看了很久。',ba:['水溫剛好，我試過了。……過來一點，我幫妳把頭髮撥到後面。', '泡泡沾到妳鼻子了。別動，我來。……好了，再看我一下。'],cz:['……等一下，先讓我把燈調暗。', '（她把妳拉進懷裡，下巴輕輕靠在妳頭上）', '聽到了嗎？這裡跳得好快。……今晚，不准妳先睡。']},
+  reader:{in:'只、只有一張床啊。……我當然知道，我又沒有說不好。',pil:['我帶了一本書要唸給妳聽。……算了，妳靠在這裡，我一個字都看不到。','不要一直看我。……也不要不看我。','妳的心跳好大聲。……什麼，是我的？','這一頁停在這裡就好。我不想翻過去。','被子分妳多一點。……才不是想靠過去，是妳那邊比較冷。'],gn:'……晚安。今天夢裡見，不准遲到。',gm:'妳頭髮好亂。……不要動，讓我多看一下。',ba:['妳、妳轉過去啦……好了，可以轉回來了。……還是再等一下。', '霧氣這麼重，眼鏡都看不到了。……所以妳要靠近一點，我才知道是妳。'],cz:['妳、妳靠這麼近，我……我不會說話了。', '（她把臉埋進妳的肩膀，手卻抓得很緊）', '……書上寫的那些，我現在才知道，都寫得太少了。']},
+  clerk:{in:'哇──是雙人床！我可以先跳上去嗎！我要睡妳旁邊！',pil:['欸嘿，妳的枕頭有妳的味道，我要跟妳換！','我們來猜拳，輸的要說一件喜歡對方的事！……我先輸好了。','今天抽到的是同一張床，這是什麼神級隱藏款！','妳再這樣看我，我會整晚都睡不著喔。','小指頭勾著睡好不好？這樣作夢也不會走散！'],gn:'晚安晚安晚安！說三次，才夠一整晚用！',gm:'早安！妳睡覺的時候有笑喔，我都記下來了！',ba:['泡泡大作戰！……欸，妳臉紅是因為水太熱，還是因為我？', '我用泡泡做了一個愛心！給妳！……融掉了，那我再給妳一百個！'],cz:['被子裡是祕密基地！只有我們兩個知道！', '（她鑽過來，鼻尖碰到妳的鼻尖）', '我有一個願望……就是現在這樣。所以，燈可以關了。']},
+  sleeper:{in:'床……是軟的……妳快點過來……就差妳了……',pil:['我睡過這麼多床……有妳的這張……最好睡……','妳的手臂……借我當枕頭……一個晚上就好……每個晚上就好……','唔……不要起來……再抱五分鐘……再五分鐘……','妳好暖……我不用棉被了……','我喜歡妳……這句不是夢話喔……'],gn:'晚安……這次一起作同一個夢……',gm:'唔……天亮了……可是妳還在……那再睡一下……',ba:['好舒服……我可以靠著妳睡著嗎……不會沉下去的，妳抱著我嘛……', '玫瑰花瓣……飄到妳那邊了……我也想飄過去……'],cz:['嗯……再過來一點……這樣才對……', '（她整個人靠上來，像一隻不肯放手的貓）', '今天我不睏喔……因為妳在……我捨不得睡……']},
+  coco:{in:'不錯嘛，燈光很會。過來，讓姊好好看看妳。',pil:['頭髮放下來。……嗯，這樣的妳，只准給我看。','別人看到的是妝後的我，妳看到的是現在的我。賺到了吧。','我的手平常拿剪刀，今天只想拿來摸妳的頭。','妳耳朵紅了。要姊轉過去，還是要姊再靠近一點？','今天誰都不准來預約。這張床，兩個人的。'],gn:'睡吧。明天起來頭髮亂掉，姊負責。',gm:'醒啦？剛睡醒的樣子也很好看，氣死人。',ba:['頭轉過來，姊幫妳洗頭。……閉上眼睛，不准偷看我笑。', '我洗過那麼多客人的頭，只有妳，會讓我手抖。'],cz:['頭髮亂了。……不用弄，這樣很好看。', '（她用指尖，慢慢把妳的瀏海撥開）', '看著姊。……嗯，今晚就這樣看著我睡。']},
+  nina:{in:'房間的布置很用心。不過，我現在只看得到妳。',pil:['把外套給我，我幫妳掛好。……剩下的時間，都是我們的了。','我量過很多人的肩膀，只有妳的，我想一直靠著。','妳說話小聲一點，我就有理由再靠近一點。','今天可以不優雅嗎？我想賴在妳身上，哪裡都不去。','燈光剛剛好。妳看我的樣子，也剛剛好。'],gn:'晚安，我的愛人。夢裡也請穿得暖和一點。',gm:'早安。昨晚妳一直牽著我，我一動也不敢動。',ba:['把肩膀放鬆，今天累了吧。……有我在，不用再撐著了。', '花瓣黏在妳臉上，像是別了一朵花。很美，先別拿掉。'],cz:['鈕釦扣錯了一顆。……故意讓我發現的嗎？', '（她笑著幫妳扣好，聲音低得只有妳聽得見）', '我一向很有耐心。可是抱著妳的時候，一秒都不想等。']},
+  dj:{in:'……好安靜。第一次覺得，沒有音樂也很好聽。',pil:['不要說話。……我在聽妳呼吸，這個節拍我記下來了。','今天的最後一首，是妳。單曲循環。','靠過來。低音要貼著胸口才聽得到，妳知道的。','我很會熬夜。妳呢？……不用回答，陪我聊到睡著就好。','手放這裡。現在幾拍？……都是妳害的。'],gn:'……晚安。耳機收起來了，今晚只聽妳的。',gm:'早。妳睡著之後，我把妳的呼吸聲編進歌裡了。',ba:['水聲的節奏不錯。……加上妳的心跳，剛好是一首歌。', '不用說話。妳看著我就好，我現在什麼都聽不進去。'],cz:['噓。……聽，現在整個世界，只剩我們的節拍。', '（她的額頭抵著妳的額頭）', '這首沒有名字，也不會錄音。……只演奏給妳一個人。']},
+  sera:{in:'門鎖好了。……從現在起，我不是隊長，是妳的人。',pil:['整天都在數拍子。現在讓我靠一下，什麼都不數。','我不太習慣撒嬌。……妳不准笑，我再試一次。','妳的肩膀，比舞台的地板舒服多了。','燈暗了也沒關係，我知道妳在哪裡。','今晚不用走位。妳在哪，我就往哪靠。'],gn:'晚安。明天的鏡子裡，要有我們兩個。',gm:'早。我今天沒有晨練……捨不得把手抽出來。',ba:['……不准笑，我頂著毛巾的樣子只給妳看。', '隊長也會累。讓我靠一下，數到八就好。……好吧，數到八十。'],cz:['隊長的命令：今晚，妳只准看著我。', '（她說完自己先紅了臉，把妳抱得更緊）', '……數到八，我就關燈。一、二……算了，不數了。']},
+  vanessa:{in:'哎呀，玫瑰的味道。妳是想讓人家整晚都心跳加速嗎？',pil:['想聽我唱歌嗎？這次不用麥克風，嘴巴靠在妳耳朵旁邊唱。','口紅我卸掉了。現在怎麼親，都不會留下證據喔。','妳的睫毛在抖。……是因為我靠太近了嗎？','所有的情歌，今晚都只有一個聽眾。','抱緊一點嘛。人家唱了一整天，需要充電。'],gn:'晚安，我的安可。……再親一下才准閉眼。',gm:'早呀。剛睡醒的嗓音，只有妳聽過喔。',ba:['浴室的回音最好聽了。想聽哪一首？人家貼著妳耳朵唱。', '臉好紅喔。是熱水的關係，還是因為妳一直盯著我看？'],cz:['人家的心跳，要不要靠過來聽聽看？', '（她貼著妳的耳朵，哼了一段只有氣音的歌）', '燈關了之後，就不用再演什麼了。……抱我。']},
+  claire:{in:'欸！床好大！……那、那我要睡中間，妳也睡中間！',pil:['在台上我都要笑，在妳旁邊……我可以什麼表情都不用做。','妳不准比我先睡著！……好啦，妳睡，我看著妳。','我有一百種可愛，可是喜歡妳的樣子，只有這一種。','腳好冰，借我放一下！不准躲！','噓，我現在講的是真心話。……好喜歡妳喔。'],gn:'晚安！夢裡有壞人的話，叫我，我去打他！',gm:'早安～♡……欸不是，在妳面前不用營業。早，抱。',ba:['看招！泡泡攻擊！……啊，妳反擊！不公平啦，妳一笑我就輸了！', '在這裡我不用管哪一邊臉上相。反正妳看我的眼神，都一樣。'],cz:['我、我先說好，我現在心跳超大聲，妳不准笑！', '（她閉緊眼睛，飛快地親了妳一下，又躲進被子裡）', '……再來一次，這次換妳。然後……關燈啦，好害羞！']},
+  liuli:{in:'月光照進來了。……今天沒有別人在看，只有妳，真好。',pil:['大家都說我美。可是只有妳，會問我今天累不累。','皇冠放在桌上了。現在的我，妳還喜歡嗎？','妳看，我的手什麼戒指都不用戴，只要妳牽著。','我戴過很多人的承諾。妳的，是我第一次想留下來的。','靠近一點。……我想記住，被妳這樣看著的感覺。'],gn:'晚安。今晚的月亮不用那麼亮，我已經找到妳了。',gm:'早安。醒來第一眼是妳，比任何寶石都好看。',ba:['沒有皇冠、沒有禮服，只有一條毛巾。……妳還是這樣看我，真好。', '水面上有月亮。不用抬頭了，今晚它在我們中間。'],cz:['不要開燈。月光就夠了，這樣我才不會想逃。', '（她把妳的手，輕輕貼在自己的臉頰上）', '記住現在的我。不是很美的那個……是很愛妳的那個。']}};
+/* ---------- 狀態 ---------- */
+me.hr=0;me.hh=null;
+const hrOf=e=>(e.kind==='comp'?e.o:e).hr||0, inHotel=()=>floor>=9, htMine=()=>S.hotel&&S.hotel.key===nightKey()?S.hotel:null;
+const bathing=e=>!!(e.sit&&e.sit.bath), lying=e=>!!(e.sit&&e.sit.lie), htName=()=>me.hr+' 號房';
+function htNo(t){const L=Array.from({length:20},(_,i)=>HT[t].f*100+i+1),used=new Set(reals().map(e=>e.hno));return pick(L.filter(n=>!used.has(n)))||L[0]}
+/* ---------- 櫃檯 ---------- */
+function anTalk(e=npcOf('an'),L){const h=htMine();talk(e,L||[h?`歡迎回來，${h.no} 號房的貴賓。今晚需要什麼嗎？`:pick(['歡迎光臨月光旅館，我是安歌。今晚想住哪一種房間？','晚安。走了一整晚，腳痠了吧？這裡有床，也有安靜。','兩位嗎？……抱歉，我只是看妳的眼睛，好像在想著誰。'])],
+  [...(h?[{t:`🔑 回 ${h.no} 號房`,c:'g',f:()=>htIn(h.no,h.t)}]:[{t:'🛏️ 我要開房間',c:'g',f:htBook}]),{t:'🚪 我來找人',f:htVisit},...(h?[{t:'🔁 換房型',f:htBook},{t:'🧳 退房',f:htOut}]:[]),{t:'先看看'}])}
+const htPic={};function htThumb(k){if(!htPic[k]){const F=W[k],[c,g]=mkCanvas(440,250),s=440/F.w*1.18;g.drawImage(F.bg,(440-F.w*s)/2,250-F.h*s*.93,F.w*s,F.h*s);htPic[k]=c.toDataURL('image/jpeg',.8)}return htPic[k]}
+function htBook(){if(noGhost())return;const h=htMine(),b=sheet('選一間房',`<p class="mut">一晚一間，住到中午 12 點。手上有 ${COIN}${fmt(S.coins)}</p>${HT.map((r,t)=>`<button class="htc" data-t="${t}" ${h&&h.t===t?'disabled':''}><img alt="" src="${htThumb(r.k)}"><span><b>${r.n}</b><small>${r.d}</small><small>${r.h}</small></span><em>${h&&h.t===t?'住宿中':fmt(r.p)+' 幣'}</em></button>`).join('')}`);
+  on(b,'[data-t]',x=>{const t=+x.dataset.t,r=HT[t];if(h&&h.t===t)return;if(!pay(r.p))return;const no=htNo(t);S.hotel={no,t,key:nightKey(),open:0,lamp:1};save();Snd.play('claim');closeSheet();
+    talk(npcOf('an'),[`好的，${r.n}。\n這是 ${no} 號房的鑰匙，請收好。`,S.wed?`${npcOf(S.wed.id).name}也一起上去吧？……兩位，晚安。門牌我先幫妳們掛「請勿打擾」。`:'門牌我先幫妳掛「請勿打擾」。想讓朋友來找妳，進房間再改就好。'],[{t:`🔑 帶我去 ${no} 號房`,c:'g',f:()=>htIn(no,t)},{t:'等等再上去'}])})}
+function htVisit(){const L=realPeople().filter(e=>e.hno),b=sheet('訪客登記',`<p>要找哪一間房的客人？</p><form class="row2" data-f><input id="hNo" inputmode="numeric" maxlength="3" placeholder="輸入房號，例如 612" autocomplete="off" aria-label="房號"><button class="b">登記</button></form>${L.filter(e=>e.hopen).map(e=>`<button class="item" style="text-align:left;width:100%" data-v="${e.hno}"><span class="avp s">${av(e.look,{head:1})}</span><div><b>${esc(e.name)}</b><small>${e.hno} 號房・歡迎來訪</small></div></button>`).join('')||'<p class="mut">現在沒有掛「歡迎來訪」的房間。請朋友進房後，點下方的房號，把門牌改成歡迎來訪。</p>'}`);
+  const go=no=>{const h=htMine();if(h&&h.no===no){closeSheet();return htIn(h.no,h.t)}const e=L.find(x=>x.hno===no);if(!e||!e.hopen){Snd.play('tap');closeSheet();return talk(npcOf('an'),[e?`${no} 號房掛著「請勿打擾」。\n抱歉，我不能帶妳上去。要不要先傳訊息問問她？`:`${no} 號房今晚沒有人入住喔。房號再確認一下？`],[{t:'🚪 再查一次',c:'g',f:htVisit},{t:'知道了'}])}
+    closeSheet();talk(npcOf('an'),[`${no} 號房，${e.name}小姐說歡迎。\n我帶妳上去，請跟我來。`],[{t:'🔑 一起上去',c:'g',f:()=>htIn(no,e.ht,e.key)},{t:'我再想想'}])};
+  $('[data-f]',b).onsubmit=x=>{x.preventDefault();const n=+$('#hNo').value;n>=600&&n<900?go(n):toast('房號是三位數，例如 612')};on(b,'[data-v]',x=>go(+x.dataset.v))}
+/* ---------- 進房、離開、退房 ---------- */
+let htHi='';
+function htIn(no,t,host=null){if(noGhost()||warping)return;me.hr=no;me.hh=host;goFloor(HT[t].k);setTimeout(()=>{toast(host?`進到 ${no} 號房`:`${no} 號房，${HT[t].n}`);chUI();const c=comps.get('me'),k=no+nightKey();if(c&&!host&&htHi!==k){htHi=k;setTimeout(()=>{if(inHotel()&&comps.get('me'))say(comps.get('me'),loveT(ROOMX[c.npc].in))},1300)}},420)}
+function htOut(){const h=htMine();if(!h)return;confirmBox('退房？',`${h.no} 號房會收回，房錢不退。`,'退房',()=>{S.hotel=null;save();if(inHotel()&&!me.hh)goFloor(8);toast('退房完成，期待下次再見')})}
+/* 房卡：門牌、燈光、邀請朋友 */
+function htCard(){const own=!me.hh,h=htMine();if(!own||!h){const e=NET.peers.get(me.hh),b=sheet(htName(),`<p>${e?esc(e.name)+' 的房間。':'這間房的客人離開了。'}聊天只有房裡的人看得到。</p><button class="b w" data-go>離開房間</button>`);return on(b,'[data-go]',()=>{closeSheet();goFloor(8)})}
+  const b=sheet(htName(),`<div><span class="lab">燈光</span><div class="chips">${HLAMP.map((n,i)=>`<button class="chip ${h.lamp===i?'on':''}" data-l="${i}">${n}</button>`).join('')}</div></div>
+   <div><span class="lab">門牌</span><div class="chips">${['請勿打擾','歡迎來訪'].map((n,i)=>`<button class="chip ${h.open===i?'on':''}" data-o="${i}">${n}</button>`).join('')}</div><p class="mut" style="margin-top:6px" data-tip></p></div>
+   <button class="b g w" data-inv>複製邀請給朋友</button><div class="row2"><button class="b o" data-go>離開房間</button><button class="b o" data-out>退房</button></div>`),tip=()=>$('[data-tip]',b).textContent=h.open?`朋友到 5F 櫃檯報 ${h.no}，就能進來找妳。`:'現在只有妳進得來，櫃檯不會告訴別人妳在哪一間。';tip();
+  const sel=(a,i)=>$$(`[data-${a}]`,b).forEach((x,j)=>x.classList.toggle('on',j===i));
+  on(b,'[data-l]',x=>{h.lamp=+x.dataset.l;save();Snd.play('tap');sel('l',h.lamp)});on(b,'[data-o]',x=>{h.open=+x.dataset.o;save();Snd.play('tap');sel('o',h.open);tip()});
+  on(b,'[data-inv]',async x=>{if(!h.open){h.open=1;save();sel('o',1);tip()}const ok=await copyT(`我在 Lazy Moon 月光旅館 ${h.no} 號房，到 5F 櫃檯報房號就能進來：${INVITE}`);toast(ok?'複製好了，貼給朋友吧。門牌已改成歡迎來訪':`房號是 ${h.no}，直接告訴朋友就好`)});
+  on(b,'[data-go]',()=>{closeSheet();goFloor(8)});on(b,'[data-out]',()=>{closeSheet();htOut()})}
+/* ---------- 一起躺下 ---------- */
+/* 來訪的朋友想躺旁邊，要先問過房主；房主點頭才躺得下去 */
+const bedOk=new Set(),bedGive=new Set();
+/* 別人傳來的位置也要檢查：浴缸只收房主，我的床只收我答應過的人 */
+const htSitOk=(e,s,hr)=>!(s.bath&&e.hno!==hr||s.lie&&!me.hh&&me.hr===hr&&e.hno!==hr&&!bedGive.has(e.key+hr));
+let askT=0;
+function htAsk(){if(Date.now()-askT<15000)return toast('已經問過房主了，等她回答');askT=Date.now();tosend('hask',{to:me.hh,h:me.hr});toast('先問問房主，願不願意讓妳躺旁邊')}
+RX.hask=(e,p)=>{if(p.to!==NID||!lim(e,'j',12000)||me.hh||!htMine()||p.h!==me.hr||e.hr!==me.hr||!inHotel())return;Snd.play('msg');const b=sheet(`${e.name}想躺在妳旁邊`,`<p>純蓋棉被聊天。不想的話按「先不要」，她會收到一句委婉的回覆。</p><div class="row2"><button class="b o" data-a="0">先不要</button><button class="b" data-a="1">可以</button></div>`);on(b,'[data-a]',x=>{closeSheet();if(+x.dataset.a)bedGive.add(e.key+me.hr);tosend("hans",{to:e.key,ok:+x.dataset.a})})};
+RX.hans=(e,p)=>{if(p.to!==NID||e.key!==me.hh||!inHotel())return;if(p.ok!==1)return toast('房主今天想自己睡，坐沙發陪她聊天吧');bedOk.add(me.hh+me.hr);toast('房主說可以');htLie()};
+/* 溫存：只抱著、說悄悄話，燈慢慢熄掉就轉場，不畫被子底下的事。只有老婆能選 */
+function htCozy(){const c=comps.get('me');if(!c||!lying(me)||!lying(c))return;const e=npcOf(c.npc),h=htMine();if(h&&h.lamp!==2){h.lamp=2;save()}duoGo(me,c,'hug');setTimeout(()=>{if(!lying(me))return;asWife=true;talk(e,ROOMX[c.npc].cz.map(t=>({t:loveT(t),m:'blush'})),[{t:'🌙 關燈',c:'g',f(){const d=document.createElement('div');d.id='cz';d.innerHTML='<i>🌙</i><p>燈熄了。<br>剩下的，只有月亮知道。</p>';ui.append(d);Snd.play('sleep');requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));setTimeout(()=>{addSta(30);me.wk=c.wk=0},2200);setTimeout(()=>d.classList.remove('on'),4300);setTimeout(()=>{d.remove();const c=comps.get('me');if(c&&lying(me)){c.wk=tick+5;say(c,loveT(ROOMX[c.npc].gn));burst('💗',me.sit.hx+36,me.sit.hy-40,7)}},5600)}}],{aff:1,noq:1,mood:'blush'})},1500)}
+function htLie(){if(!inHotel()||noGhost())return;if(lying(me))return;if(me.hh&&!bedOk.has(me.hh+me.hr))return htAsk();const F=W[floor],s=F.sits.find(s=>s.lie&&seatFree(floor,s)&&!(comps.get('me')&&comps.get('me').sit===s));if(!s)return toast('床上已經躺滿了');walkDo(F.bedAt,()=>{if(sitEnt(me,s)){me.wk=tick+7;me.lt=tick;Snd.play('cloth');save();ctxUI()}})}
+/* 泡泡浴：只露出頭，頭上頂毛巾 */
+function htBath(){if(!inHotel()||noGhost()||bathing(me))return;if(me.hh)return toast('泡泡浴只有房主能泡，朋友可以坐沙發一起泡腳');const F=W[floor],s=F.sits.find(s=>s.bath&&seatFree(floor,s));if(!s)return;walkDo(F.bathAt,()=>{if(sitEnt(me,s)){me.wk=tick+1e6;me.lt=tick;me.bn=0;Snd.play('pour');burst('🫧',s.hx+30,s.hy-20,9);ctxUI()}})}
+function htUp(){if(bathing(me)){standEnt(me);Snd.play('tap');return ctxUI()}if(!lying(me))return;const long=tick-(me.lt||tick)>18,c=comps.get('me');standEnt(me);Snd.play('tap');if(long&&c)setTimeout(()=>comps.get('me')&&say(comps.get('me'),loveT(ROOMX[c.npc].gm)),500);ctxUI()}
+let pilLast='';const pillow=id=>loveT(pilLast=pick(ROOMX[id].pil.filter(x=>x!==pilLast)));
+/* 每秒：躺著回體力、說枕邊話、退房時間、訪客權限 */
+let htN=0;
+setInterval(()=>{if(!running||warping)return;htN++;
+  if(floor<9){if(me.hr){me.hr=0;me.hh=null}return}
+  if(me.hh){const e=NET.peers.get(me.hh);if(!e||e.hno!==me.hr||!e.hopen){toast(e?'房間的門牌換成請勿打擾，先回大廳吧':'房間的主人離開了，先回大廳吧');return goFloor(8)}}
+  else if(!htMine()){S.hotel=null;save();toast('中午 12 點，退房時間到了');return goFloor(8)}
+  if(bathing(me)){const c=comps.get('me'),t=tick-(me.lt||0);if(htN%3===0&&S.sta<100)addSta(3);if(htN%4===0)burst('🫧',me.sit.hx+rnd(-40,60),me.sit.hy-10,2);if(c&&bathing(c)&&!$('#talk')&&!c.bub&&!duoOn(me)&&t>3&&(!me.bn||htN%16===0)){const L=ROOMX[c.npc].ba;say(c,loveT(L[(me.bn=(me.bn||0)+1)%L.length]))}return}
+  if(floor>9&&me.sit&&!lying(me)){if(htN%3===0&&S.sta<100)addSta(2);if(htN%4===0)burst('🌹',me.sit.x+rnd(-20,20),me.sit.y+20,1);if(!me.ft){me.ft=1;toast('腳泡進玫瑰熱水裡，整個人都鬆了')}return}me.ft=0;
+  if(!lying(me))return;const c=comps.get('me'),t=tick-(me.lt||0);
+  if(htN%3===0&&S.sta<100){addSta(htOf(floor).sta);if(S.sta>=100){Snd.play('win');toast('體力補滿了，想多躺一下也可以')}}
+  if(c&&lying(c)&&!$('#talk')&&!c.bub&&!duoOn(me)){if(!me.gn&&t>9&&t<12){me.gn=1;say(c,loveT(ROOMX[c.npc].gn));c.wk=tick+5}else if(t>14&&htN%22===0){say(c,pillow(c.npc));c.wk=tick+6}}
+  if(t<2)me.gn=0},1000);
+/* ---------- 畫床上的人與棉被 ---------- */
+function drawLie(g,e){if(e.sit.bath)return drawBath(g,e);const s=e.sit,F=W[e.floor],D=duoOn(e),k=D?duoK(D):0,up=e===talkingTo&&!!$('#talk')||(e.wk||0)>tick||e.kind==='comp'&&wifeNow(npcOf(e.npc))&&!!$('#talk'),mood=D?k>.35?D.k:'blush':up?((tick+(e.t0||0))%4.2<.13?'closed':'blush'):'closed',a=avatar(e.look,'head',false,mood),right=s.side===0;
+  const br=Math.sin(tick*1.6+s.side)*.9,o=F.sits.find(x=>x.lie&&x!==s),my=(s.hy+o.hy)/2,dy=(my-s.hy)*k,dx=D&&D.k==='hug'?(right?1:-1)*9*k:0;
+  if(a.ok){g.save();g.translate(s.hx+dx,s.hy-17+dy);if(!right)g.scale(-1,1);g.rotate((D?.1:.05)*(D?1:1));const q=SZ*.78;g.drawImage(a.c,-q/2,-q*.39,q,q);g.restore()}
+  quilt(g,F,br);if(!up&&!D)zzz(g,s.hx+(right?-14:22),s.hy-44,.8)}
+function drawBath(g,e){const s=e.sit,D=duoOn(e),k=D?duoK(D):0,F=W[e.floor],o=F.sits.find(x=>x.bath&&x!==s),right=s.side===0,mood=D?k>.35?D.k:'blush':(tick+(e.t0||0))%4.2<.13?'closed':'blush',a=avatar({...e.look,acc:['glass','yue','ear'].includes(e.look.acc)?e.look.acc:'none'},'head',false,mood),x=s.hx+(D&&D.k==='hug'?(right?8:-8)*k:0),y=s.hy+Math.sin(tick*1.4+s.side*2)*1.6;
+  if(a.ok){g.save();g.translate(x,y-17);if(!right)g.scale(-1,1);const q=SZ*.74;g.drawImage(a.c,-q/2,-q*.39,q,q);g.restore()}
+  /* 折好的小毛巾 */
+  g.save();g.translate(x,y-57);g.fillStyle=s.side?'#ffd6e4':'#fffaf2';g.strokeStyle=OL;g.lineWidth=2.4;g.lineJoin='round';g.beginPath();g.roundRect(-19,-10,38,15,6);g.fill();g.stroke();g.strokeStyle='rgba(61,36,51,.45)';g.lineWidth=1.6;g.beginPath();g.moveTo(-15,-3);g.lineTo(15,-3);g.stroke();g.restore();
+  /* 泡泡蓋到下巴 */
+  const B=F.bath;for(let i=0;i<9;i++){const u=-40+i*10,v=Math.sin(i*2.1+tick*.8)*2;g.fillStyle='#fdfbff';g.strokeStyle='rgba(150,130,190,.55)';g.lineWidth=1.6;g.beginPath();g.arc(x+u,y+20+(i%2)*5+v,11+(i*7%5),0,7);g.fill();g.stroke()}for(let i=0;i<9;i++){g.fillStyle='#fdfbff';g.beginPath();g.arc(x-38+i*9.5,y+31,10,0,7);g.fill()}for(const[a2,b2]of[[-24,30],[6,24],[28,32]]){g.fillStyle='#ff6f9c';g.beginPath();g.ellipse(x+a2,y+b2,6,3.5,a2,0,7);g.fill()}}
+function quilt(g,F,br){const B=F.bed,P=F.P,q=(u,v,z)=>P(B.u+u,B.v+v,z),W2=B.W,L=B.L,on=[0,1].map(i=>F.sits.some(s=>s.lie&&s.side===i&&ents.some(e=>e.sit===s&&visible(e)))),h=(i,n)=>B.z+(on[i]?n+br:2),f=(c,s)=>{g.fillStyle=c;g.fill();if(s){g.strokeStyle=OL;g.lineWidth=2.5;g.lineJoin='round';g.stroke()}};
+  const edge=(v,n,back)=>{const M=W2/2;if(!back){g.quadraticCurveTo(...q(M/2,v,h(0,n)*1.0+n*.6),...q(M,v,B.z+2));g.quadraticCurveTo(...q(M*1.5,v,h(1,n)+n*.6),...q(W2-3,v,B.z))}else{g.quadraticCurveTo(...q(M*1.5,v,h(1,n)+n*.6),...q(M,v,B.z+2));g.quadraticCurveTo(...q(M/2,v,h(0,n)+n*.6),...q(3,v,B.z))}},at=(u,v,z)=>{g.beginPath();g.moveTo(...q(u,v,z))},to=(u,v,z)=>g.lineTo(...q(u,v,z));
+  at(3,L-3,B.z);edge(L-3,7);to(W2-3,L-3,B.z-15);to(3,L-3,B.z-15);g.closePath();f(shade(B.col,-.3),1);
+  at(3,56,B.z);edge(56,13);to(W2-3,L-3,B.z);edge(L-3,7,1);g.closePath();f(B.col,1);
+  g.save();g.clip();g.globalAlpha=.35;g.strokeStyle='#fff';g.lineWidth=5;g.lineCap='round';for(const x of[W2*.2,W2*.68]){g.beginPath();g.moveTo(...q(x,74,B.z+14));g.quadraticCurveTo(...q(x-8,L*.6,B.z+12),...q(x+4,L-14,B.z+6));g.stroke()}g.restore();
+  at(3,56,B.z);edge(56,13);to(W2-3,72,B.z);edge(72,13,1);g.closePath();f(shade(B.col,.55),1)}
+/* 燈光：微暗、夜燈疊一層夜色，再把床頭燈和月光補亮 */
+function htLight(g){const l=me.hh?1:(htMine()?.lamp??1),F=W[floor];if(!l)return;g.save();g.globalCompositeOperation='multiply';g.fillStyle=l===1?'#b79ac4':'#6a5796';g.fillRect(-3000,-3000,F.w+6000,F.h+6000);g.restore();F.glows.forEach(([x,y,r,c],i)=>glow(g,x,y,r*(1+Math.sin(tick*1.3+i)*.03),c,l===1?.55:.8));}
+/* ---------- 場景 ---------- */
+function build8(){
+  const U=1000,V=960,H=350,P=iso(925,430),w=1900,h=1330,[c,g]=mkCanvas(w,h),F={w,h,bg:c,occ:[],P,block:[],sits:[],hot:[],lamps:[]};
+  const wg=(a,b)=>{const k=g.createLinearGradient(0,60,0,900);k.addColorStop(0,a);k.addColorStop(1,b);return k};
+  room(g,P,U,V,H,{floor:'#2b2238',wallL:wg('#2a1c44','#4a2a58'),wallR:wg('#231839','#3f2450'),tiles:(g,P)=>{for(let u=0;u<U;u+=100)for(let v=0;v<V;v+=96)poly(g,[P(u,v),P(u+100,v),P(u+100,v+96),P(u,v+96)],((u/100+v/96)|0)%2?'#352a46':'#2a2139','rgba(224,176,92,.28)',1.4);
+    poly(g,[P(360,330),P(700,330),P(700,V-40),P(360,V-40)],'#6d1f40','#d9a860',4);poly(g,[P(378,348),P(682,348),P(682,V-58),P(378,V-58)],null,'#d9a860',2);glow(g,...P(520,460),560,'rgba(255,205,130,.26)',1,.5)}});
+  for(const z of[14,318,334]){g.strokeStyle='#e0b05c';g.lineWidth=z===318?2.5:5;g.beginPath();g.moveTo(...P(0,V,z));g.lineTo(...P(0,0,z));g.lineTo(...P(U,0,z));g.stroke()}
+  // 左牆：三扇夜景拱窗
+  for(let i=0;i<3;i++)onFace(g,P(0,V-90-i*290,290),'R',g=>htWin(g,0,0,210,210,i===1));
+  // 右牆：鑰匙櫃與霓虹字
+  onFace(g,P(330,0,262),'L',g=>{g.fillStyle='#4a2a22';g.strokeStyle=OL;g.lineWidth=4;g.beginPath();g.roundRect(0,0,370,168,10);g.fill();g.stroke();g.strokeStyle='#e0b05c';g.lineWidth=2.5;g.strokeRect(8,8,354,152);for(let r=0;r<3;r++)for(let k=0;k<8;k++){const x=16+k*43,y=16+r*48;g.fillStyle='#24141c';g.fillRect(x,y,37,40);if((k*5+r*3)%4){g.fillStyle='#F4C97A';g.beginPath();g.arc(x+18,y+13,5,0,7);g.fill();g.fillRect(x+16,y+17,4,15);g.fillRect(x+20,y+26,5,3)}g.fillStyle='rgba(255,240,210,.75)';g.font='700 8px sans-serif';g.textAlign='center';g.fillText((6+r)*100+k+1,x+18,y+38)}});
+  onFace(g,P(330,0,336),'L',g=>neon(g,'月光旅館',185,52,42,'#F4C97A'));
+  for(const u of[240,790])sconce(g,...P(u,0,232));for(const v of[V-340,V-630])sconce(g,...P(0,v,232));
+  // 櫃檯
+  {const u=340,v=196,du=340,dv=64,T=70;box(g,P,u,v,0,du,dv,T,'#e2b06a','#3b2250','#4a2a62');box(g,P,u-8,v-8,T,du+16,dv+16,9,'#f0c987','#b27c3e','#c98f4a');onFace(g,P(u,v+dv,T-6),'L',g=>{for(const i of[0,3]){g.strokeStyle='#e0b05c';g.lineWidth=2.5;g.strokeRect(14+i*82,10,66,44)}neon(g,'CHECK IN',du/2,42,22,'#FF8CC6')});
+    const z=T+9,b=P(u+250,v+34,z);cyl8(g,b[0],b[1],15,7,5,'#F4C97A','#b27c3e');g.fillStyle='#fff1c9';g.beginPath();g.ellipse(b[0],b[1]-10,10,9,0,Math.PI,0);g.fill();g.stroke();
+    const l=P(u+40,v+30,z);g.strokeStyle=OL;g.lineWidth=7;g.beginPath();g.moveTo(l[0],l[1]);g.lineTo(l[0],l[1]-34);g.stroke();g.strokeStyle='#e0b05c';g.lineWidth=4;g.stroke();poly(g,[[l[0]-14,l[1]-60],[l[0]+14,l[1]-60],[l[0]+24,l[1]-32],[l[0]-24,l[1]-32]],'#ffdf9e',OL,2.5);glow(g,l[0],l[1]-44,120,'rgba(255,200,110,.6)');F.lamps.push([l[0],l[1]-44]);
+    const r=P(u+170,v+36,z);poly(g,[[r[0]-34,r[1]-4],[r[0],r[1]-18],[r[0]+34,r[1]-4],[r[0],r[1]+11]],'#fff8ee',OL,2.5);g.strokeStyle='#c9a0b8';g.lineWidth=2;g.beginPath();g.moveTo(r[0]-16,r[1]-2);g.lineTo(r[0]+8,r[1]-11);g.moveTo(r[0]-8,r[1]+2);g.lineTo(r[0]+16,r[1]-7);g.stroke();
+    const pol=[P(u-8,v+dv+8),P(u+du+8,v+dv+8),P(u+du+8,v-8),P(u+du+8,v-8,T+9),P(u+190,v-8,T+9),P(u+170,v+20,T+34),P(u+70,v-8,T+9),P(u+40,v+30,T+74),P(u-8,v-8,T+9),P(u-8,v+dv+8,T+9)];F.occ.push({p:pol,b:P(u+du/2,v+dv)[1],img:c});F.block.push([P(u-16,0),P(u+du+16,0),P(u+du+16,v+dv+10),P(u-16,v+dv+10)]);F.hot.push({id:'desk',p:[P(u-8,v+dv+8),P(u+du+8,v+dv+8),P(u+du+8,v-8,T+20),P(u-8,v-8,T+20)],at:P(u+du/2,v+dv+80)});F.an=P(u+190,v-42)}
+  // 行李推車
+  {const u=800,v=190;box(g,P,u,v,12,96,54,8,'#7a2c4a','#d9a860','#c08a44');box(g,P,u+8,v+8,20,44,36,38,'#b98a5a','#7a5230','#8c6038');box(g,P,u+56,v+10,20,32,32,26,'#5a6fa8','#36467a','#42548c');g.strokeStyle=OL;g.lineWidth=8;const a=P(u+2,v+27,20),b=P(u+94,v+27,20),arc=()=>{g.beginPath();g.moveTo(...a);g.lineTo(a[0],a[1]-92);g.quadraticCurveTo((a[0]+b[0])/2,a[1]-136,b[0],b[1]-92);g.lineTo(...b)};arc();g.stroke();g.strokeStyle='#F4C97A';g.lineWidth=4.5;g.stroke();F.occ.push({p:[P(u-4,v+58),P(u+100,v+58),P(u+100,v),[P(u+100,v)[0],P(u+100,v)[1]-150],[P(u-4,v)[0],P(u+100,v)[1]-190],P(u-4,v+58,100)],b:P(u+48,v+40)[1],img:c});F.block.push([P(u-8,v-8),P(u+104,v-8),P(u+104,v+64),P(u-8,v+64)])}
+  const put=(k,u,v,s,bw,bh)=>{const[x,y]=P(u,v),q=cut(g,k,x,y,s);F.occ.push({rect:[q.x,q.y,q.w,q.h],b:y-bh*.6,img:c,clip:1,cutK:k,s});F.block.push(ell(x,y-bh*.5,bw,bh));if(k==='sofaA')F.sits.push({x:q.x+q.w*.33,y:q.y+q.h*.72,dir:-1},{x:q.x+q.w*.66,y:q.y+q.h*.86,dir:-1})};
+  put('sofaA',900,660,1.1,86,34);put('table',800,740,1,70,32);put('sofaA',230,560,1.1,86,34);put('plant',60,920,1,34,20);put('plant',950,60,1,34,20);put('plant',60,60,1,34,20);
+  rail(g,P,U,V);F.walk=[P(24,24),P(U-28,24),P(U-28,V-28),P(24,V-28)];F.portals=[];F.arriveFrom={9:P(540,470),10:P(540,470),11:P(540,470)};F.tap=P(540,760);F.seats=[P(520,700)];return F}
+function cyl8(g,x,y,rx,ry,dz,top,side){g.strokeStyle=OL;g.lineWidth=2.2;g.fillStyle=side;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI);g.lineTo(x-rx,y-dz);g.ellipse(x,y-dz,rx,ry,0,Math.PI,0,true);g.closePath();g.fill();g.stroke();g.beginPath();g.ellipse(x,y-dz,rx,ry,0,0,7);g.fillStyle=top;g.fill();g.stroke()}
+/* 夜景窗：w×h 的拱窗，moon＝有月亮 */
+function htWin(g,x,y,w,h,moon,star){const pa=m=>{g.beginPath();g.moveTo(x+m,y+h-m);g.lineTo(x+m,y+h*.34);g.quadraticCurveTo(x+m,y+m,x+w/2,y+m);g.quadraticCurveTo(x+w-m,y+m,x+w-m,y+h*.34);g.lineTo(x+w-m,y+h-m);g.closePath()};
+  pa(0);g.fillStyle='#e0b05c';g.fill();g.strokeStyle=OL;g.lineWidth=4;g.stroke();g.save();pa(9);g.clip();const q=g.createLinearGradient(0,y,0,y+h);q.addColorStop(0,'#141a44');q.addColorStop(.6,'#3d2c70');q.addColorStop(1,'#8a4a88');g.fillStyle=q;g.fillRect(x,y,w,h);let s=(w*7+(star?3:1))|0;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<(star?90:34);i++){g.globalAlpha=.4+r()*.6;g.fillStyle=['#fff','#ffe9c4','#d7c8ff'][i%3];g.beginPath();g.arc(x+r()*w,y+r()*h*.75,.8+r()*1.8,0,7);g.fill()}g.globalAlpha=1;
+  if(moon){const mx=x+w*.64,my=y+h*.34,R=Math.min(w,h)*.15;glow(g,mx,my,R*4,'rgba(255,225,165,.6)');g.fillStyle='#ffedc2';g.beginPath();g.arc(mx,my,R,.62,4.85);g.quadraticCurveTo(mx-R*.45,my+R*.25,mx+R*Math.cos(.62),my+R*Math.sin(.62));g.fill()}
+  for(let i=0,bx=x;bx<x+w;i++){const bw=w*(.06+r()*.07),bh=h*(.14+r()*.2);g.fillStyle=i%2?'#1c1533':'#251a40';g.fillRect(bx,y+h-bh,bw,bh);g.fillStyle='rgba(255,210,130,.85)';for(let k=0;k<5;k++)if(r()<.7)g.fillRect(bx+3+r()*(bw-8),y+h-bh+5+r()*(bh-12),3,4);bx+=bw}
+  g.restore();pa(9);g.strokeStyle=OL;g.lineWidth=3;g.stroke();g.strokeStyle='#c98f4a';g.lineWidth=5;g.beginPath();g.moveTo(x+w/2,y+9);g.lineTo(x+w/2,y+h-9);g.moveTo(x+9,y+h*.5);g.lineTo(x+w-9,y+h*.5);g.stroke()}
+/* 房間：t＝0 雅致房、1 玫瑰套房、2 星空頂樓房 */
+function buildRoom(t){
+  const U=[600,680,740][t],V=[560,620,680][t],H=300,ox=V*CX+40,P=iso(ox,350),w=Math.ceil(ox+U*CX+40),h=Math.ceil(350+(U+V)*CY+80),[c,g]=mkCanvas(w,h),F={w,h,bg:c,occ:[],P,block:[],sits:[],hot:[],lamps:[],glows:[]};
+  const T=[{wl:['#4a3358','#7a4f68'],wr:['#412d50','#6b455e'],fl:['#7a5140','#835846','#70493a'],rug:'#c98a9c',bed:'#5d6fb0',hb:'#7a5140',gold:'#e0b05c'},{wl:['#4a1230','#8a2448'],wr:['#3e0f2a','#751e40'],fl:['#54303a','#5c3540','#4c2a34'],rug:'#e0a7b4',bed:'#a81f48',hb:'#c98a8f',gold:'#F4C97A'},{wl:['#131a44','#3a2c6c'],wr:['#10163c','#322660'],fl:['#3a2f52','#41355c','#342a4a'],rug:'#cdbff0',bed:'#4b3f96',hb:'#8f84cf',gold:'#F4C97A'}][t];
+  const wg=a=>{const k=g.createLinearGradient(0,40,0,760);k.addColorStop(0,a[0]);k.addColorStop(1,a[1]);return k};
+  room(g,P,U,V,H,{floor:T.fl[0],wallL:wg(T.wl),wallR:wg(T.wr),tiles:(g,P)=>{for(let u=0,i=0;u<U;u+=40,i++){const e=Math.min(U,u+40);poly(g,[P(u,0),P(e,0),P(e,V),P(u,V)],T.fl[i%3],'rgba(20,10,20,.45)',1.4);for(let v=(u*7)%200;v<V;v+=200){g.beginPath();g.moveTo(...P(u,v));g.lineTo(...P(e,v));g.strokeStyle='rgba(20,10,20,.4)';g.stroke()}}
+    const[x,y]=P(U*.5,V*.56);g.fillStyle=shade(T.rug,-.25);g.beginPath();g.ellipse(x,y+3,U*.36*1.27,U*.36*.594,0,0,7);g.fill();g.fillStyle=T.rug;g.strokeStyle=OL;g.lineWidth=3;g.beginPath();g.ellipse(x,y,U*.36*1.27,U*.36*.594,0,0,7);g.fill();g.stroke();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=3;g.setLineDash([12,9]);g.beginPath();g.ellipse(x,y,U*.32*1.27,U*.32*.594,0,0,7);g.stroke();g.setLineDash([])}});
+  for(const z of[12,H-22]){g.strokeStyle=T.gold;g.lineWidth=4;g.beginPath();g.moveTo(...P(0,V,z));g.lineTo(...P(0,0,z));g.lineTo(...P(U,0,z));g.stroke()}
+  // 窗：雅致房一扇、套房一大扇、頂樓整面星空
+  const ww=[230,330,V-110][t],wh=[176,196,222][t],wv=V-(V-ww)/2;onFace(g,P(0,wv,H-36),'R',g=>{htWin(g,0,0,ww,wh,true,t===2);const cu=(x,d)=>{g.fillStyle=t===1?'#c93a63':t===2?'#7c6bd0':'#e6b3c0';g.strokeStyle=OL;g.lineWidth=3;g.beginPath();g.moveTo(x,-8);g.lineTo(x+d*46,-8);g.quadraticCurveTo(x+d*40,wh*.5,x+d*10,wh*.62);g.quadraticCurveTo(x+d*26,wh*.85,x+d*24,wh+22);g.lineTo(x-d*8,wh+22);g.closePath();g.fill();g.stroke();g.strokeStyle='rgba(40,10,40,.3)';g.lineWidth=2.5;g.beginPath();g.moveTo(x+d*16,-4);g.quadraticCurveTo(x+d*14,wh*.4,x+d*4,wh*.6);g.stroke();g.fillStyle=T.gold;g.fillRect(x+d*(d>0?0:12)-(d>0?2:0),wh*.58,14,7)};cu(-14,1);cu(ww+14,-1)});
+  {const m=P(0,wv-ww/2,H*.45);F.glows.push([m[0]+60,m[1]+90,300,'rgba(170,170,255,.55)'])}
+  // 床：床頭靠右牆
+  const bw=196,bl=168,bu=(U-bw)/2+20,bv=16,bz=40;
+  onFace(g,P(bu-12,0,bz+96),'L',g=>{g.fillStyle=T.hb;g.strokeStyle=OL;g.lineWidth=4;g.beginPath();const W=bw+24;g.moveTo(0,110);g.lineTo(0,34);g.quadraticCurveTo(W*.25,-14,W/2,6);g.quadraticCurveTo(W*.75,-14,W,34);g.lineTo(W,110);g.closePath();g.fill();g.stroke();g.strokeStyle=T.gold;g.lineWidth=3;g.stroke();g.fillStyle=T.gold;for(let i=0;i<5;i++)for(let j=0;j<2;j++){g.beginPath();g.arc(26+i*(W-52)/4,46+j*26,3.4,0,7);g.fill()}});
+  if(t)onFace(g,P(bu-10,0,H-34),'L',g=>neon(g,t===1?'Je t’aime':'Moonlight',bw/2+10,40,t===1?34:30,t===1?'#FF6FA8':'#9fb4ff'));
+  box(g,P,bu,bv,0,bw,bl,22,'#6d4a4a',shade(T.hb,-.1),shade(T.hb,.12));box(g,P,bu+4,bv+4,22,bw-8,bl-8,bz-24,'#f4ece2','#d5c8ba','#c6b8aa');
+  const z2=(a,b,h)=>P(bu+a,bv+b,h),pil=x=>{const p=[z2(x,8,bz+9),z2(x+74,8,bz+9),z2(x+74,46,bz+9),z2(x,46,bz+9)];for(const[o,f]of[[7,'#d9ccc0'],[0,'#fffaf2']]){g.beginPath();p.forEach((A,k)=>{const B=p[(k+1)%4],Z=p[(k+3)%4],m=[(A[0]+B[0])/2,(A[1]+B[1])/2+o];k||g.moveTo((Z[0]+A[0])/2,(Z[1]+A[1])/2+o);g.arcTo(A[0],A[1]+o,...m,9)});g.closePath();g.fillStyle=f;g.fill();g.strokeStyle=OL;g.lineWidth=2.4;g.lineJoin='round';g.stroke()}};pil(14);pil(bw-88);
+  F.bed={u:bu,v:bv,W:bw,L:bl,z:bz,col:T.bed};{const sv=ents;ents=[];quilt(g,F,0);ents=sv}
+  if(t===1){const[x,y]=z2(bw/2,110,bz+4);for(const[a,b]of[[-26,2],[-10,-9],[8,-10],[24,0],[16,11],[0,18],[-17,12]]){g.fillStyle='#ff5f8f';g.strokeStyle='rgba(61,36,51,.6)';g.lineWidth=1.4;g.beginPath();g.ellipse(x+a,y+b,6,3.6,a*.1,0,7);g.fill();g.stroke()}}
+  [[51,0],[bw-51,1]].forEach(([x,side])=>{const p=z2(x,28,bz+8);F.sits.push({x:p[0],y:p[1]+12,hx:p[0],hy:p[1],dir:side?-1:1,lie:1,side})});
+  const bp=[P(bu,bv),P(bu+bw,bv),P(bu+bw,bv+bl),P(bu,bv+bl)];F.block.push(bp);F.hot.push({id:'hbed',p:[P(bu,bv,bz+70),P(bu+bw,bv,bz+70),P(bu+bw,bv+bl,bz),P(bu+bw,bv+bl),P(bu,bv+bl),P(bu,bv+bl,bz)]});F.bedAt=P(bu+bw/2,bv+bl+46);
+  F.occ.push({p:[P(bu,bv+bl),P(bu+bw,bv+bl),P(bu+bw,bv),P(bu+bw,bv,bz+6),P(bu,bv,bz+6),P(bu,bv+bl,bz+6)],b:P(bu+bw*.5,bv+bl*.5)[1],img:c});
+  // 床頭櫃與燈
+  for(const u of[bu-66,bu+bw+16]){box(g,P,u,18,0,50,46,40,shade(T.hb,.35),shade(T.hb,.05),shade(T.hb,.18));const[x,y]=P(u+25,40,40);if(t===1&&u>bu){g.fillStyle='#cfe3f5';g.strokeStyle=OL;g.lineWidth=2.2;g.beginPath();g.roundRect(x-7,y-22,14,22,4);g.fill();g.stroke();for(const[a,b]of[[-11,-34],[0,-42],[11,-33],[-2,-29]]){g.fillStyle='#d61f4d';g.beginPath();g.arc(x+a,y+b,8,0,7);g.fill();g.stroke();g.strokeStyle='#ff8fae';g.beginPath();g.arc(x+a,y+b,3.4,0,5);g.stroke();g.strokeStyle=OL}}else{g.strokeStyle=OL;g.lineWidth=7;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-22);g.stroke();g.strokeStyle=T.gold;g.lineWidth=4;g.stroke();poly(g,[[x-13,y-50],[x+13,y-50],[x+22,y-20],[x-22,y-20]],'#ffdf9e',OL,2.5)}glow(g,x,y-34,110,'rgba(255,200,120,.6)');F.lamps.push([x,y-34]);F.glows.push([x,y-34,210,'rgba(255,185,110,.75)']);F.block.push([P(u-4,0),P(u+54,0),P(u+54,72),P(u-4,72)]);F.occ.push({p:[P(u,64),P(u+50,64),P(u+50,18),P(u+50,18,110),P(u,18,110),P(u,64,42)],b:P(u+25,40)[1],img:c})}
+  const put=(k,u,v,s,bw,bh)=>{const[x,y]=P(u,v),q=cut(g,k,x,y,s);F.occ.push({rect:[q.x,q.y,q.w,q.h],b:y-bh*.6,img:c,clip:1,cutK:k,s});F.block.push(ell(x,y-bh*.5,bw,bh));if(k==='sofaA')F.sits.push({x:q.x+q.w*.33,y:q.y+q.h*.72,dir:-1},{x:q.x+q.w*.66,y:q.y+q.h*.86,dir:-1})};
+  put('plant',44,46,1,34,20);if(t)put('sofaA',U-110,V*.52,1.05,82,32);else put('plant',U-46,70,1,34,20);if(t)put('table',U*.5,V*.6,.86,60,27);
+  // 沙發前的玫瑰泡腳桶：朋友來訪時並肩坐著泡腳
+  if(t){const[a,b]=F.sits.slice(-2),x=(a.x+b.x)/2-16,y=(a.y+b.y)/2+50;cyl8(g,x,y,40,18,17,'#f3dcc0','#9a6a44');g.fillStyle='#9fd8f0';g.beginPath();g.ellipse(x,y-17,33,13.5,0,0,7);g.fill();g.stroke();for(let i=0;i<9;i++){g.fillStyle=i%2?'#ff6f9c':'#ffb3cb';g.beginPath();g.ellipse(x+Math.cos(i*2.3)*(10+i*2),y-17+Math.sin(i*2.3)*(3+i*.8),5,2.8,i,0,7);g.fill()}F.block.push(ell(x,y-6,42,18))}
+  // 花瓣浴缸
+  if(t){const[x,y]=P(118,V-170),rx=104,ry=50;g.strokeStyle=OL;g.lineWidth=3;g.fillStyle='#cfc6e6';g.beginPath();g.ellipse(x,y,rx*.82,ry*.82,0,0,Math.PI);g.lineTo(x-rx,y-46);g.ellipse(x,y-46,rx,ry,0,Math.PI,0,true);g.closePath();g.fill();g.stroke();g.fillStyle='#fbf8ff';g.beginPath();g.ellipse(x,y-46,rx,ry,0,0,7);g.fill();g.stroke();g.fillStyle='#8fd0ee';g.beginPath();g.ellipse(x,y-42,rx*.84,ry*.78,0,0,7);g.fill();g.stroke();for(let i=0;i<20;i++){const a=i*2.4,d=.2+((i*37)%60)/90;g.fillStyle=i%3?'#ff6f9c':'#ffb3cb';g.beginPath();g.ellipse(x+Math.cos(a)*rx*.8*d,y-42+Math.sin(a)*ry*.72*d,7,4,a,0,7);g.fill()}for(const[a,b,r]of[[-52,-52,12],[-36,-60,15],[46,-54,13],[60,-46,10]]){g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.arc(x+a,y+b,r,0,7);g.fill()}g.strokeStyle=T.gold;g.lineWidth=4;g.beginPath();g.ellipse(x,y-46,rx,ry,0,0,7);g.stroke();F.glows.push([x,y-60,170,t===1?'rgba(255,190,210,.5)':'rgba(150,210,255,.5)']);F.bath={x,y};F.bathAt=P(118+118,V-150);for(const side of[0,1]){const hx=x+(side?44:-44),hy=y-62;F.sits.push({x:hx,y:hy+14,hx,hy,dir:side?-1:1,bath:1,side})}
+    F.occ.push({p:[[x-rx,y-46],[x-rx*.6,y-90],[x+rx*.6,y-90],[x+rx,y-46],[x+rx*.8,y+20],[x,y+ry*.85],[x-rx*.8,y+20]],b:y-6,img:c});F.block.push(ell(x,y-16,rx+8,ry+8));F.hot.push({id:'hbath',p:[[x-rx,y-46],[x-rx*.6,y-96],[x+rx*.6,y-96],[x+rx,y-46],[x+rx*.8,y+20],[x,y+ry*.85],[x-rx*.8,y+20]]})}
+  rail(g,P,U,V);F.walk=[P(22,22),P(U-26,22),P(U-26,V-26),P(22,V-26)];const d=P(U*.56,V-52);F.portals=[{x:d[0],y:d[1],to:8,t:'▼ 離開房間'}];F.arriveFrom={8:P(U*.56,V-150)};F.tap=P(U*.56,V-150);F.seats=[F.tap];return F}
 
 </script>
 </body>
