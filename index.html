@@ -357,10 +357,10 @@ button.pill{color:inherit;font:inherit;font-size:13px;cursor:pointer;min-height:
 <script>
 "use strict";
 /* 1F 場景底圖（base64，很長，請略過這一行） */
-const BG_DATA="img/bg.webp?v=0101f";
-const SB_LIB="lib/supabase.js?v=0101f",BUILD_VER="0101f";
+const BG_DATA="img/bg.webp?v=0101i";
+const SB_LIB="lib/supabase.js?v=0101i",BUILD_VER="0101i";
 /* 替換用圖檔（assets/ 內嵌） */
-const ART={"talk_barista": "img/talk_barista.webp?v=0101f", "talk_claire": "img/talk_claire.webp?v=0101f", "talk_clerk": "img/talk_clerk.webp?v=0101f", "talk_coco": "img/talk_coco.webp?v=0101f", "talk_dj": "img/talk_dj.webp?v=0101f", "talk_drunk": "img/talk_drunk.webp?v=0101f", "talk_momo": "img/talk_momo.webp?v=0101f", "talk_nina": "img/talk_nina.webp?v=0101f", "talk_reader": "img/talk_reader.webp?v=0101f", "talk_sera": "img/talk_sera.webp?v=0101f", "talk_sleeper": "img/talk_sleeper.webp?v=0101f", "talk_tetsu": "img/talk_tetsu.webp?v=0101f", "talk_vanessa": "img/talk_vanessa.webp?v=0101f", "talk_xixi": "img/talk_xixi.webp?v=0101f"};
+const ART={"talk_barista": "img/talk_barista.webp?v=0101i", "talk_claire": "img/talk_claire.webp?v=0101i", "talk_clerk": "img/talk_clerk.webp?v=0101i", "talk_coco": "img/talk_coco.webp?v=0101i", "talk_dj": "img/talk_dj.webp?v=0101i", "talk_drunk": "img/talk_drunk.webp?v=0101i", "talk_liuli": "img/talk_liuli.webp?v=0101i", "talk_momo": "img/talk_momo.webp?v=0101i", "talk_nina": "img/talk_nina.webp?v=0101i", "talk_reader": "img/talk_reader.webp?v=0101i", "talk_sera": "img/talk_sera.webp?v=0101i", "talk_sleeper": "img/talk_sleeper.webp?v=0101i", "talk_tetsu": "img/talk_tetsu.webp?v=0101i", "talk_vanessa": "img/talk_vanessa.webp?v=0101i", "talk_xixi": "img/talk_xixi.webp?v=0101i", "talk_yue": "img/talk_yue.webp?v=0101i"};
 /* ============================================================
    1. 設定區：最常需要改的東西都在這裡
    ============================================================ */
@@ -725,7 +725,7 @@ const FRONTP=['hug','k5','clap1','clap2','heart','sit','hold','book','bow'];
 function svgBody(L,p,back,sitL,part){
   const o=L.outfit,kg=KIGU[o],c=kg?kg.c:L.oc,sk=SKINS[L.skin],cd=shade(c,-.25),cl=shade(c,.25); let s='';
   let slv={suit:c,boss:c,velvet:sk,hoodie:c,susp:'#f7efe2',leather:c,sequin:sk,knit:c,yukata:c,broadway:'#2a2140',fan:sk,bomber:'#f3ead9',tux:c,cheong:c,gown:sk}[o]||c;if(L.slv)slv=L.slv;
-  const arm=(x1,y1,x2,y2,wide)=>{const w=wide?48:33;return ln(`M${x1} ${y1}L${x2} ${y2}`,LN,w+13,'stroke-linecap="round"')+`<circle cx="${x2+(x2-x1)*.22}" cy="${y2+(y2-y1)*.22}" r="15" fill="${sk}" stroke="${LN}" stroke-width="${LW}"/>`+ln(`M${x1} ${y1}L${x2} ${y2}`,slv,w,'stroke-linecap="round"')};
+  const arm=(x1,y1,x2,y2,wide)=>{const w=wide?48:33;return ln(`M${x1} ${y1}L${x2} ${y2}`,LN,w+13,'stroke-linecap="round"')+`<circle cx="${x2+(x2-x1)*.22}" cy="${y2+(y2-y1)*.22}" r="15" fill="${L.acc==='yue'?'#fbf9ff':sk}" stroke="${LN}" stroke-width="${LW}"/>`+ln(`M${x1} ${y1}L${x2} ${y2}`,slv,w,'stroke-linecap="round"')};
   const w=o==='hoodie'||o==='yukata'||!!kg;
   const A={kiss:[[205,284,182,334],[298,286,340,306]],hug:[[212,290,318,322],[298,286,350,300]],idle:[[205,284,184,336],[295,284,316,336]],wa:[[205,284,176,326],[295,284,306,334]],wb:[[205,284,194,334],[295,284,324,326]],toast:[[205,284,184,336],[298,284,346,250]],wave:[[205,284,184,336],[298,280,344,226]],clap1:[[205,286,196,326],[295,286,304,326]],clap2:[[205,286,224,322],[295,286,276,322]],heart:[[205,286,222,312],[295,286,278,312]],sit:[[205,286,214,336],[295,286,286,336]],hold:[[205,286,256,334],[295,286,243,338]],book:[[205,286,214,330],[295,286,286,330]],bow:[[205,284,184,336],[295,286,262,330]],up:[[202,280,160,228],[298,280,340,228]],...DANCE}[p]||[[205,284,184,336],[295,284,316,336]];
   const front=FRONTP.includes(p); const arms=arm(...A[0],w)+arm(...A[1],w);
@@ -773,8 +773,10 @@ function svgFace(L,p,mood){
 const CURL=(x,y,k)=>`q${-18*k} 16 ${-4*k} 34q${16*k} 14 ${2*k} 34q${-16*k} 16 ${-2*k} 34`;
 const curls=(h,l)=>l.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${h}"/>`).join('');
 const braids=h=>[152,348].map(x=>[238,262,286,310].map((y,i)=>`<ellipse cx="${x+(x<250?-1:1)*i*3}" cy="${y}" rx="${17-i}" ry="15" fill="${h}"/>`).join('')+`<circle cx="${x+(x<250?-13:13)}" cy="328" r="8" fill="#FF4DA6"/>`+pa(x<250?'M128 334L150 334L138 354Z':'M350 334L372 334L362 354Z',h)).join('');
+const BUN=(x,y,h)=>`<circle cx="${x}" cy="${y}" r="40" fill="${h}"/>`+ln(`M${x-22} ${y+8}q2-28 24-28q22 2 20 22q-4 18-22 16q-14-4-10-16`,shade(h,.3),4.5,'stroke-linecap="round" opacity=".75"');   // 低盤髮的髮髻
 function svgHairBack(L){const h=L.hc;return{
   braid:pa('M150 170Q142 64 252 60Q362 64 352 178Q350 224 326 236H178Q154 226 150 170Z',h),
+  updo:BUN(352,232,h)+pa('M150 170Q142 64 252 60Q362 64 354 178Q350 222 326 232H180Q156 220 150 170Z',h),
   fade:pa('M157 176Q150 84 252 78Q354 84 345 178Q342 212 324 224H180Q160 212 157 176Z',shade(h,-.35)),
   curl:curls(h,[[150,170,34],[146,214,28],[160,122,36],[196,84,38],[250,68,40],[306,84,38],[342,122,36],[354,170,34],[356,214,28],[182,232,26],[320,232,26],[250,150,90]]),
   half:pa('M146 170Q138 62 251 60Q366 62 356 172L366 344Q330 366 296 352H204Q170 366 136 344Z',h),
@@ -788,6 +790,7 @@ function svgHairBack(L){const h=L.hc;return{
   buns:`<circle cx="174" cy="82" r="37" fill="${h}"/><circle cx="330" cy="82" r="37" fill="${h}"/>`+pa('M150 170Q142 64 252 60Q362 64 352 178Q350 226 326 238H180Q154 226 150 170Z',h)}[L.hair]||''}
 function svgHairFront(L){const h=L.hc,hi=ln('M190 104Q222 80 262 82',shade(h,.35),7,'stroke-linecap="round" opacity=".7"');return({
   short:pa('M150 186Q134 64 252 58Q372 62 352 182Q346 156 334 138Q312 150 284 124Q262 152 214 140Q180 144 172 176Q166 196 150 186Z',h),
+  updo:pa('M147 196Q130 60 252 55Q374 60 356 196Q342 190 338 166Q330 134 288 104Q262 150 190 158Q172 172 172 200Q172 236 160 262Q146 240 147 196Z',h),
   wolf:pa('M148 192Q130 60 252 54Q374 60 356 196L338 170L334 140L312 154L298 126L272 156L254 128L230 156L212 132L188 158L178 146L170 184Z',h),
   bob:pa('M147 226Q132 64 251 58Q372 64 355 226Q336 226 332 200L326 146Q290 156 262 138Q228 158 180 146L172 200Q166 226 147 226Z',h),
   long:pa('M147 262Q128 60 251 56Q374 60 357 262Q338 250 334 206Q330 158 292 118Q250 160 184 158Q172 176 170 210Q168 250 147 262Z',h),
@@ -799,9 +802,8 @@ function svgHairFront(L){const h=L.hc,hi=ln('M190 104Q222 80 262 82',shade(h,.35
   curl:curls(h,[[170,136,25],[204,114,27],[244,104,28],[286,110,27],[322,130,25],[158,174,19],[346,170,18]]),
   half:pa('M147 262Q128 60 251 56Q374 60 357 262Q338 250 334 206Q330 158 292 118Q250 160 184 158Q172 176 170 210Q168 250 147 262Z',h)+pa('M322 82L292 60Q286 88 300 104ZM322 82L356 64Q360 92 342 106Z','#FF4DA6')+`<circle cx="322" cy="84" r="9" fill="#ffd0e6"/>`,
   buns:pa('M149 200Q134 62 252 57Q370 62 353 200Q340 190 336 160Q294 160 270 126Q236 160 184 152Q168 172 166 194Z',h)}[L.hair]||'')+hi}
-function svgHairCap(L){const h=L.hc;if(L.hair==='curl')return svgHairBack(L)+curls(h,[[190,140,34],[250,130,36],[310,140,34],[210,196,32],[290,196,32],[250,220,30]]);return svgHairBack(L)+(L.hair==='braid'?braids(h):'')+pa('M150 172Q142 62 252 58Q362 62 352 172Q352 236 306 250H196Q150 236 150 172Z',h)+ln('M252 74Q262 130 250 200M206 92Q196 140 204 196M300 92Q310 140 300 196',shade(h,-.25),4,'opacity=".6"')}
-function svgAcc(L,back){let a=L.acc,s='';if(a==='yue'){a='glass';s+=`<g transform="translate(338,104) rotate(18)">${ln('M-34 26L30-22','#a9721c',7,'stroke-linecap="round"')}<path d="M10-34a24 24 0 1 0 20 34 25 25 0 0 1-20-34Z" fill="#f5c451"/><circle cx="33" cy="14" r="5" fill="#fff3cf" stroke-width="3"/>${ln('M33 -2v11','#a9721c',3)}</g>`}
-  if(a==='cat')s+=pa('M168 104L160 34L222 68ZM334 104L344 34L280 68Z','#2e2540')+pa('M178 88L173 54L204 70ZM326 88L331 54L298 70Z','#ff8cb8','stroke="none"')+ln('M158 118Q250 34 346 118','#2e2540',7);
+function svgHairCap(L){const h=L.hc;if(L.hair==='curl')return svgHairBack(L)+curls(h,[[190,140,34],[250,130,36],[310,140,34],[210,196,32],[290,196,32],[250,220,30]]);return svgHairBack(L.hair==='updo'?{...L,hair:'short'}:L)+(L.hair==='braid'?braids(h):'')+pa('M150 172Q142 62 252 58Q362 62 352 172Q352 236 306 250H196Q150 236 150 172Z',h)+ln('M252 74Q262 130 250 200M206 92Q196 140 204 196M300 92Q310 140 300 196',shade(h,-.25),4,'opacity=".6"')+(L.hair==='updo'?BUN(252,226,h):'')}
+function svgAcc(L,back){let a=L.acc,s='';  if(a==='cat')s+=pa('M168 104L160 34L222 68ZM334 104L344 34L280 68Z','#2e2540')+pa('M178 88L173 54L204 70ZM326 88L331 54L298 70Z','#ff8cb8','stroke="none"')+ln('M158 118Q250 34 346 118','#2e2540',7);
   if(a==='beret')s+=pa('M146 116Q140 40 250 36Q366 34 370 96Q372 122 338 118Q250 90 146 116Z','#7A2352')+ln('M252 38l4-14',LN,8);
   if(a==='rose')s+=`<g transform="translate(330,106)"><circle r="25" fill="#d42a5d"/><path d="M-10-4Q0-16 10-4Q12 10 0 10Q-14 8-6-4M-18 16l-16 12 4-20z" fill="#e8557f" stroke-width="4"/></g>`;
   if(a==='tophat')s+=pa('M176 84L186 4Q250-10 314 4L324 84Z','#231d33')+pa('M178 74L181 52Q250 40 319 52L322 74Z','#FF4DA6','stroke-width="4"')+pa('M136 96Q250 58 364 96Q352 118 250 102Q148 118 136 96Z','#231d33');
@@ -814,6 +816,7 @@ function svgAcc(L,back){let a=L.acc,s='';if(a==='yue'){a='glass';s+=`<g transfor
   if(a==='tiara')s+=ln('M166 112Q250 62 338 112','#F4C97A',9)+pa('M264 24a28 28 0 1 0 14 48a24 24 0 1 1-14-48z','#ffe9b8')+[[200,86],[304,86]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="#ff8cc6" stroke-width="3"/>`).join('');
   if(back)return s;
   if(a==='ear')s+='<g fill="#F4C97A" stroke-width="3"><circle cx="156" cy="206" r="6"/><path d="M156 212l-7 22h14z"/><circle cx="346" cy="206" r="6"/><path d="M346 212l-7 22h14z"/></g>';
+  if(a==='yue')s+='<g fill="rgba(255,255,255,.16)" stroke="#8a5f1c" stroke-width="8"><circle cx="223" cy="184" r="28"/><circle cx="299" cy="184" r="28"/><path d="M251 182q10-7 20 0M195 180l-33-6" fill="none"/></g><g fill="none" stroke="#e9b64e" stroke-width="4"><circle cx="223" cy="184" r="28"/><circle cx="299" cy="184" r="28"/><path d="M251 182q10-7 20 0M195 180l-33-6"/></g>';
   if(a==='glass')s+='<g fill="rgba(255,255,255,.16)" stroke="#5a3a2e" stroke-width="5"><circle cx="223" cy="184" r="27"/><circle cx="299" cy="184" r="27"/><path d="M250 182q11-7 22 0M196 180l-34-6" fill="none"/></g>';
   if(a==='shade')s+=pa('M190 168h62q4 40-28 40-34 0-34-40zM268 168h62q2 40-32 40-32 0-30-40z','#2a2140')+ln('M250 172h20M190 172l-30-2',LN,6)+ln('M204 180l12 14M284 180l12 14','#a893d6',5);
   if(a==='choker')s+=ln('M231 250Q250 260 269 250','#231d33',9)+`<circle cx="250" cy="262" r="7" fill="#F4C97A" stroke-width="3"/>`;
@@ -1051,7 +1054,7 @@ const NPCS=[
  npc('coco','Coco',6,npcLook('n_coco'),{fix:1}),npc('nina','Nina',6,npcLook('n_nina'),{fix:1}),
  npc('m1','',6,lk('bob',4,'gown','#2c2b6a','tiara'),{fix:1,man:'outfit_gown'}),npc('m2','',6,lk('short',1,'cheong','#a8324a'),{fix:1,man:'outfit_cheong'}),npc('m3','',6,lk('pony',0,'bomber','#7A2352','cap',0,{bot:'pleat'}),{fix:1,man:'outfit_bomber'}),npc('m4','',6,lk('wolf',5,'hoodie',0,'bunny',0,{bot:'leo'}),{fix:1,man:'bot_leo'}),
  npc('liuli','琉璃',7,lk('wavy','#dcd3ea','gown','#8fa9d8','tiara'),{fix:1}),
- npc('yue','阿玥',7,lk('long','#2f2438','cheong','#14524a','yue',0,{fat:.44}),{fix:1}),
+ npc('yue','阿玥',7,lk('updo','#2f2438','cheong','#155546','yue',0,{fat:.44}),{fix:1}),
  npc('tetsu','阿澈',5,npcLook('n_tetsu'),{fix:1}),
  npc('momo','Momo',5,npcLook('n_momo'),{fix:1}),
  npc('pairA','騎馬打仗',5,lk('short',0,'hoodie',1),{fix:1,pair:[lk('buns',3,'hoodie',2),lk('short',0,'hoodie',1),'#FF4DA6']}),
